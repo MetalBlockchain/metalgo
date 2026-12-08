@@ -32,7 +32,7 @@ go build -ldflags "-X github.com/ava-labs/avalanchego/version.GitCommit=$git_com
 # usage for testing. The local directory should be preferred but the
 # global directory remains supported for backwards compatibility.
 LOCAL_PLUGIN_PATH="$AVALANCHE_PATH/build/plugins"
-GLOBAL_PLUGIN_PATH="${HOME}/.avalanchego/plugins"
+GLOBAL_PLUGIN_PATH="${HOME}/.metalgo/plugins"
 for plugin_dir in "${GLOBAL_PLUGIN_PATH}" "${LOCAL_PLUGIN_PATH}"; do
     PLUGIN_PATH="${plugin_dir}/${DEFAULT_VM_ID}"
     echo "Symlinking ${BINARY_PATH} to ${PLUGIN_PATH}"

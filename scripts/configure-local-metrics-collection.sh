@@ -7,7 +7,7 @@ set -euo pipefail
 
 API_PORT="${API_PORT:-9650}"
 
-LOGS_PATH="${LOGS_PATH:-${HOME}/.avalanchego/logs}"
+LOGS_PATH="${LOGS_PATH:-${HOME}/.metalgo/logs}"
 
 # Generate a uuid to uniquely identify the collected metrics
 METRICS_UUID="$(uuidgen)"

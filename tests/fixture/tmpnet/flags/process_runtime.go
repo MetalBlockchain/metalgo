@@ -49,7 +49,7 @@ func (v *processRuntimeVars) register(stringVar varFunc[string], boolVar varFunc
 	stringVar(
 		&v.config.PluginDir,
 		"plugin-dir",
-		tmpnet.GetEnvWithDefault(tmpnet.AvalancheGoPluginDirEnvName, os.ExpandEnv("$HOME/.avalanchego/plugins")),
+		tmpnet.GetEnvWithDefault(tmpnet.AvalancheGoPluginDirEnvName, os.ExpandEnv("$HOME/.metalgo/plugins")),
 		processDocPrefix+fmt.Sprintf(
 			"The dir containing VM plugins. Also possible to configure via the %s env variable.",
 			tmpnet.AvalancheGoPluginDirEnvName,
