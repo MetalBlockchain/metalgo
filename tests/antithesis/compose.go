@@ -1,4 +1,4 @@
-// Copyright (C) 2019-2025, Ava Labs, Inc. All rights reserved.
+// Copyright (C) 2019, Ava Labs, Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
 package antithesis
@@ -188,7 +188,7 @@ func newComposeProject(network *tmpnet.Network, nodeImageName string, workloadIm
 			{
 				Type:   types.VolumeTypeBind,
 				Source: fmt.Sprintf("./volumes/%s/logs", serviceName),
-				Target: "/root/.avalanchego/logs",
+				Target: "/root/.metalgo/logs",
 			},
 		}
 
@@ -200,7 +200,7 @@ func newComposeProject(network *tmpnet.Network, nodeImageName string, workloadIm
 				volumes = append(volumes, types.ServiceVolumeConfig{
 					Type:   types.VolumeTypeBind,
 					Source: fmt.Sprintf("./volumes/%s/db", serviceName),
-					Target: "/root/.avalanchego/db",
+					Target: "/root/.metalgo/db",
 				})
 			}
 		}

@@ -5,7 +5,7 @@ set -euo pipefail
 # e.g.,
 # ./scripts/tests.upgrade.sh                                               # Use default version
 # ./scripts/tests.upgrade.sh 1.11.0                                        # Specify a version
-# METALGO_PATH=./path/to/metalgo ./scripts/tests.upgrade.sh 1.11.0 # Customization of metalgo path
+# AVALANCHEGO_PATH=./path/to/avalanchego ./scripts/tests.upgrade.sh 1.11.0 # Customization of avalanchego path
 if ! [[ "$0" =~ scripts/tests.upgrade.sh ]]; then
   echo "must be run from repository root"
   exit 255
@@ -17,7 +17,7 @@ fi
 # version with the latest code.
 #
 # v1.13.0 is the earliest version that supports Fortuna.
-DEFAULT_VERSION="1.13.0"
+DEFAULT_VERSION="1.13.5"
 
 VERSION="${1:-${DEFAULT_VERSION}}"
 if [[ -z "${VERSION}" ]]; then
@@ -26,11 +26,11 @@ if [[ -z "${VERSION}" ]]; then
   exit 255
 fi
 
-METALGO_PATH="$(realpath "${METALGO_PATH:-./build/metalgo}")"
+AVALANCHEGO_PATH="$(realpath "${AVALANCHEGO_PATH:-./build/metalgo}")"
 
 #################################
-# download metalgo
-# https://github.com/MetalBlockchain/metalgo/releases
+# download avalanchego
+# https://github.com/ava-labs/avalanchego/releases
 GOARCH=$(go env GOARCH)
 GOOS=$(go env GOOS)
 DOWNLOAD_URL=https://github.com/MetalBlockchain/metalgo/releases/download/v${VERSION}/metalgo-linux-${GOARCH}-v${VERSION}.tar.gz
@@ -67,4 +67,4 @@ source ./scripts/constants.sh
 echo "running upgrade tests against the local cluster with ${AVALANCHEGO_PATH}"
 ./bin/ginkgo -v ./tests/upgrade -- \
   --metalgo-path="/tmp/metalgo-v${VERSION}/metalgo" \
-  --metalgo-path-to-upgrade-to="${METALGO_PATH}"
+  --metalgo-path-to-upgrade-to="${AVALANCHEGO_PATH}"
