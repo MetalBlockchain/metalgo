@@ -7,5 +7,4 @@ cd "${AVALANCHE_PATH}"
 
 # Build the binary before execution to ensure it is always up-to-date. Faster than `go run`.
 ./scripts/build_tmpnetctl.sh
-# tmpnetctl invokes kind-with-registry.sh by name when it creates a cluster.
-PATH="${AVALANCHE_PATH}/scripts:${PATH}" ./build/tmpnetctl "${@}"
+./build/tmpnetctl "${@}"

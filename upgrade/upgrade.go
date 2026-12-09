@@ -62,7 +62,7 @@ var (
 		FortunaTime:               time.Date(2026, time.April, 1, 15, 0, 0, 0, time.UTC),
 		GraniteTime:               time.Date(2026, time.September, 21, 10, 0, 0, 0, time.UTC),
 		GraniteEpochDuration:      5 * time.Minute,
-		HeliconTime:               UnscheduledActivationTime,
+		HeliconTime:               time.Date(2026, time.December, 14, 10, 0, 0, 0, time.UTC),
 	}
 	Default = Config{
 		ApricotPhase1Time:            InitiallyActiveTime,
