@@ -22,7 +22,7 @@ files=$(grep -r --include='**_test.go' --files-with-matches 'func Fuzz' "$fuzzDi
 failed=false
 for file in ${files}
 do
-    funcs=$(grep -oP 'func \K(Fuzz\w*)' "$file")
+    funcs=$(grep -oE 'func (Fuzz[A-Za-z0-9_]*)' "$file" | sed -E 's/^func //')
     for func in ${funcs}
     do
         echo "Fuzzing $func in $file"

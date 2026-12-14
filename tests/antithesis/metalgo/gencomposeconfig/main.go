@@ -13,7 +13,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 )
 
-const baseImageName = "antithesis-avalanchego"
+const baseImageName = "antithesis-metalgo"
 
 // Creates docker-compose.yml and its associated volumes in the target path.
 func main() {

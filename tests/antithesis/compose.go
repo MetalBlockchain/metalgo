@@ -136,7 +136,7 @@ func initComposeConfig(
 // Create a new docker compose project for an antithesis test setup
 // for the provided network configuration.
 func newComposeProject(network *tmpnet.Network, nodeImageName string, workloadImageName string) (*types.Project, error) {
-	networkName := "avalanche-testnet"
+	networkName := "metal-testnet"
 	baseNetworkAddress := "10.0.20"
 
 	services := make(types.Services, len(network.Nodes)+1)
@@ -188,7 +188,7 @@ func newComposeProject(network *tmpnet.Network, nodeImageName string, workloadIm
 			{
 				Type:   types.VolumeTypeBind,
 				Source: fmt.Sprintf("./volumes/%s/logs", serviceName),
-				Target: "/root/.avalanchego/logs",
+				Target: "/root/.metalgo/logs",
 			},
 		}
 
@@ -200,7 +200,7 @@ func newComposeProject(network *tmpnet.Network, nodeImageName string, workloadIm
 				volumes = append(volumes, types.ServiceVolumeConfig{
 					Type:   types.VolumeTypeBind,
 					Source: fmt.Sprintf("./volumes/%s/db", serviceName),
-					Target: "/root/.avalanchego/db",
+					Target: "/root/.metalgo/db",
 				})
 			}
 		}

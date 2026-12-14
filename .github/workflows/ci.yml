@@ -126,7 +126,9 @@ jobs:
         run: ./scripts/run_task.sh lint-all-ci
   links-lint:
     name: Markdown Links Lint
-    runs-on: ubuntu-latest
+    # Pinned to 22.04 because linkspector's bundled puppeteer can't launch
+    # chromium with the AppArmor userns restrictions applied on 24.04 runners.
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - uses: umbrelladocs/action-linkspector@de84085e0f51452a470558693d7d308fbb2fa261 #v1.2.5
@@ -183,19 +185,19 @@ jobs:
       - name: Install qemu (required for cross-platform builds)
         run: |
           sudo apt update
-          sudo apt -y install qemu-system qemu-user-static
+          sudo apt -y install qemu-system qemu-user-binfmt
       - name: Check image build
         shell: bash
         run: ./scripts/run_task.sh test-build-image
-  test_build_antithesis_avalanchego_images:
-    name: Build Antithesis avalanchego images
+  test_build_antithesis_metalgo_images:
+    name: Build Antithesis metalgo images
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-go-for-project
-      - name: Check image build for avalanchego test setup
+      - name: Check image build for metalgo test setup
         shell: bash
-        run: ./scripts/run_task.sh test-build-antithesis-images-avalanchego
+        run: ./scripts/run_task.sh test-build-antithesis-images-metalgo
   test_build_antithesis_xsvm_images:
     name: Build Antithesis xsvm images
     runs-on: ubuntu-latest

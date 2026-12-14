@@ -16,8 +16,8 @@ fi
 # local network, this flag must be updated to the last compatible
 # version with the latest code.
 #
-# v1.13.0 is the earliest version that supports Fortuna.
-DEFAULT_VERSION="1.13.0"
+# v1.13.5 is the earliest released version that supports Fortuna.
+DEFAULT_VERSION="1.13.5"
 
 VERSION="${1:-${DEFAULT_VERSION}}"
 if [[ -z "${VERSION}" ]]; then
@@ -64,7 +64,7 @@ source ./scripts/constants.sh
 
 #################################
 # By default, it runs all upgrade test cases!
-echo "running upgrade tests against the local cluster with ${AVALANCHEGO_PATH}"
+echo "running upgrade tests against the local cluster with ${METALGO_PATH}"
 ./bin/ginkgo -v ./tests/upgrade -- \
   --metalgo-path="/tmp/metalgo-v${VERSION}/metalgo" \
   --metalgo-path-to-upgrade-to="${METALGO_PATH}"

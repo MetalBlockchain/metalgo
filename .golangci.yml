@@ -70,7 +70,7 @@ linters:
         packages:
           deny:
             - pkg: container/list
-              desc: github.com/ava-labs/avalanchego/utils/linked should be used instead.
+              desc: github.com/MetalBlockchain/metalgo/utils/linked should be used instead.
             - pkg: github.com/golang/mock/gomock
               desc: go.uber.org/mock/gomock should be used instead.
             - pkg: github.com/stretchr/testify/assert
@@ -104,9 +104,9 @@ linters:
       no-extra-aliases: false
       # List of aliases
       alias:
-        - pkg: github.com/ava-labs/avalanchego/utils/math
+        - pkg: github.com/MetalBlockchain/metalgo/utils/math
           alias: safemath
-        - pkg: github.com/ava-labs/avalanchego/utils/json
+        - pkg: github.com/MetalBlockchain/metalgo/utils/json
           alias: avajson
     revive:
       rules:
@@ -227,7 +227,7 @@ formatters:
         - standard
         - default
         - blank
-        - prefix(github.com/ava-labs/avalanchego)
+        - prefix(github.com/MetalBlockchain/metalgo)
         - alias
         - dot
       custom-order: true

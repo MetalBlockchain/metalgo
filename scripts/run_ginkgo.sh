@@ -8,4 +8,4 @@ cd "${AVALANCHE_PATH}"
 
 # Installing and then running is faster than `go run`.
 GOBIN="${AVALANCHE_PATH}/build" go install github.com/onsi/ginkgo/v2/ginkgo
-./build/ginkgo "${@}"
+./build/ginkgo "$@"

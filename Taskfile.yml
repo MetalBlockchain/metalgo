@@ -11,7 +11,7 @@ tasks:
     desc: Builds metalgo
     cmd: ./scripts/build.sh
 
-  build-antithesis-images-avalanchego:
+  build-antithesis-images-metalgo:
     desc: Builds docker images for antithesis for the metalgo test setup
     env:
       TEST_SETUP: metalgo
@@ -231,7 +231,7 @@ tasks:
     desc: Runs bootstrap monitor e2e tests
     cmd: bash -x ./scripts/tests.e2e.bootstrap_monitor.sh
 
-  test-build-antithesis-images-avalanchego:
+  test-build-antithesis-images-metalgo:
     desc: Tests the build of antithesis images for the metalgo test setup
     env:
       TEST_SETUP: metalgo

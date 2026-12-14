@@ -2,12 +2,12 @@
 ARG BUILDER_IMAGE_TAG=INVALID # This value is not intended to be used but silences a warning
 
 # ============= Compilation Stage ================
-FROM antithesis-avalanchego-builder:$BUILDER_IMAGE_TAG AS builder
+FROM antithesis-metalgo-builder:$BUILDER_IMAGE_TAG AS builder
 
 # The workdir is hard-coded since this Dockerfile is only intended for instrumented builds.
 WORKDIR /instrumented/customer
 
-# Build avalanchego with race detection (-r) enabled.
+# Build metalgo with race detection (-r) enabled.
 RUN ./scripts/build.sh -r
 
 # ============= Cleanup Stage ================
@@ -25,9 +25,9 @@ COPY --from=builder /instrumented/symbols /symbols
 COPY --from=builder /opt/antithesis/lib/libvoidstar.so /usr/lib/libvoidstar.so
 
 # Use the same path as the uninstrumented node image for consistency
-WORKDIR /avalanchego/build
+WORKDIR /metalgo/build
 
 # Copy the executable into the container
-COPY --from=builder /instrumented/customer/build/avalanchego ./avalanchego
+COPY --from=builder /instrumented/customer/build/metalgo ./metalgo
 
-CMD [ "./avalanchego" ]
+CMD [ "./metalgo" ]
