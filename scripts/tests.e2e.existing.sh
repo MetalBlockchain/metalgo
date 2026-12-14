@@ -31,7 +31,7 @@ unset TMPNET_NETWORK_DIR
 
 print_separator
 echo "starting initial test run that should create the reusable network"
-./scripts/tests.e2e.sh --reuse-network --ginkgo.focus-file=xsvm.go "${@}"
+./scripts/tests.e2e.sh --reuse-network --ginkgo.focus-file=xsvm.go "$@"
 
 print_separator
 echo "determining the network path of the reusable network created by the first test run"
@@ -41,7 +41,7 @@ INITIAL_NETWORK_DIR="$(realpath "${SYMLINK_PATH}")"
 print_separator
 echo "starting second test run that should reuse the network created by the first run"
 echo "the network is first restarted to verify that the network state was correctly serialized"
-./scripts/tests.e2e.sh --restart-network --ginkgo.focus-file=xsvm.go "${@}"
+./scripts/tests.e2e.sh --restart-network --ginkgo.focus-file=xsvm.go "$@"
 
 SUBSEQUENT_NETWORK_DIR="$(realpath "${SYMLINK_PATH}")"
 echo "checking that the symlink path remains the same, indicating that the network was reused"

@@ -20,10 +20,10 @@ fi
 # the instructions to build non-portable BLST.
 source ./scripts/constants.sh
 
-E2E_ARGS=("${@}")
+E2E_ARGS=("$@")
 
 # If not running in kubernetes, default to using a local metalgo binary
-if ! [[ "${E2E_ARGS[*]}" =~ "--runtime=kube" && ! "${E2E_ARGS[*]}" =~ "--metalgo-path" ]]; then
+if ! [[ "${E2E_ARGS[*]:-}" =~ "--runtime=kube" && ! "${E2E_ARGS[*]:-}" =~ "--metalgo-path" ]]; then
   # Ensure an absolute path to avoid dependency on the working directory of script execution.
   METALGO_PATH="$(realpath "${METALGO_PATH:-./build/metalgo}")"
   E2E_ARGS+=("--metalgo-path=${METALGO_PATH}")
@@ -59,4 +59,4 @@ fi
 
 #################################
 # shellcheck disable=SC2086
-./bin/ginkgo ${GINKGO_ARGS} -v ./tests/e2e -- "${E2E_ARGS[@]}"
+./bin/ginkgo ${GINKGO_ARGS} -v ./tests/e2e -- ${E2E_ARGS[@]+"${E2E_ARGS[@]}"}

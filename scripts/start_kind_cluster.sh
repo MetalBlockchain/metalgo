@@ -12,4 +12,4 @@ for arg in "$@"; do
     START_CLUSTER_ARGS+=("${arg}")
   fi
 done
-./bin/tmpnetctl start-kind-cluster "${START_CLUSTER_ARGS[@]}"
+./bin/tmpnetctl start-kind-cluster ${START_CLUSTER_ARGS[@]+"${START_CLUSTER_ARGS[@]}"}

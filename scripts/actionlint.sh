@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.1 "${@}"
+go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.1 "$@"
 
 echo "Checking use of scripts/* in GitHub Actions workflows..."
 SCRIPT_USAGE=
