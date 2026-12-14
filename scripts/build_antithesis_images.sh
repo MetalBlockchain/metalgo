@@ -97,7 +97,7 @@ else
   echo "Generating compose configuration for ${TEST_SETUP}"
   gen_antithesis_compose_config "${IMAGE_TAG}" "${METAL_PATH}/tests/antithesis/xsvm/gencomposeconfig" \
                                 "${METAL_PATH}/build/antithesis/xsvm" \
-                                "METALGO_PATH=${METAL_PATH}/build/metalgo METALGO_PLUGIN_DIR=${HOME}/.metalgo/plugins"
+                                "METALGO_PATH=${METAL_PATH}/build/metalgo AVAGO_PLUGIN_DIR=${HOME}/.metalgo/plugins"
 
   build_antithesis_images_for_avalanchego "${TEST_SETUP}" "${IMAGE_PREFIX}" "${METAL_PATH}/vms/example/xsvm/Dockerfile"
 fi
