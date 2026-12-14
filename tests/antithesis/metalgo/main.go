@@ -55,7 +55,7 @@ func main() {
 	c := antithesis.NewConfig(
 		tc,
 		&tmpnet.Network{
-			Owner: "antithesis-avalanchego",
+			Owner: "antithesis-metalgo",
 		},
 	)
 	ctx := tests.DefaultNotifyContext(c.Duration, tc.DeferCleanup)

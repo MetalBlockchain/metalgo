@@ -1,4 +1,4 @@
-name: Trigger Antithesis Avalanchego Setup
+name: Trigger Antithesis Metalgo Setup
 
 on:
   schedule:
@@ -21,8 +21,8 @@ on:
         type: string
 
 jobs:
-  antithesis_avalanchego:
-    name: Run Antithesis Avalanchego Test Setup
+  antithesis_metalgo:
+    name: Run Antithesis Metalgo Test Setup
     runs-on: ubuntu-latest
     steps:
       - uses: antithesishq/antithesis-trigger-action@b7d0c9d1d9316bd4de73a44144c56636ea3a64ba #v0.8
@@ -32,8 +32,8 @@ jobs:
           username: ${{ secrets.ANTITHESIS_USERNAME }}
           password: ${{ secrets.ANTITHESIS_PASSWORD }}
           github_token: ${{ secrets.ANTITHESIS_GH_PAT }}
-          config_image: antithesis-avalanchego-config:${{ github.event.inputs.image_tag || 'latest' }}
-          images: antithesis-avalanchego-workload:${{ github.event.inputs.image_tag || 'latest' }};antithesis-avalanchego-node:${{ github.event.inputs.image_tag || 'latest' }}
+          config_image: antithesis-metalgo-config:${{ github.event.inputs.image_tag || 'latest' }}
+          images: antithesis-metalgo-workload:${{ github.event.inputs.image_tag || 'latest' }};antithesis-metalgo-node:${{ github.event.inputs.image_tag || 'latest' }}
           email_recipients: ${{ github.event.inputs.recipients || secrets.ANTITHESIS_RECIPIENTS }}
           # Duration is in hours
           additional_parameters: |-

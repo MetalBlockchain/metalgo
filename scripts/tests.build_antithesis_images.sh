@@ -13,8 +13,8 @@ set -euo pipefail
 # public github runners. `docker-compose` (the v1 plugin) is not installed by default.
 
 # e.g.,
-# TEST_SETUP=avalanchego ./scripts/tests.build_antithesis_images.sh         # Test build of images for avalanchego test setup
-# DEBUG=1 TEST_SETUP=avalanchego ./scripts/tests.build_antithesis_images.sh # Retain the temporary compose path for troubleshooting
+# TEST_SETUP=metalgo ./scripts/tests.build_antithesis_images.sh         # Test build of images for metalgo test setup
+# DEBUG=1 TEST_SETUP=metalgo ./scripts/tests.build_antithesis_images.sh # Retain the temporary compose path for troubleshooting
 
 AVALANCHE_PATH=$( cd "$( dirname "${BASH_SOURCE[0]}" )"; cd .. && pwd )
 
@@ -28,10 +28,6 @@ bash -x "${AVALANCHE_PATH}"/scripts/build_antithesis_images.sh
 
 # Test the images
 export IMAGE_NAME="antithesis-${TEST_SETUP}-config"
-if [[ "${TEST_SETUP}" == "metalgo" ]]; then
-  # The metalgo test setup keeps the upstream antithesis-avalanchego image names
-  export IMAGE_NAME="antithesis-avalanchego-config"
-fi
 export DEBUG="${DEBUG:-}"
 set -x
 . "${AVALANCHE_PATH}"/scripts/lib_test_antithesis_images.sh

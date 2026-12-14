@@ -2,12 +2,12 @@
 ARG BUILDER_IMAGE_TAG=INVALID # This value is not intended to be used but silences a warning
 
 # ============= Compilation Stage ================
-FROM antithesis-avalanchego-builder:$BUILDER_IMAGE_TAG AS builder
+FROM antithesis-metalgo-builder:$BUILDER_IMAGE_TAG AS builder
 
 # The workdir is hard-coded since this Dockerfile is only intended for instrumented builds.
 WORKDIR /instrumented/customer
 
-# Build avalanchego with race detection (-r) enabled.
+# Build metalgo with race detection (-r) enabled.
 RUN ./scripts/build.sh -r
 
 # ============= Cleanup Stage ================

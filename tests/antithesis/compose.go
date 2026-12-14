@@ -136,7 +136,7 @@ func initComposeConfig(
 // Create a new docker compose project for an antithesis test setup
 // for the provided network configuration.
 func newComposeProject(network *tmpnet.Network, nodeImageName string, workloadImageName string) (*types.Project, error) {
-	networkName := "avalanche-testnet"
+	networkName := "metal-testnet"
 	baseNetworkAddress := "10.0.20"
 
 	services := make(types.Services, len(network.Nodes)+1)
