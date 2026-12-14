@@ -151,9 +151,8 @@ can be performed against master or an arbitrary branch:
    of the scheduled runs.
  - Wait for the publication job to complete successfully so that the
    images are available to be tested against.
- - Select one of the [Trigger Antithesis Metalgo
-   Setup](https://github.com/MetalBlockchain/metalgo/actions/workflows/trigger-antithesis-metalgo.yml)
-   or [Trigger Antithesis XSVM
+ - Select one of the 'Trigger Antithesis Metalgo Setup' or [Trigger
+   Antithesis XSVM
    Setup](https://github.com/MetalBlockchain/metalgo/actions/workflows/trigger-antithesis-xsvm.yml)
    workflows on the left.
  - Find the 'Run workflow' drop-down on the right and trigger the
