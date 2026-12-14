@@ -126,7 +126,9 @@ jobs:
         run: ./scripts/run_task.sh lint-all-ci
   links-lint:
     name: Markdown Links Lint
-    runs-on: ubuntu-latest
+    # Pinned to 22.04 because linkspector's bundled puppeteer can't launch
+    # chromium with the AppArmor userns restrictions applied on 24.04 runners.
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - uses: umbrelladocs/action-linkspector@de84085e0f51452a470558693d7d308fbb2fa261 #v1.2.5

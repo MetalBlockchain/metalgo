@@ -28,6 +28,10 @@ bash -x "${AVALANCHE_PATH}"/scripts/build_antithesis_images.sh
 
 # Test the images
 export IMAGE_NAME="antithesis-${TEST_SETUP}-config"
+if [[ "${TEST_SETUP}" == "metalgo" ]]; then
+  # The metalgo test setup keeps the upstream antithesis-avalanchego image names
+  export IMAGE_NAME="antithesis-avalanchego-config"
+fi
 export DEBUG="${DEBUG:-}"
 set -x
 . "${AVALANCHE_PATH}"/scripts/lib_test_antithesis_images.sh

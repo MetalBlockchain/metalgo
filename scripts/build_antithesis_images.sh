@@ -52,13 +52,24 @@ function build_antithesis_images_for_avalanchego {
   local uninstrumented_node_dockerfile=$3
   local node_only=${4:-}
 
+  # The metalgo test setup is based on the upstream avalanchego test setup, so
+  # its files are still found under tests/antithesis/avalanchego and its images
+  # keep the upstream antithesis-avalanchego naming (which the Antithesis
+  # notebooks reference by name).
+  local test_dir="${test_setup}"
+  local base_image_name="antithesis-${test_setup}"
+  if [[ "${test_setup}" == "metalgo" ]]; then
+    test_dir="avalanchego"
+    base_image_name="antithesis-avalanchego"
+  fi
+
   if [[ -z "${node_only}" ]]; then
     echo "Building node image for ${test_setup}"
   else
     echo "Building images for ${test_setup}"
   fi
-  build_antithesis_images "${GO_VERSION}" "${image_prefix}" "antithesis-${test_setup}" "${IMAGE_TAG}" "${IMAGE_TAG}" \
-                          "${METAL_PATH}/tests/antithesis/${test_setup}/Dockerfile" "${uninstrumented_node_dockerfile}" \
+  build_antithesis_images "${GO_VERSION}" "${image_prefix}" "${base_image_name}" "${IMAGE_TAG}" "${IMAGE_TAG}" \
+                          "${METAL_PATH}/tests/antithesis/${test_dir}/Dockerfile" "${uninstrumented_node_dockerfile}" \
                           "${METAL_PATH}" "${node_only}"
 }
 
