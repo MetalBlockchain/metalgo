@@ -32,7 +32,7 @@ jobs:
 
       # Runs a single command using the runners shell
       - name: Build the metalgo binary
-        run: ./scripts/build.sh
+        run: ./scripts/run_task.sh build
 
       - name: Try to get tag from git
         if: "${{ github.event.inputs.tag == '' }}"
@@ -49,7 +49,7 @@ jobs:
         shell: bash
 
       - name: Create zip file
-        run: 7z a metalgo-macos-${TAG}.zip build/metalgo
+        run: 7z a "metalgo-macos-${TAG}.zip" build/metalgo
         env:
           TAG: ${{ env.TAG }}
 
@@ -66,7 +66,7 @@ jobs:
           aws-region: us-east-1
 
       - name: Upload file to S3
-        run: aws s3 cp metalgo-macos-${{ env.TAG }}.zip s3://${BUCKET}/macos/
+        run: aws s3 cp "metalgo-macos-${{ env.TAG }}.zip" "s3://${BUCKET}/macos/"
         env:
           BUCKET: ${{ secrets.BUCKET }}
 

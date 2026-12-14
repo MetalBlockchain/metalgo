@@ -150,7 +150,7 @@ func getLatestImageDetails(
 			Containers: []corev1.Container{
 				{
 					Name:    containerName,
-					Command: []string{"./avalanchego"},
+					Command: []string{"./metalgo"},
 					Args:    []string{"--version-json"},
 					Image:   baseImageName + ":latest",
 				},

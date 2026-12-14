@@ -25,9 +25,9 @@ COPY --from=builder /instrumented/symbols /symbols
 COPY --from=builder /opt/antithesis/lib/libvoidstar.so /usr/lib/libvoidstar.so
 
 # Use the same path as the uninstrumented node image for consistency
-WORKDIR /avalanchego/build
+WORKDIR /metalgo/build
 
 # Copy the executable into the container
-COPY --from=builder /instrumented/customer/build/avalanchego ./avalanchego
+COPY --from=builder /instrumented/customer/build/metalgo ./metalgo
 
-CMD [ "./avalanchego" ]
+CMD [ "./metalgo" ]

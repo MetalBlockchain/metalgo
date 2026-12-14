@@ -23,6 +23,6 @@ FROM $AVALANCHEGO_NODE_IMAGE AS execution
 ARG BUILDER_WORKDIR
 
 # Copy the executable into the container
-COPY --from=builder $BUILDER_WORKDIR/build/antithesis-avalanchego-workload ./workload
+COPY --from=builder $BUILDER_WORKDIR/build/antithesis-metalgo-workload ./workload
 
 CMD [ "./workload" ]

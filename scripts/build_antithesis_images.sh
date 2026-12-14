@@ -19,6 +19,10 @@ fi
 # Directory above this script
 METAL_PATH=$( cd "$( dirname "${BASH_SOURCE[0]}" )"; cd .. && pwd )
 
+# Load the constants and the git commit hash
+source "${METAL_PATH}"/scripts/constants.sh
+source "${METAL_PATH}"/scripts/git_commit.sh
+
 # Import common functions used to build images for antithesis test setups
 source "${METAL_PATH}"/scripts/lib_build_antithesis_images.sh
 
@@ -28,7 +32,6 @@ IMAGE_PREFIX="${IMAGE_PREFIX:-}"
 IMAGE_TAG="${IMAGE_TAG:-}"
 if [[ -z "${IMAGE_TAG}" ]]; then
   # Default to tagging with the commit hash
-  source "${METAL_PATH}"/scripts/constants.sh
   IMAGE_TAG="${commit_hash}"
 fi
 

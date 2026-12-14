@@ -35,7 +35,7 @@ function copy_source() {
         mkdir -p "$dest"
 
         if [ -d "$source" ]; then
-            time cp -r "$source"/* "$dest/"
+            time cp -R "$source"/* "$dest/"
         elif [ -f "$source" ]; then
             time cp "$source" "$dest/"
         else
