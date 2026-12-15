@@ -11,11 +11,10 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/internal/blocktest"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBlockGetters(t *testing.T) {

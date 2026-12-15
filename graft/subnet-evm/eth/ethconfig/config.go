@@ -30,13 +30,13 @@ package ethconfig
 import (
 	"time"
 
+	"github.com/MetalBlockchain/libevm/common"
+	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/txpool/blobpool"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/txpool/legacypool"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/eth/gasprice"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/miner"
-	"github.com/MetalBlockchain/libevm/common"
-	"github.com/MetalBlockchain/libevm/params"
 )
 
 // DefaultFullGPOConfig contains default gasprice oracle settings for full node.

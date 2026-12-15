@@ -9,12 +9,6 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/libevm/eventual"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
-	// Imported for [snowtest.Context] comment resolution.
-	_ "github.com/MetalBlockchain/metalgo/snow/snowtest"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/snow/validators"
@@ -22,6 +16,11 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/utils/timer/mockable"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	// Imported for [snowtest.Context] comment resolution.
+	_ "github.com/MetalBlockchain/metalgo/snow/snowtest"
 )
 
 // Peer defines the minimal surface for using the [Sender] and [Connect]

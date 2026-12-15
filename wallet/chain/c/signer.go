@@ -9,7 +9,6 @@ import (
 	"fmt"
 
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 	"github.com/MetalBlockchain/metalgo/ids"

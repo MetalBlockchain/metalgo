@@ -12,10 +12,9 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/stretchr/testify/require"
 )
 
 func TestClearAllSyncSegments(t *testing.T) {

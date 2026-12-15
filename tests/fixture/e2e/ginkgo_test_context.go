@@ -7,12 +7,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/onsi/ginkgo/v2"
-	"go.uber.org/zap/zapcore"
-
 	"github.com/MetalBlockchain/metalgo/tests"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
+	"github.com/onsi/ginkgo/v2"
+	"go.uber.org/zap/zapcore"
 )
 
 var _ tests.TestContext = (*GinkgoTestContext)(nil)

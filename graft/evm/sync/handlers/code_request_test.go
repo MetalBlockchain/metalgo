@@ -11,13 +11,12 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/ethdb/memorydb"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message/messagetest"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers/stats/statstest"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 
 	ethparams "github.com/MetalBlockchain/libevm/params"
 )

@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/database/pebbledb"
 )
 

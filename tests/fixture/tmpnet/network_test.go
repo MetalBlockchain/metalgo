@@ -6,9 +6,8 @@ package tmpnet
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/stretchr/testify/require"
 )
 
 func TestNetworkSerialization(t *testing.T) {

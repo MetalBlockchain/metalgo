@@ -33,8 +33,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/libevm/common"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 )
 
 func TestUnmarshalJSONNewFilterArgs(t *testing.T) {

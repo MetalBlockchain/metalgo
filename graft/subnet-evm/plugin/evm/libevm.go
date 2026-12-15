@@ -5,7 +5,6 @@ package evm
 
 import (
 	"github.com/MetalBlockchain/libevm/libevm"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/customtypes"

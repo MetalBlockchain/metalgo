@@ -6,9 +6,8 @@ package nftfx
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/vms/components/verify"
+	"github.com/stretchr/testify/require"
 )
 
 func TestCredentialState(t *testing.T) {

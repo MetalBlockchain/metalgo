@@ -452,7 +452,7 @@ tasks:
       TEST_SETUP: avalanchego
     cmds:
       - task: build-race
-      - cmd: '{{.NIX_RUN}} go run ./tests/antithesis/avalanchego --avalanchego-path=./build/avalanchego --duration=120s'
+      - cmd: '{{.NIX_RUN}} go run ./tests/antithesis/avalanchego --metalgo-path=./build/metalgo --duration=120s'
       - cmd: '{{.NIX_RUN}} bash -x ./scripts/tests.build_antithesis_images.sh'
 
   test-build-antithesis-images-subnet-evm:
@@ -462,7 +462,7 @@ tasks:
     cmds:
       - task: build-race
       - task: build-subnet-evm
-      - cmd: "{{.NIX_RUN}} bash -c 'cd graft/subnet-evm && go run ./tests/antithesis --avalanchego-path=../../build/avalanchego --plugin-dir=../../build/plugins --duration=120s'"
+      - cmd: "{{.NIX_RUN}} bash -c 'cd graft/subnet-evm && go run ./tests/antithesis --metalgo-path=../../build/metalgo --plugin-dir=../../build/plugins --duration=120s'"
       - cmd: '{{.NIX_RUN}} bash -x ./scripts/tests.build_antithesis_images.sh'
 
   test-build-image:
@@ -554,14 +554,14 @@ tasks:
     cmds:
       - task: generate-load-contract-bindings
       - task: build
-      - cmd: '{{.NIX_RUN}} go run ./tests/load/main --avalanchego-path=./build/avalanchego {{.CLI_ARGS}}'
+      - cmd: '{{.NIX_RUN}} go run ./tests/load/main --metalgo-path=./build/metalgo {{.CLI_ARGS}}'
 
   test-load-ci:
     desc: Runs load tests with the standard CI timeout
     cmds:
       - task: generate-load-contract-bindings
       - task: build
-      - cmd: '{{.NIX_RUN}} go run ./tests/load/main --avalanchego-path=./build/avalanchego --load-timeout=30s'
+      - cmd: '{{.NIX_RUN}} go run ./tests/load/main --metalgo-path=./build/metalgo --load-timeout=30s'
 
   test-load-exclusive:
     desc: Runs load tests against kube with exclusive scheduling
@@ -573,7 +573,7 @@ tasks:
     cmds:
       - task: generate-load-contract-bindings
       - task: build
-      - cmd: '{{.NIX_RUN}} go run ./tests/load/main --avalanchego-path=./build/avalanchego --load-timeout=30m --firewood'
+      - cmd: '{{.NIX_RUN}} go run ./tests/load/main --metalgo-path=./build/metalgo --load-timeout=30m --firewood'
 
   test-load-kube:
     desc: Runs load tests against a kubernetes cluster

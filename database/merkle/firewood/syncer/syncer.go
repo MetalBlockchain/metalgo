@@ -8,15 +8,14 @@ import (
 	"context"
 	"errors"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/database/merkle/sync"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/maybe"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var (

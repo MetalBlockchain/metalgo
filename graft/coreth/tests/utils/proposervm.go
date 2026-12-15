@@ -13,7 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/log"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap1"

@@ -11,10 +11,9 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
 
 	_ "embed"
-
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
 )
 
 // AllowList is an abstraction that allows other precompiles to manage

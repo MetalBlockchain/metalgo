@@ -19,10 +19,6 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/trie"
-	"go.uber.org/zap"
-
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/extstate"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customheader"
@@ -42,6 +38,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/gastime"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/x/blockdb"
+	"go.uber.org/zap"
+
+	_ "embed"
 
 	corethparams "github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	corethwarp "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"

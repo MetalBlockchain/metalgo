@@ -11,10 +11,6 @@ import (
 	"reflect"
 	"sync"
 
-	"github.com/gorilla/rpc/v2"
-	"github.com/prometheus/client_golang/prometheus"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/versiondb"
@@ -36,6 +32,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/avm/utxo"
 	"github.com/MetalBlockchain/metalgo/vms/components/avax"
 	"github.com/MetalBlockchain/metalgo/vms/txs/mempool"
+	"github.com/gorilla/rpc/v2"
+	"github.com/prometheus/client_golang/prometheus"
+	"go.uber.org/zap"
 
 	blockbuilder "github.com/MetalBlockchain/metalgo/vms/avm/block/builder"
 	blockexecutor "github.com/MetalBlockchain/metalgo/vms/avm/block/executor"

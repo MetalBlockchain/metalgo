@@ -4,9 +4,8 @@
 package metrics
 
 import (
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 const txLabel = "tx"

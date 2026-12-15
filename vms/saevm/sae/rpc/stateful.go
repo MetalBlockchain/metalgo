@@ -22,11 +22,10 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm/ethapi"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/rpc"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
+	"go.uber.org/zap"
 )
 
 var noopRelease tracers.StateReleaseFunc = func() {}

@@ -8,11 +8,10 @@ import (
 	"os"
 	"time"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/tests"
 	"github.com/MetalBlockchain/metalgo/tests/antithesis"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
+	"go.uber.org/zap"
 )
 
 const (

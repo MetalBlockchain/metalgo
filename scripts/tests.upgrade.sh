@@ -29,8 +29,8 @@ fi
 AVALANCHEGO_PATH="$(realpath "${AVALANCHEGO_PATH:-./build/metalgo}")"
 
 #################################
-# download avalanchego
-# https://github.com/ava-labs/avalanchego/releases
+# download metalgo
+# https://github.com/MetalBlockchain/metalgo/releases
 GOARCH=$(go env GOARCH)
 GOOS=$(go env GOOS)
 DOWNLOAD_URL=https://github.com/MetalBlockchain/metalgo/releases/download/v${VERSION}/metalgo-linux-${GOARCH}-v${VERSION}.tar.gz

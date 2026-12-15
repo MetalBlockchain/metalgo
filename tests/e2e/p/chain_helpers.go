@@ -6,9 +6,6 @@ package p
 import (
 	"time"
 
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/api/info"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/e2e"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
@@ -17,6 +14,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/crypto/secp256k1"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
 )
 
 func requireHeliconActivated(tc *e2e.GinkgoTestContext, infoClient *info.Client) {

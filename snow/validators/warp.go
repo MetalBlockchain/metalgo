@@ -7,13 +7,12 @@ import (
 	"bytes"
 	"encoding/json"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 	"github.com/MetalBlockchain/metalgo/utils/formatting"
 	"github.com/MetalBlockchain/metalgo/utils/math"
+	"golang.org/x/exp/maps"
 
 	avajson "github.com/MetalBlockchain/metalgo/utils/json"
 )

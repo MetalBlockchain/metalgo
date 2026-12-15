@@ -7,11 +7,10 @@ import (
 	"context"
 	"fmt"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/summary"
+	"go.uber.org/zap"
 )
 
 func (vm *VM) StateSyncEnabled(ctx context.Context) (bool, error) {

@@ -9,9 +9,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -25,6 +22,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/dynamic"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx/txtest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestDelayExponent(t *testing.T) {

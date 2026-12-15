@@ -36,9 +36,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/customtypes"
-	"github.com/MetalBlockchain/libevm/common"
 )
 
 func TestMain(m *testing.M) {

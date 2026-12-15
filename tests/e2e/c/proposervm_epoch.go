@@ -8,10 +8,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api/info"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient"
 	"github.com/MetalBlockchain/metalgo/tests"
@@ -19,6 +15,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/crypto/secp256k1"
 	"github.com/MetalBlockchain/metalgo/utils/units"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 )
 
 var _ = e2e.DescribeCChain("[ProposerVM Epoch]", func() {

@@ -10,7 +10,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/rlp"
-
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
 
 	ethtypes "github.com/MetalBlockchain/libevm/core/types"

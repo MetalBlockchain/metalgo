@@ -7,11 +7,10 @@ import (
 	"context"
 	"sync"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/vms/components/avax"
+	"golang.org/x/exp/maps"
 )
 
 var (

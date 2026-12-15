@@ -7,9 +7,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/gorilla/rpc/v2"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/gorilla/rpc/v2"
 
 	avajson "github.com/MetalBlockchain/metalgo/utils/json"
 )

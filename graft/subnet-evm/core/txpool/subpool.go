@@ -31,10 +31,10 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/event"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/holiman/uint256"
 )
 

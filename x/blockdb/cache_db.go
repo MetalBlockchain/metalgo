@@ -6,10 +6,9 @@ package blockdb
 import (
 	"sync/atomic"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/database"
+	"go.uber.org/zap"
 )
 
 var _ database.HeightIndex = (*cacheDB)(nil)

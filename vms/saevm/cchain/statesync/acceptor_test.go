@@ -8,9 +8,8 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
+	"github.com/stretchr/testify/require"
 
 	enginecommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	saestatesync "github.com/MetalBlockchain/metalgo/vms/saevm/statesync"

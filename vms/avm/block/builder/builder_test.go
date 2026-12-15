@@ -8,10 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/codec/codecmock"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
@@ -34,6 +30,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/avm/txs/txsmock"
 	"github.com/MetalBlockchain/metalgo/vms/components/avax"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 
 	blkexecutor "github.com/MetalBlockchain/metalgo/vms/avm/block/executor"
 	txexecutor "github.com/MetalBlockchain/metalgo/vms/avm/txs/executor"

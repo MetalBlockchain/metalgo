@@ -9,10 +9,6 @@ import (
 	"math/big"
 
 	"github.com/MetalBlockchain/libevm/common"
-
-	// Imported for [atomic.UnsignedExportTx.Burned] comment resolution.
-	_ "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/extstate"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow"
@@ -24,6 +20,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
 	"github.com/MetalBlockchain/metalgo/vms/components/avax"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
+
+	// Imported for [atomic.UnsignedExportTx.Burned] comment resolution.
+	_ "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 
 	chainsatomic "github.com/MetalBlockchain/metalgo/chains/atomic"
 )

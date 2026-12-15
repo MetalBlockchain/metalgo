@@ -10,9 +10,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/prometheus/common/expfmt"
-
 	"github.com/MetalBlockchain/metalgo/utils/rpc"
+	"github.com/prometheus/common/expfmt"
 
 	dto "github.com/prometheus/client_model/go"
 )

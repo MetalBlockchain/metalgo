@@ -6,10 +6,9 @@ package txpool
 import (
 	"testing"
 
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 	"github.com/holiman/uint256"
 	"github.com/stretchr/testify/require"
-
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 )
 
 func TestTxHeap(t *testing.T) {

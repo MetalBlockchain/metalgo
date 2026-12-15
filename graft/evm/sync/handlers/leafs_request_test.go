@@ -16,8 +16,6 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/trie"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/evm/core/state/snapshot"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
@@ -25,6 +23,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers/stats/statstest"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/synctest"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 )
 
 func TestLeafsRequestHandler_OnLeafsRequest(t *testing.T) {

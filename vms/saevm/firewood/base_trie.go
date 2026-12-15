@@ -6,12 +6,12 @@ package firewood
 import (
 	"errors"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/trie"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 )
 
 func accountKey(addr common.Address) []byte {

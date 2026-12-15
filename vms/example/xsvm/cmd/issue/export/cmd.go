@@ -8,11 +8,10 @@ import (
 	"log"
 	"time"
 
-	"github.com/spf13/cobra"
-
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/api"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/status"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/tx"
+	"github.com/spf13/cobra"
 )
 
 func Command() *cobra.Command {

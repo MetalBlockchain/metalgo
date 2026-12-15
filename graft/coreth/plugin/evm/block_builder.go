@@ -11,9 +11,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/log"
-	"github.com/holiman/uint256"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/txpool"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
@@ -21,6 +18,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/utils/lock"
 	"github.com/MetalBlockchain/metalgo/utils/timer/mockable"
+	"github.com/holiman/uint256"
+	"go.uber.org/zap"
 
 	commonEng "github.com/MetalBlockchain/metalgo/snow/engine/common"
 )

@@ -9,14 +9,6 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
-	// Imported for [vm.VerifierBackend] comment resolution.
-	_ "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/vm"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -24,6 +16,13 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx/txtest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	// Imported for [vm.VerifierBackend] comment resolution.
+	_ "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/vm"
 
 	. "github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
 )

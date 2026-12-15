@@ -16,13 +16,12 @@ import (
 	"sync/atomic"
 
 	"github.com/DataDog/zstd"
-	"github.com/cespare/xxhash/v2"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/utils/compression"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/cespare/xxhash/v2"
+	"go.uber.org/zap"
 
 	safemath "github.com/MetalBlockchain/metalgo/utils/math"
 )

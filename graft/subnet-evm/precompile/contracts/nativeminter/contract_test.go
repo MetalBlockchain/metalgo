@@ -10,15 +10,14 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/math"
 	"github.com/MetalBlockchain/libevm/core/vm"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/extstate"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist/allowlisttest"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/nativeminter"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompiletest"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 
 	ethtypes "github.com/MetalBlockchain/libevm/core/types"
 )

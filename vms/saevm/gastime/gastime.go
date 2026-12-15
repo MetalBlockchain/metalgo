@@ -9,11 +9,10 @@ import (
 	"math"
 	"time"
 
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/utils/math/intmath"
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/proxytime"
+	"github.com/holiman/uint256"
 )
 
 //go:generate go run github.com/StephenButtolph/canoto/canoto $GOFILE

@@ -8,10 +8,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/snow/snowtest"
+	"github.com/stretchr/testify/require"
 )
 
 func TestRejectMiddleware(t *testing.T) {

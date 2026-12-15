@@ -15,11 +15,6 @@ import (
 	reflect "reflect"
 	time "time"
 
-	rpc "github.com/MetalBlockchain/metalgo/graft/evm/rpc"
-	commontype "github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
-	consensus "github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
-	core "github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
-	params "github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	accounts "github.com/MetalBlockchain/libevm/accounts"
 	common "github.com/MetalBlockchain/libevm/common"
 	bloombits "github.com/MetalBlockchain/libevm/core/bloombits"
@@ -28,6 +23,11 @@ import (
 	vm "github.com/MetalBlockchain/libevm/core/vm"
 	ethdb "github.com/MetalBlockchain/libevm/ethdb"
 	event "github.com/MetalBlockchain/libevm/event"
+	rpc "github.com/MetalBlockchain/metalgo/graft/evm/rpc"
+	commontype "github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
+	consensus "github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
+	core "github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
+	params "github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	gomock "go.uber.org/mock/gomock"
 )
 

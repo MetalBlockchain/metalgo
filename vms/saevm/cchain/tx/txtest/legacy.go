@@ -7,15 +7,14 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
-	// Imported for [vm.VerifierBackend] comment resolution.
-	_ "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/vm"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/stretchr/testify/require"
+
+	// Imported for [vm.VerifierBackend] comment resolution.
+	_ "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/vm"
 )
 
 var errUnexpectedCredentialType = errors.New("unexpected credential type")
