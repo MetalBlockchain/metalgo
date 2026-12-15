@@ -6,10 +6,9 @@ package txpool
 import (
 	"container/heap"
 
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/holiman/uint256"
 )
 
 type txEntry struct {

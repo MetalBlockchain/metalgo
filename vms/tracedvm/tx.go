@@ -6,10 +6,9 @@ package tracedvm
 import (
 	"context"
 
-	"go.opentelemetry.io/otel/attribute"
-
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowstorm"
 	"github.com/MetalBlockchain/metalgo/trace"
+	"go.opentelemetry.io/otel/attribute"
 
 	oteltrace "go.opentelemetry.io/otel/trace"
 )

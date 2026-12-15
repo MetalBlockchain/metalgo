@@ -14,8 +14,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/txpool"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/params"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
@@ -23,6 +21,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/txgossip"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/worstcase"
+	"go.uber.org/zap"
 
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
 	saetypes "github.com/MetalBlockchain/metalgo/vms/saevm/types"

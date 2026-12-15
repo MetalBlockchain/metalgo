@@ -7,9 +7,8 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 )
 
 func TestSet(t *testing.T) {

@@ -12,14 +12,13 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/vmerrors"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/stretchr/testify/require"
 
 	ethparams "github.com/MetalBlockchain/libevm/params"
 )

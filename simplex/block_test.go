@@ -9,16 +9,15 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/StephenButtolph/canoto"
-	"github.com/ava-labs/simplex"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman/snowmantest"
 	"github.com/MetalBlockchain/metalgo/snow/engine/enginetest"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block/blocktest"
 	"github.com/MetalBlockchain/metalgo/snow/snowtest"
+	"github.com/StephenButtolph/canoto"
+	"github.com/ava-labs/simplex"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBlockSerialization(t *testing.T) {

@@ -8,13 +8,12 @@ import (
 	"math"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/synctest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/stretchr/testify/require"
 )
 
 func sync(t *testing.T, srcSUT, dstSUT *SUT) error {
@@ -77,7 +76,7 @@ func TestSyncer_BonusBlock(t *testing.T) {
 		},
 		{
 			name:      "non_mainnet_applies_bonus",
-			networkID: constants.FujiID,
+			networkID: constants.TahoeID,
 		},
 	}
 

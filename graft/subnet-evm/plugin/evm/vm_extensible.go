@@ -7,8 +7,6 @@ import (
 	"context"
 	"errors"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/database/versiondb"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/engine"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
@@ -17,6 +15,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/extension"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var _ extension.InnerVM = (*VM)(nil)

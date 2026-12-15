@@ -31,9 +31,9 @@ import (
 	"context"
 	"math/big"
 
+	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
-	"github.com/MetalBlockchain/libevm/core/types"
 	lru "github.com/hashicorp/golang-lru"
 )
 

@@ -9,7 +9,6 @@ package types
 import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/ethdb"
-
 	"github.com/MetalBlockchain/metalgo/database"
 
 	evmdb "github.com/MetalBlockchain/metalgo/vms/evm/database"

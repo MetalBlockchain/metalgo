@@ -15,7 +15,6 @@ import (
 	"github.com/MetalBlockchain/libevm/event"
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/rpc"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
 )
 

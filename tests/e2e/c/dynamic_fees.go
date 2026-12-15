@@ -12,15 +12,14 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api/info"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/cortina"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/e2e"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp176"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 )
 
 // This test uses the compiled bytecode for `consume_gas.sol` as well as its ABI

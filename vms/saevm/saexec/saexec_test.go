@@ -15,7 +15,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arr4n/shed/testerr"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
@@ -27,14 +26,6 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/trie"
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/holiman/uint256"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/goleak"
-
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/logging/loggingtest"
@@ -48,9 +39,17 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest/escrow"
+	"github.com/arr4n/shed/testerr"
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+	"github.com/holiman/uint256"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/goleak"
 
-	saehookstest "github.com/MetalBlockchain/metalgo/vms/saevm/hook/hookstest"
 	libevmhookstest "github.com/MetalBlockchain/libevm/libevm/hookstest"
+	saehookstest "github.com/MetalBlockchain/metalgo/vms/saevm/hook/hookstest"
 )
 
 func TestMain(m *testing.M) {

@@ -4,10 +4,9 @@
 package state
 
 import (
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/database/prefixdb"
 	"github.com/MetalBlockchain/metalgo/database/versiondb"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var (

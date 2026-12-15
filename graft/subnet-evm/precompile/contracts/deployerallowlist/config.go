@@ -5,7 +5,6 @@ package deployerallowlist
 
 import (
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 )

@@ -19,12 +19,11 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/trie"
-	"github.com/holiman/uint256"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/gastime"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/proxytime"
+	"github.com/holiman/uint256"
+	"go.uber.org/zap"
 
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
 	saetypes "github.com/MetalBlockchain/metalgo/vms/saevm/types"

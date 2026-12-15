@@ -8,11 +8,10 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
+	"github.com/stretchr/testify/require"
 )
 
 func TestMarshalSummary(t *testing.T) {

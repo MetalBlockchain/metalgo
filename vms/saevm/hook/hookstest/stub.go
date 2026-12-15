@@ -16,8 +16,6 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm"
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/utils/set"
@@ -25,6 +23,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/gastime"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/holiman/uint256"
 
 	saetypes "github.com/MetalBlockchain/metalgo/vms/saevm/types"
 )

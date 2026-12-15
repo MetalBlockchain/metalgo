@@ -10,11 +10,10 @@ import (
 	"net/netip"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/utils/ips"
 	"github.com/huin/goupnp"
 	"github.com/huin/goupnp/dcps/internetgateway1"
 	"github.com/huin/goupnp/dcps/internetgateway2"
-
-	"github.com/MetalBlockchain/metalgo/utils/ips"
 )
 
 const (

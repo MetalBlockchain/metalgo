@@ -31,7 +31,6 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/libevm/common"
 	cmath "github.com/MetalBlockchain/libevm/common/math"
 	ethcore "github.com/MetalBlockchain/libevm/core"
@@ -40,6 +39,7 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto/kzg4844"
 	"github.com/MetalBlockchain/libevm/log"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/holiman/uint256"
 )
 

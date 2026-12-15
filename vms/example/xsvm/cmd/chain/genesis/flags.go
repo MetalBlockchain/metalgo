@@ -8,10 +8,9 @@ import (
 	"math"
 	"time"
 
-	"github.com/spf13/pflag"
-
 	"github.com/MetalBlockchain/metalgo/genesis"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/spf13/pflag"
 
 	xsgenesis "github.com/MetalBlockchain/metalgo/vms/example/xsvm/genesis"
 )

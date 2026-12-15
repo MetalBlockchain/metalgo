@@ -9,12 +9,11 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/libevm/stateconf"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
+	"github.com/holiman/uint256"
 
 	ethtypes "github.com/MetalBlockchain/libevm/core/types"
 )

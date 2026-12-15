@@ -6,9 +6,8 @@ package pebbledb
 import (
 	"fmt"
 
-	"github.com/cockroachdb/pebble"
-
 	"github.com/MetalBlockchain/metalgo/database"
+	"github.com/cockroachdb/pebble"
 )
 
 var _ database.Batch = (*batch)(nil)

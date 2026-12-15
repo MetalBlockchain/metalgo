@@ -8,14 +8,13 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/modules"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompiletest"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 )
 
 // mkConfigWithAllowList creates a new config with the correct type for [module]

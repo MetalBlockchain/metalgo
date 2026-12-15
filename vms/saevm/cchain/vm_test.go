@@ -24,17 +24,6 @@ import (
 	"github.com/MetalBlockchain/libevm/ethclient"
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/rlp"
-	"github.com/google/go-cmp/cmp"
-	"github.com/holiman/uint256"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/goleak"
-	"google.golang.org/protobuf/proto"
-
-	// Imported for [saexec.Execute] comment resolution.
-	_ "github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
-
 	"github.com/MetalBlockchain/metalgo/chains/atomic"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
@@ -69,15 +58,25 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/txgossip/txgossiptest"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/google/go-cmp/cmp"
+	"github.com/holiman/uint256"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/goleak"
+	"google.golang.org/protobuf/proto"
 
+	// Imported for [saexec.Execute] comment resolution.
+	_ "github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
+
+	ethereum "github.com/MetalBlockchain/libevm"
+	ethparams "github.com/MetalBlockchain/libevm/params"
+	ethrpc "github.com/MetalBlockchain/libevm/rpc"
 	cparams "github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	corethwarp "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"
 	evmconstants "github.com/MetalBlockchain/metalgo/graft/evm/constants"
 	snowcommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
-	ethereum "github.com/MetalBlockchain/libevm"
-	ethparams "github.com/MetalBlockchain/libevm/params"
-	ethrpc "github.com/MetalBlockchain/libevm/rpc"
 )
 
 func TestMain(m *testing.M) {
@@ -1286,7 +1285,7 @@ func TestFeesBurnedToBlackhole(t *testing.T) {
 // before bootstrapping (via the statesync SummaryHandler) and after (via the
 // embedded SAE VM).
 func TestParseBlock(t *testing.T) {
-	ctx, sut := newSUT(t, withNetworkID(constants.FujiID))
+	ctx, sut := newSUT(t, withNetworkID(constants.TahoeID))
 
 	genesisID, err := sut.LastAccepted(ctx)
 	require.NoError(t, err, "vm.LastAccepted()")
@@ -1299,9 +1298,12 @@ func TestParseBlock(t *testing.T) {
 
 	ap1Time := *cparams.GetExtra(sut.chainConfig).ApricotPhase1BlockTimestamp
 
+	// Tahoe block 1 contains extData and was produced after Apricot Phase 1.
+	tahoeBlock1ExtData := common.FromHex("0x000000000001000000000000000573e1f004b3fa993c619d0d97fc82736cf9349fb170d8d245154048a5e68e4b1a000000000000000000000000000000000000000000000000000000000000000000000001518bf45e3ef004747154a97cb51a09b49617b62ce1d0dabe3b05edcae337513600000001b9c49d956f3b698c5580d2e2effb7750ed5cb81d9249ef07c20901f2efe59871000000050000001748a71773000000010000000000000001f21c220ee2769618f370b2b15ae19451d44a8d58000000174876e800b9c49d956f3b698c5580d2e2effb7750ed5cb81d9249ef07c20901f2efe598710000000100000009000000015b9aa9fe737d59e43d957d5b2f2a443719c275c6d446aadd18deee07ed6d975d7b8f60ef100d2c77f10e0eb02ece2990d90b8d51ab4d7009fb509893972f632601")
+
 	const (
-		preAP1WithDataHeight    = 1
-		preAP1WithoutDataHeight = 3
+		firstBlockHeight = 1
+		laterBlockHeight = 3
 	)
 	tests := []struct {
 		name    string
@@ -1337,27 +1339,25 @@ func TestParseBlock(t *testing.T) {
 		{
 			name: "pre_ap1_with_extdata",
 			block: cchaintest.NewTestBlock(t,
-				cchaintest.WithNumber(preAP1WithDataHeight),
+				cchaintest.WithNumber(firstBlockHeight),
 				cchaintest.WithTimestamp(ap1Time-1),
 				cchaintest.WithExtDataHash(common.Hash{}),
-				// See Fuji block #1's canonical representation for the source
-				// of the bytes.
-				cchaintest.WithExtData(common.FromHex("0x000000000000000000057fc93d85c6d62c5b2ac0b519c87010ea5294012d1e407030d6acd0021cac10d5ab68eb1ee142a05cfe768c36e11f0b596db5a3c6c77aabe665dad9e638ca94f70000000106eb57070eed14d04c3e6fcfec2b670c7bbece079ad1ff97dd407e416796aea6000000013d9bdac0ed1d761330cf680efdeb1a42159eb387d6d2950c96f7d28f61bbe2aa00000005000000003b9aca00000000010000000000000001572f4d80f10f663b5049f789546f25f70bb62a7f000000003b9aca003d9bdac0ed1d761330cf680efdeb1a42159eb387d6d2950c96f7d28f61bbe2aa000000010000000900000001c1b8fcb9824bf9fde4d506768250a40fde0027a7eed23ad89ea49a87fce892df5b082103b08bbc5d20b3c107ad33dfc880fbbb96cfa0bf8752e5c93b979bad6200")),
-			),
-		},
-		{
-			name: "pre_ap1_missing_extdata",
-			block: cchaintest.NewTestBlock(t,
-				cchaintest.WithNumber(preAP1WithDataHeight),
-				cchaintest.WithTimestamp(ap1Time-1),
-				cchaintest.WithExtDataHash(common.Hash{}),
+				cchaintest.WithExtData(tahoeBlock1ExtData),
 			),
 			wantErr: errExtDataUnexpectedHash,
 		},
 		{
+			name: "pre_ap1_first_block_without_extdata",
+			block: cchaintest.NewTestBlock(t,
+				cchaintest.WithNumber(firstBlockHeight),
+				cchaintest.WithTimestamp(ap1Time-1),
+				cchaintest.WithExtDataHash(common.Hash{}),
+			),
+		},
+		{
 			name: "pre_ap1_without_extdata",
 			block: cchaintest.NewTestBlock(t,
-				cchaintest.WithNumber(preAP1WithoutDataHeight),
+				cchaintest.WithNumber(laterBlockHeight),
 				cchaintest.WithTimestamp(ap1Time-1),
 				cchaintest.WithExtDataHash(common.Hash{}),
 			),
@@ -1365,7 +1365,7 @@ func TestParseBlock(t *testing.T) {
 		{
 			name: "pre_ap1_unexpected_extdata",
 			block: cchaintest.NewTestBlock(t,
-				cchaintest.WithNumber(preAP1WithoutDataHeight),
+				cchaintest.WithNumber(laterBlockHeight),
 				cchaintest.WithTimestamp(ap1Time-1),
 				cchaintest.WithExtDataHash(common.Hash{}),
 				cchaintest.WithCrossChainTxs(stx),
@@ -1376,6 +1376,13 @@ func TestParseBlock(t *testing.T) {
 			name: "post_ap1_without_data",
 			block: cchaintest.NewTestBlock(t,
 				cchaintest.WithTimestamp(ap1Time),
+			),
+		},
+		{
+			name: "post_ap1_with_tahoe_block_1_extdata",
+			block: cchaintest.NewTestBlock(t,
+				cchaintest.WithTimestamp(ap1Time),
+				cchaintest.WithExtData(tahoeBlock1ExtData),
 			),
 		},
 		{

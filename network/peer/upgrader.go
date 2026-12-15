@@ -8,10 +8,9 @@ import (
 	"errors"
 	"net"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/staking"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var (

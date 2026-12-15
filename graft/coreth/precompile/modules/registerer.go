@@ -9,7 +9,6 @@ import (
 	"sort"
 
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/constants"
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 )

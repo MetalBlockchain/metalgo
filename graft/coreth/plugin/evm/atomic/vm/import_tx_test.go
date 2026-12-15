@@ -8,9 +8,6 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/extstate"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras/extrastest"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
@@ -25,6 +22,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/components/avax"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/require"
 
 	avalancheatomic "github.com/MetalBlockchain/metalgo/chains/atomic"
 	commonEng "github.com/MetalBlockchain/metalgo/snow/engine/common"

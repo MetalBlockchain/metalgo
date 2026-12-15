@@ -12,7 +12,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/triedb"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 )

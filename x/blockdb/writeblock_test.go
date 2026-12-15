@@ -12,10 +12,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/utils/compression"
+	"github.com/stretchr/testify/require"
 
 	safemath "github.com/MetalBlockchain/metalgo/utils/math"
 )

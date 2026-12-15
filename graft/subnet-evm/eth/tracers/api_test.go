@@ -39,13 +39,6 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/internal/ethapi"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
-	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
@@ -57,6 +50,13 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/libevm/ethtest"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/internal/ethapi"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
+	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"golang.org/x/exp/slices"
 )
 

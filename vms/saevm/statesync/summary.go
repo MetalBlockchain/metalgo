@@ -9,11 +9,10 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/crypto"
-
-	_ "github.com/MetalBlockchain/metalgo/snow/engine/snowman/block" // for comment resolution
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/adaptor"
+
+	_ "github.com/MetalBlockchain/metalgo/snow/engine/snowman/block" // for comment resolution
 )
 
 var _ adaptor.SummaryProperties = (*Summary)(nil)

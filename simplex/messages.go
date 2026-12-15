@@ -6,10 +6,9 @@ package simplex
 import (
 	"fmt"
 
-	"github.com/ava-labs/simplex"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/proto/pb/p2p"
+	"github.com/ava-labs/simplex"
 )
 
 func newBlockProposal(

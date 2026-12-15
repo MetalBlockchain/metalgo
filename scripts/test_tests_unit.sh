@@ -31,28 +31,28 @@ case "\${1-}" in
     case "\${PWD}" in
       "${repo_root}")
         printf '%s\n' \
-          github.com/ava-labs/avalanchego/unit \
-          github.com/ava-labs/avalanchego/mocks \
-          github.com/ava-labs/avalanchego/proto/pb \
-          github.com/ava-labs/avalanchego/tests/antithesis \
-          github.com/ava-labs/avalanchego/tests/e2e
+          github.com/MetalBlockchain/metalgo/unit \
+          github.com/MetalBlockchain/metalgo/mocks \
+          github.com/MetalBlockchain/metalgo/proto/pb \
+          github.com/MetalBlockchain/metalgo/tests/antithesis \
+          github.com/MetalBlockchain/metalgo/tests/e2e
         ;;
       "${repo_root}/graft/coreth")
         printf '%s\n' \
-          github.com/ava-labs/avalanchego/graft/coreth/unit \
-          github.com/ava-labs/avalanchego/graft/coreth/mocks \
-          github.com/ava-labs/avalanchego/graft/coreth/tests/warp
+          github.com/MetalBlockchain/metalgo/graft/coreth/unit \
+          github.com/MetalBlockchain/metalgo/graft/coreth/mocks \
+          github.com/MetalBlockchain/metalgo/graft/coreth/tests/warp
         ;;
       "${repo_root}/graft/evm")
         printf '%s\n' \
-          github.com/ava-labs/avalanchego/graft/evm/unit \
-          github.com/ava-labs/avalanchego/graft/evm/tests/e2e
+          github.com/MetalBlockchain/metalgo/graft/evm/unit \
+          github.com/MetalBlockchain/metalgo/graft/evm/tests/e2e
         ;;
       "${repo_root}/graft/subnet-evm")
         printf '%s\n' \
-          github.com/ava-labs/avalanchego/graft/subnet-evm/unit \
-          github.com/ava-labs/avalanchego/graft/subnet-evm/proto/pb \
-          github.com/ava-labs/avalanchego/graft/subnet-evm/tests/warp
+          github.com/MetalBlockchain/metalgo/graft/subnet-evm/unit \
+          github.com/MetalBlockchain/metalgo/graft/subnet-evm/proto/pb \
+          github.com/MetalBlockchain/metalgo/graft/subnet-evm/tests/warp
         ;;
       *)
         printf 'unexpected package-list directory: %s\n' "\${PWD}" >&2
@@ -97,14 +97,14 @@ cat >"${workdir}/expected-test-args" <<'EOF'
 -timeout=900s
 -coverprofile=coverage-all.out
 -covermode=atomic
-github.com/ava-labs/avalanchego/unit
-github.com/ava-labs/avalanchego/tests/antithesis
-github.com/ava-labs/avalanchego/graft/coreth/unit
-github.com/ava-labs/avalanchego/graft/coreth/mocks
-github.com/ava-labs/avalanchego/graft/evm/unit
-github.com/ava-labs/avalanchego/graft/evm/tests/e2e
-github.com/ava-labs/avalanchego/graft/subnet-evm/unit
-github.com/ava-labs/avalanchego/graft/subnet-evm/proto/pb
+github.com/MetalBlockchain/metalgo/unit
+github.com/MetalBlockchain/metalgo/tests/antithesis
+github.com/MetalBlockchain/metalgo/graft/coreth/unit
+github.com/MetalBlockchain/metalgo/graft/coreth/mocks
+github.com/MetalBlockchain/metalgo/graft/evm/unit
+github.com/MetalBlockchain/metalgo/graft/evm/tests/e2e
+github.com/MetalBlockchain/metalgo/graft/subnet-evm/unit
+github.com/MetalBlockchain/metalgo/graft/subnet-evm/proto/pb
 EOF
 
 if ! diff -u "${workdir}/expected-test-args" "${workdir}/test-args"; then

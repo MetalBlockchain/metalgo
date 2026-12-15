@@ -10,11 +10,10 @@ import (
 	"testing"
 	"testing/iotest"
 
+	"github.com/MetalBlockchain/metalgo/proto/pb/io/reader"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/test/bufconn"
-
-	"github.com/MetalBlockchain/metalgo/proto/pb/io/reader"
 )
 
 // TestErrIOEOF tests that if an io.EOF is returned by an io.Reader, it

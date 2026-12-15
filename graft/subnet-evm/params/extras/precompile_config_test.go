@@ -9,8 +9,6 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils/utilstest"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist"
@@ -20,6 +18,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/rewardmanager"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/stretchr/testify/require"
 )
 
 func TestVerifyWithChainConfig(t *testing.T) {

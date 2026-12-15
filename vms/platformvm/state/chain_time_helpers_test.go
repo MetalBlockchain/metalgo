@@ -7,8 +7,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/genesis"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -20,6 +18,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/config"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/genesis/genesistest"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
+	"github.com/stretchr/testify/require"
 
 	txfee "github.com/MetalBlockchain/metalgo/vms/platformvm/txs/fee"
 	validatorfee "github.com/MetalBlockchain/metalgo/vms/platformvm/validators/fee"

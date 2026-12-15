@@ -10,12 +10,11 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap4"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap5"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBlockGasCost(t *testing.T) {

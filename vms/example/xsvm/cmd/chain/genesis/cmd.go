@@ -8,10 +8,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/spf13/cobra"
-
 	"github.com/MetalBlockchain/metalgo/utils/formatting"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/genesis"
+	"github.com/spf13/cobra"
 )
 
 var errUnknownEncoding = errors.New("unknown encoding")

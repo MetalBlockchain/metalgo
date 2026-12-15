@@ -15,7 +15,6 @@ import (
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/trie"
 	"github.com/MetalBlockchain/libevm/triedb"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/evm/core/state/snapshot"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"

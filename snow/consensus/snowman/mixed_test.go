@@ -7,10 +7,9 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/MetalBlockchain/metalgo/snow/consensus/snowball"
 	"github.com/stretchr/testify/require"
 	"gonum.org/v1/gonum/mathext/prng"
-
-	"github.com/MetalBlockchain/metalgo/snow/consensus/snowball"
 )
 
 func TestConvergenceSnowFlakeSnowBall(t *testing.T) {

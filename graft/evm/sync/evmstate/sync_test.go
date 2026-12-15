@@ -19,9 +19,6 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/trie"
-	"github.com/stretchr/testify/require"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/evm/core/state/snapshot"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
@@ -35,6 +32,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/logging/loggingtest"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
+	"github.com/stretchr/testify/require"
+	"golang.org/x/sync/errgroup"
 
 	handlerstats "github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers/stats"
 	leafproto "github.com/MetalBlockchain/metalgo/vms/evm/sync/hashdb"

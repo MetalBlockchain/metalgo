@@ -9,9 +9,8 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/cockroachdb/pebble"
-
 	"github.com/MetalBlockchain/metalgo/database"
+	"github.com/cockroachdb/pebble"
 )
 
 var (

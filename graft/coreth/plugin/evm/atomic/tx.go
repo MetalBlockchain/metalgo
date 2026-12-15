@@ -11,8 +11,6 @@ import (
 	"sort"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/chains/atomic"
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
@@ -25,6 +23,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
 	"github.com/MetalBlockchain/metalgo/vms/components/verify"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/holiman/uint256"
 )
 
 var _ gossip.Gossipable = (*Tx)(nil)

@@ -7,9 +7,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/gorilla/rpc/v2"
-
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/gorilla/rpc/v2"
 )
 
 var Noop Metrics = noopMetrics{}

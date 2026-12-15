@@ -6,7 +6,6 @@ package firewood
 import (
 	"fmt"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/ethdb"
@@ -15,6 +14,7 @@ import (
 	"github.com/MetalBlockchain/libevm/trie/triestate"
 	"github.com/MetalBlockchain/libevm/triedb"
 	"github.com/MetalBlockchain/libevm/triedb/database"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 )
 
 var _ triedb.DBOverride = (*reconstructedTrieDB)(nil)

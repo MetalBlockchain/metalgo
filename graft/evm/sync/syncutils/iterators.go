@@ -6,7 +6,6 @@ package syncutils
 import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/ethdb"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/core/state/snapshot"
 )
 

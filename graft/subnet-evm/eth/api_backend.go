@@ -33,14 +33,6 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/txpool"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/eth/gasprice"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/eth/tracers"
-	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/libevm/accounts"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/bloombits"
@@ -50,6 +42,14 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/event"
 	"github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/txpool"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/eth/gasprice"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/eth/tracers"
+	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 )
 
 var ErrUnfinalizedData = errors.New("cannot query unfinalized data")

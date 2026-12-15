@@ -10,13 +10,12 @@ import (
 	"sync"
 	"syscall"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/node"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/perms"
 	"github.com/MetalBlockchain/metalgo/utils/ulimit"
+	"go.uber.org/zap"
 
 	nodeconfig "github.com/MetalBlockchain/metalgo/config/node"
 )

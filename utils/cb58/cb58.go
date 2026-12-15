@@ -9,9 +9,8 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/mr-tron/base58/base58"
-
 	"github.com/MetalBlockchain/metalgo/utils/hashing"
+	"github.com/mr-tron/base58/base58"
 )
 
 const checksumLen = 4

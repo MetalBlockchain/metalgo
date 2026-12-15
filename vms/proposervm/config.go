@@ -7,10 +7,9 @@ import (
 	"crypto"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/staking"
 	"github.com/MetalBlockchain/metalgo/upgrade"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 type Config struct {

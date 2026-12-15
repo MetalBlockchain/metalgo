@@ -8,7 +8,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/libevm"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/modules"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/precompileconfig"

@@ -16,8 +16,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/triedb"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api"
 	"github.com/MetalBlockchain/metalgo/database/prefixdb"
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils/rpc"
@@ -37,11 +35,12 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/network"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/sae"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/types"
+	"go.uber.org/zap"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	apimetrics "github.com/MetalBlockchain/metalgo/api/metrics"
 	avadb "github.com/MetalBlockchain/metalgo/database"
 	snowcommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 var _ adaptor.ChainVM[*blocks.Block] = (*VM)(nil)

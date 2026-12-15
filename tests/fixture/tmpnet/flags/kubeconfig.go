@@ -8,9 +8,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/spf13/pflag"
-
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
+	"github.com/spf13/pflag"
 )
 
 const KubeconfigPathEnvVar = "KUBECONFIG"

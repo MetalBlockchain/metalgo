@@ -22,9 +22,6 @@ import (
 	"github.com/MetalBlockchain/libevm/event"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/prometheus/client_golang/prometheus"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/network/p2p/gossip"
 	"github.com/MetalBlockchain/metalgo/snow"
@@ -40,6 +37,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/txgossip"
+	"github.com/prometheus/client_golang/prometheus"
+	"go.uber.org/zap"
 
 	apimetrics "github.com/MetalBlockchain/metalgo/api/metrics"
 	snowcommon "github.com/MetalBlockchain/metalgo/snow/engine/common"

@@ -6,12 +6,11 @@ package secp256k1fx
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/codec/linearcodec"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/secp256k1"
 	"github.com/MetalBlockchain/metalgo/vms/components/verify"
+	"github.com/stretchr/testify/require"
 )
 
 func TestCredentialVerify(t *testing.T) {

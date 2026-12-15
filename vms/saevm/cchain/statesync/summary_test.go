@@ -7,11 +7,10 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
+	"github.com/MetalBlockchain/metalgo/vms/saevm/statesync"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/stretchr/testify/require"
-
-	"github.com/MetalBlockchain/metalgo/vms/saevm/statesync"
 )
 
 var summaryCmpOpts = cmp.Options{

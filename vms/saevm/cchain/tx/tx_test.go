@@ -14,15 +14,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
-	// Imported for [vm.VerifierBackend] comment resolution.
-	_ "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/vm"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/extstate"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras/extrastest"
@@ -42,6 +33,14 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	// Imported for [vm.VerifierBackend] comment resolution.
+	_ "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/vm"
 
 	chainsatomic "github.com/MetalBlockchain/metalgo/chains/atomic"
 	safemath "github.com/MetalBlockchain/metalgo/utils/math"

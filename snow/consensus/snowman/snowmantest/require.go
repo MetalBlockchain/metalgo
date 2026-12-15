@@ -4,9 +4,8 @@
 package snowmantest
 
 import (
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow/snowtest"
+	"github.com/stretchr/testify/require"
 )
 
 func RequireStatusIs(require *require.Assertions, status snowtest.Status, blks ...*Block) {

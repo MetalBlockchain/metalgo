@@ -8,8 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
@@ -35,6 +33,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/wallet/chain/p/wallet"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common/utxotest"
+	"github.com/stretchr/testify/require"
 )
 
 var (

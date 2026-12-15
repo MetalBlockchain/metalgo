@@ -5,7 +5,6 @@ package gaspricemanager
 
 import (
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 )
 

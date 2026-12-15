@@ -12,9 +12,8 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/ethdb"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"go.uber.org/zap"
 
 	syncpb "github.com/MetalBlockchain/metalgo/proto/pb/sync"
 )

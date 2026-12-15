@@ -35,14 +35,14 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/interfaces"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	ethereum "github.com/MetalBlockchain/libevm"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/core/types"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/interfaces"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 
 	// Force-load precompiles to trigger registration
 	_ "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/registry"
