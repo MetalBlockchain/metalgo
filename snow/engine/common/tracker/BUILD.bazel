@@ -8,7 +8,7 @@ go_library(
         "peers.go",
         "startup.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/common/tracker",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/common/tracker",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

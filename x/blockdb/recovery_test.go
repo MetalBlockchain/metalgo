@@ -10,10 +10,9 @@ import (
 	"testing"
 
 	"github.com/DataDog/zstd"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/compression"
+	"github.com/stretchr/testify/require"
 )
 
 func getCompressedBlockSize(block []byte) (uint32, error) {

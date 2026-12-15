@@ -9,10 +9,9 @@ import (
 
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/rpc"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"go.uber.org/zap"
 )
 
 type transaction struct {

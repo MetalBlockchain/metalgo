@@ -7,9 +7,6 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/api/info"
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -25,6 +22,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
 )
 
 var _ = e2e.DescribePChain("[Interchain Workflow]", ginkgo.Label(e2e.UsesCChainLabel), func() {

@@ -8,6 +8,6 @@ package(default_visibility = [
 go_library(
     name = "ap1",
     srcs = ["params.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/plugin/evm/upgrade/ap1",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap1",
     deps = ["//graft/evm/utils"],
 )

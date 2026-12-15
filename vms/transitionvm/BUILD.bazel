@@ -12,7 +12,7 @@ go_library(
         "vm_http.go",
         "vm_network.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/transitionvm",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/transitionvm",
     visibility = ["//visibility:public"],
     deps = [
         "//api",
@@ -63,7 +63,7 @@ go_test(
         "//utils/set",
         "//version",
         "//vms",
-        "@com_github_ava_labs_libevm//libevm/options",
+        "@com_github_metalblockchain_libevm//libevm/options",
         "@com_github_stretchr_testify//assert",
         "@com_github_stretchr_testify//require",
     ],

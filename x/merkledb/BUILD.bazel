@@ -23,7 +23,7 @@ go_library(
         "view_iterator.go",
         "wait_group.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/x/merkledb",
+    importpath = "github.com/MetalBlockchain/metalgo/x/merkledb",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

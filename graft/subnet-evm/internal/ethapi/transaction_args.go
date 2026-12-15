@@ -35,9 +35,6 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/common/math"
@@ -46,6 +43,9 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto/kzg4844"
 	"github.com/MetalBlockchain/libevm/log"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/holiman/uint256"
 )
 

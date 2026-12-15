@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "builder",
     srcs = ["builder.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/example/xsvm/builder",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/example/xsvm/builder",
     visibility = ["//visibility:public"],
     deps = [
         "//database/versiondb",

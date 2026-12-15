@@ -8,7 +8,7 @@ go_library(
         "proxytime.canoto.go",
         "proxytime.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/saevm/proxytime",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/saevm/proxytime",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/math/intmath",

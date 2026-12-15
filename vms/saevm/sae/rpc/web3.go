@@ -6,7 +6,6 @@ package rpc
 import (
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/crypto"
-
 	"github.com/MetalBlockchain/metalgo/version"
 )
 

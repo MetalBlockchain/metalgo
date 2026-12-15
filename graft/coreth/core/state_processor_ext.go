@@ -10,7 +10,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/log"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/extstate"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contract"

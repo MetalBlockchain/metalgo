@@ -10,7 +10,7 @@ go_library(
         "network.go",
         "tx_verifier.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/avm/network",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/avm/network",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

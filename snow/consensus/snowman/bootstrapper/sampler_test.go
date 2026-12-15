@@ -7,10 +7,9 @@ import (
 	"math"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/stretchr/testify/require"
 
 	safemath "github.com/MetalBlockchain/metalgo/utils/math"
 )

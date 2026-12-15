@@ -9,14 +9,13 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/vm"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/extstate"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist/allowlisttest"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompiletest"
+	"github.com/stretchr/testify/require"
 )
 
 var (

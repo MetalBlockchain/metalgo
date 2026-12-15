@@ -10,11 +10,6 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/libevm/options"
-	"github.com/stretchr/testify/require"
-
-	// Imported for [snowtest.Context] comment resolution.
-	_ "github.com/MetalBlockchain/metalgo/snow/snowtest"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/snow/validators"
@@ -24,6 +19,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls/signer/localsigner"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
+	"github.com/stretchr/testify/require"
+
+	// Imported for [snowtest.Context] comment resolution.
+	_ "github.com/MetalBlockchain/metalgo/snow/snowtest"
 )
 
 // Validators is a BLS warp validator set held in canonical (public-key-sorted)

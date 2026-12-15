@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "vertexmock",
     srcs = ["linearizable_vm.go"],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/avalanche/vertex/vertexmock",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/avalanche/vertex/vertexmock",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

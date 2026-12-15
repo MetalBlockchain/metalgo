@@ -4,8 +4,8 @@
 package firewood
 
 import (
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/log"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 )
 
 func init() {

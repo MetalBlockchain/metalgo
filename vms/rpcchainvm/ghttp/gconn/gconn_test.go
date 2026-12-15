@@ -11,11 +11,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/test/bufconn"
-
-	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils"
 
 	connpb "github.com/MetalBlockchain/metalgo/proto/pb/net/conn"
 )

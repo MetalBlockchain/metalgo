@@ -11,8 +11,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
@@ -24,6 +22,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/feemanager"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/utilstest"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/stretchr/testify/require"
 
 	sim "github.com/MetalBlockchain/metalgo/graft/subnet-evm/ethclient/simulated"
 	feemanagerbindings "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/feemanager/feemanagertest/bindings"

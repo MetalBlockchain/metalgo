@@ -9,7 +9,7 @@ go_library(
         "runtime.go",
         "stopper.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/rpcchainvm/runtime/subprocess",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/rpcchainvm/runtime/subprocess",
     visibility = ["//visibility:public"],
     deps = [
         "//proto/pb/vm/runtime",

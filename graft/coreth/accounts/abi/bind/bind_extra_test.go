@@ -13,8 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind/backends"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
@@ -23,6 +21,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/coreth/node"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
+	"github.com/stretchr/testify/require"
 )
 
 func TestMain(m *testing.M) {

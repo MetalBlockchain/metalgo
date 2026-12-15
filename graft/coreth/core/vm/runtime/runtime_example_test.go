@@ -30,8 +30,8 @@ package runtime_test
 import (
 	"fmt"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core/vm/runtime"
 	"github.com/MetalBlockchain/libevm/common"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core/vm/runtime"
 )
 
 func ExampleExecute() {

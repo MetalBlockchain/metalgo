@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "stats",
     srcs = ["stats.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/evm/sync/handlers/stats",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers/stats",
     visibility = ["//visibility:public"],
-    deps = ["@com_github_ava_labs_libevm//metrics"],
+    deps = ["@com_github_metalblockchain_libevm//metrics"],
 )

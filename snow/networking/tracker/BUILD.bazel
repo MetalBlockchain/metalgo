@@ -7,7 +7,7 @@ go_library(
         "resource_tracker.go",
         "targeter.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/networking/tracker",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/networking/tracker",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

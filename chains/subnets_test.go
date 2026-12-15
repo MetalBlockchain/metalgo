@@ -6,11 +6,10 @@ package chains
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/subnets"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
+	"github.com/stretchr/testify/require"
 )
 
 func TestNewSubnets(t *testing.T) {

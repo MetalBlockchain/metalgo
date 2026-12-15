@@ -30,10 +30,10 @@ package simulated
 import (
 	"math/big"
 
+	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/eth/ethconfig"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/node"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
-	"github.com/MetalBlockchain/libevm/common"
 )
 
 // WithBlockGasLimit configures the simulated backend to target a specific gas limit

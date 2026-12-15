@@ -6,7 +6,7 @@ go_library(
         "config.go",
         "fork.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/upgrade/upgradetest",
+    importpath = "github.com/MetalBlockchain/metalgo/upgrade/upgradetest",
     visibility = ["//visibility:public"],
     deps = ["//upgrade"],
 )

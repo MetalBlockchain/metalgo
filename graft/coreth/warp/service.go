@@ -10,7 +10,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/log"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p/acp118"
 	"github.com/MetalBlockchain/metalgo/snow"

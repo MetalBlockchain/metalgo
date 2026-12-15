@@ -14,10 +14,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/log"
-	"github.com/go-cmd/cmd"
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/api/health"
 	"github.com/MetalBlockchain/metalgo/api/info"
 	"github.com/MetalBlockchain/metalgo/genesis"
@@ -25,6 +21,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/go-cmd/cmd"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
 
 	wallet "github.com/MetalBlockchain/metalgo/wallet/subnet/primary"
 )

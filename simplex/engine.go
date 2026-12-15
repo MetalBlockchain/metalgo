@@ -10,15 +10,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ava-labs/simplex"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/proto/pb/p2p"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/snow/validators"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/ava-labs/simplex"
+	"go.uber.org/zap"
 
 	simplexparams "github.com/MetalBlockchain/metalgo/snow/consensus/simplex"
 )

@@ -9,16 +9,15 @@ import (
 	"os"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary"
+	"github.com/stretchr/testify/require"
+
+	_ "embed"
 )
 
 var (

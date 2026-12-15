@@ -33,12 +33,12 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/math"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/rlp"
+	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
 
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/internal/blocktest"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"

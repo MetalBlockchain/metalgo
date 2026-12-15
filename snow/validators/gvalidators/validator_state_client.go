@@ -8,11 +8,10 @@ import (
 	"errors"
 	"fmt"
 
-	"google.golang.org/protobuf/types/known/emptypb"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/validators"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
+	"google.golang.org/protobuf/types/known/emptypb"
 
 	pb "github.com/MetalBlockchain/metalgo/proto/pb/validatorstate"
 )

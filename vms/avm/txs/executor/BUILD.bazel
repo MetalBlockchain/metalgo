@@ -9,7 +9,7 @@ go_library(
         "semantic_verifier.go",
         "syntactic_verifier.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/avm/txs/executor",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/avm/txs/executor",
     visibility = ["//visibility:public"],
     deps = [
         "//chains/atomic",

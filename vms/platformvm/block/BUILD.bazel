@@ -16,7 +16,7 @@ go_library(
         "standard_block.go",
         "visitor.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/block",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/block",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

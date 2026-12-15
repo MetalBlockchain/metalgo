@@ -31,10 +31,10 @@ package consensus
 import (
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 )
 
 // ChainHeaderReader defines a small collection of methods needed to access the local

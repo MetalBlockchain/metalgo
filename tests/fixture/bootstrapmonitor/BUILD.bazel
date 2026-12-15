@@ -9,7 +9,7 @@ go_library(
         "init.go",
         "wait.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/tests/fixture/bootstrapmonitor",
+    importpath = "github.com/MetalBlockchain/metalgo/tests/fixture/bootstrapmonitor",
     visibility = ["//visibility:public"],
     deps = [
         "//chains",

@@ -16,7 +16,7 @@ go_library(
         "tx.go",
         "visitor.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/avm/txs",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/avm/txs",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

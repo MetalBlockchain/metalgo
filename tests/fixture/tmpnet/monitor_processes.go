@@ -18,13 +18,12 @@ import (
 	"syscall"
 	"time"
 
-	"go.uber.org/zap"
-	"k8s.io/apimachinery/pkg/util/wait"
-
 	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/perms"
 	"github.com/MetalBlockchain/metalgo/utils/rpc"
+	"go.uber.org/zap"
+	"k8s.io/apimachinery/pkg/util/wait"
 )
 
 const (

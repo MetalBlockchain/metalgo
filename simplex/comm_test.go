@@ -6,15 +6,14 @@ package simplex
 import (
 	"testing"
 
-	"github.com/ava-labs/simplex"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman/snowmantest"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/snow/networking/sender/sendermock"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/ava-labs/simplex"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 )
 
 var testSimplexMessage = simplex.Message{

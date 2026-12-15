@@ -9,12 +9,11 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/interfaces"
 
 	// Force-load precompiles to trigger registration
 	_ "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/registry"
-
-	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/interfaces"
 
 	ethereum "github.com/MetalBlockchain/libevm"
 )

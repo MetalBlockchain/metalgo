@@ -4,8 +4,6 @@
 package avax
 
 import (
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/cache"
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/cache/metercacher"
@@ -14,6 +12,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/database/linkeddb"
 	"github.com/MetalBlockchain/metalgo/database/prefixdb"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 const (

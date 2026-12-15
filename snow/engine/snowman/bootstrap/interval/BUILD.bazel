@@ -9,7 +9,7 @@ go_library(
         "state.go",
         "tree.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/snowman/bootstrap/interval",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/snowman/bootstrap/interval",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

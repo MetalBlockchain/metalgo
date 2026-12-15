@@ -7,12 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/google/btree"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/iterator"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/state"
+	"github.com/google/btree"
+	"github.com/stretchr/testify/require"
 )
 
 var defaultTreeDegree = 2

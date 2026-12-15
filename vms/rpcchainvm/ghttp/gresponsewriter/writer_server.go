@@ -8,12 +8,11 @@ import (
 	"errors"
 	"net/http"
 
-	"google.golang.org/protobuf/types/known/emptypb"
-
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/ghttp/gconn"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/ghttp/greader"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/ghttp/gwriter"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils"
+	"google.golang.org/protobuf/types/known/emptypb"
 
 	responsewriterpb "github.com/MetalBlockchain/metalgo/proto/pb/http/responsewriter"
 	readerpb "github.com/MetalBlockchain/metalgo/proto/pb/io/reader"

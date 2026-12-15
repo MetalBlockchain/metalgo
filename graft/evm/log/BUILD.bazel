@@ -7,7 +7,7 @@ go_library(
         "handler.go",
         "logger.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/evm/log",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/evm/log",
     visibility = ["//visibility:public"],
     deps = [
         "@com_github_holiman_uint256//:uint256",

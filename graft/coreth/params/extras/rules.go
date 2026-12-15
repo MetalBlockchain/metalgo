@@ -5,7 +5,6 @@ package extras
 
 import (
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/precompileconfig"
 )
 

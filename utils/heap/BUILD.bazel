@@ -8,7 +8,7 @@ go_library(
         "queue.go",
         "set.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/heap",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/heap",
     visibility = ["//visibility:public"],
     deps = ["//utils"],
 )

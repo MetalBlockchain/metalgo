@@ -12,7 +12,7 @@ go_library(
         "params.go",
         "runner.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/plugin/runner",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/runner",
     deps = [
         "//graft/subnet-evm/plugin/evm",
         "//utils/logging",

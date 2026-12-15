@@ -9,7 +9,7 @@ go_library(
         "signature.go",
         "signer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/crypto/bls",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/crypto/bls",
     visibility = ["//visibility:public"],
     deps = ["@com_github_supranational_blst//bindings/go"],
 )

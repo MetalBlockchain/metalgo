@@ -8,9 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/rpc"
+	"github.com/stretchr/testify/require"
 )
 
 type mockClient struct {

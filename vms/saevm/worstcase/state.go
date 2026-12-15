@@ -19,13 +19,12 @@ import (
 	"github.com/MetalBlockchain/libevm/core/txpool"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/gastime"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
+	"github.com/holiman/uint256"
 
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
 )

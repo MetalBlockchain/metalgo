@@ -7,7 +7,7 @@ go_library(
         "height.go",
         "validator.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/api",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/api",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

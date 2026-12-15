@@ -7,12 +7,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/ava-labs/simplex"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/ava-labs/simplex"
+	"go.uber.org/zap"
 )
 
 var _ simplex.BlockBuilder = (*BlockBuilder)(nil)

@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "fee",
     srcs = ["fee.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/validators/fee",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/validators/fee",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/math",

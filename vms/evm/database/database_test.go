@@ -11,9 +11,8 @@ import (
 
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/ethdb/dbtest"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
+	"github.com/stretchr/testify/require"
 )
 
 // testDatabase wraps the production database with test-only snapshot functionality

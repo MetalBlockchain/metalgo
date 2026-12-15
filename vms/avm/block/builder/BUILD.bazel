@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "builder",
     srcs = ["builder.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/avm/block/builder",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/avm/block/builder",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "unwind",
     srcs = ["unwind.go"],
-    importpath = "github.com/ava-labs/avalanchego/utils/unwind",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/unwind",
     visibility = ["//visibility:public"],
 )
 

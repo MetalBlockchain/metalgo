@@ -7,7 +7,7 @@ go_library(
         "http_client.go",
         "http_server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/rpcchainvm/ghttp",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/rpcchainvm/ghttp",
     visibility = ["//visibility:public"],
     deps = [
         "//proto/pb/http",

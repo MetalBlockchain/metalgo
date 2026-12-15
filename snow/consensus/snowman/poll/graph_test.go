@@ -6,10 +6,9 @@ package poll
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/bag"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBuildVotesGraph(t *testing.T) {

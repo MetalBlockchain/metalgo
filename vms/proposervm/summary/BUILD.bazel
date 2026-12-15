@@ -9,7 +9,7 @@ go_library(
         "parse.go",
         "state_summary.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/proposervm/summary",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/proposervm/summary",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

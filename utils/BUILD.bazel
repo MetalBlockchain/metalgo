@@ -11,7 +11,7 @@ go_library(
         "stacktrace.go",
         "values.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils",
+    importpath = "github.com/MetalBlockchain/metalgo/utils",
     visibility = ["//visibility:public"],
     deps = ["//utils/hashing"],
 )

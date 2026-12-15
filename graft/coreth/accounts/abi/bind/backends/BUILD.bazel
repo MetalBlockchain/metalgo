@@ -8,13 +8,13 @@ package(default_visibility = [
 go_library(
     name = "backends",
     srcs = ["simulated.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/accounts/abi/bind/backends",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind/backends",
     deps = [
         "//graft/coreth/accounts/abi/bind",
         "//graft/coreth/ethclient/simulated",
         "//graft/coreth/interfaces",
-        "@com_github_ava_labs_libevm//:libevm",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
+        "@com_github_metalblockchain_libevm//:libevm",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
     ],
 )

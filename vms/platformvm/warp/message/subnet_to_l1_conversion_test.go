@@ -6,12 +6,11 @@ package message
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 	"github.com/MetalBlockchain/metalgo/utils/hashing"
 	"github.com/MetalBlockchain/metalgo/vms/types"
+	"github.com/stretchr/testify/require"
 )
 
 func TestSubnetToL1ConversionID(t *testing.T) {

@@ -7,10 +7,9 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls/blstest"
+	"github.com/stretchr/testify/require"
 )
 
 func BenchmarkSign(b *testing.B) {

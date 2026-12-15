@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "bimap",
     srcs = ["bimap.go"],
-    importpath = "github.com/ava-labs/avalanchego/utils/bimap",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/bimap",
     visibility = ["//visibility:public"],
     deps = [
         "//utils",

@@ -9,7 +9,7 @@ go_library(
         "server_closer.go",
         "util.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/rpcchainvm/grpcutils",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils",
     visibility = ["//visibility:public"],
     deps = [
         "//proto/pb/http",

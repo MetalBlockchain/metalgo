@@ -13,7 +13,7 @@ fi
 ./scripts/start_kind_cluster.sh "$@"
 
 # Build AvalancheGo image
-AVALANCHEGO_IMAGE="localhost:5001/avalanchego"
+AVALANCHEGO_IMAGE="localhost:5001/metalgo"
 if [[ -n "${SKIP_BUILD_IMAGE:-}" ]]; then
   echo "Skipping build of avalanchego image due to SKIP_BUILD_IMAGE=${SKIP_BUILD_IMAGE}"
 else

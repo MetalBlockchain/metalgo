@@ -16,7 +16,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arr4n/shed/testerr"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
@@ -34,13 +33,6 @@ import (
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/rpc"
 	"github.com/MetalBlockchain/libevm/trie"
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/goleak"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -64,12 +56,19 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest/escrow"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/txgossip/txgossiptest"
+	"github.com/arr4n/shed/testerr"
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/goleak"
 
+	libevmhookstest "github.com/MetalBlockchain/libevm/libevm/hookstest"
 	snowcommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
 	saerpc "github.com/MetalBlockchain/metalgo/vms/saevm/sae/rpc"
 	saetypes "github.com/MetalBlockchain/metalgo/vms/saevm/types"
-	libevmhookstest "github.com/MetalBlockchain/libevm/libevm/hookstest"
 )
 
 func TestMain(m *testing.M) {

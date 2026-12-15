@@ -6,9 +6,8 @@ package health
 import (
 	"net/http"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"go.uber.org/zap"
 )
 
 type Service struct {

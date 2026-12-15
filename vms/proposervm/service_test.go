@@ -10,13 +10,12 @@ import (
 	"testing"
 
 	"connectrpc.com/connect"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/api"
 	"github.com/MetalBlockchain/metalgo/api/connectclient"
 	"github.com/MetalBlockchain/metalgo/connectproto/pb/proposervm"
 	"github.com/MetalBlockchain/metalgo/connectproto/pb/proposervm/proposervmconnect"
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
+	"github.com/stretchr/testify/require"
 )
 
 func TestConnectRPCService_GetProposedHeight(t *testing.T) {

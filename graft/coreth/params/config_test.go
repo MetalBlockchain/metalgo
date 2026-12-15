@@ -34,9 +34,9 @@ import (
 	"testing"
 	"time"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/utils"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 func TestCheckCompatible(t *testing.T) {

@@ -34,7 +34,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
@@ -48,6 +47,7 @@ import (
 	"github.com/MetalBlockchain/libevm/trie/triestate"
 	"github.com/MetalBlockchain/libevm/triedb"
 	"github.com/MetalBlockchain/libevm/triedb/database"
+	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 
 	// Force libevm metrics of the same name to be registered first.
 	_ "github.com/MetalBlockchain/libevm/triedb/hashdb"

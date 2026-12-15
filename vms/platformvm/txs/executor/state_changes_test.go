@@ -7,8 +7,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/genesis"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -27,6 +25,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/state/statetest"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/validators/fee"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAdvanceTimeTo_UpdatesFeeState(t *testing.T) {

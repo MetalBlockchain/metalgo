@@ -8,7 +8,7 @@ package(default_visibility = [
 go_library(
     name = "warptest",
     srcs = ["block_client.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/warp/warptest",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/warp/warptest",
     deps = [
         "//database",
         "//ids",

@@ -11,7 +11,7 @@ go_library(
         "indexer.go",
         "service.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/indexer",
+    importpath = "github.com/MetalBlockchain/metalgo/indexer",
     visibility = ["//visibility:public"],
     deps = [
         "//api/server",

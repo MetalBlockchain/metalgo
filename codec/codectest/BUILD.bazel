@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "codectest",
     srcs = ["codectest.go"],
-    importpath = "github.com/ava-labs/avalanchego/codec/codectest",
+    importpath = "github.com/MetalBlockchain/metalgo/codec/codectest",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

@@ -14,9 +14,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/libevm/options"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/database/prefixdb"
@@ -30,6 +27,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/network"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	chainsatomic "github.com/MetalBlockchain/metalgo/chains/atomic"
 	saestatesync "github.com/MetalBlockchain/metalgo/vms/saevm/statesync"

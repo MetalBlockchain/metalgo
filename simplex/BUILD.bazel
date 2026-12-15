@@ -19,7 +19,7 @@ go_library(
         "storage.canoto.go",
         "storage.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/simplex",
+    importpath = "github.com/MetalBlockchain/metalgo/simplex",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

@@ -12,7 +12,7 @@ go_library(
         "shared_memories.go",
         "tx.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/plugin/evm/atomic/atomictest",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/atomictest",
     deps = [
         "//chains/atomic",
         "//codec",

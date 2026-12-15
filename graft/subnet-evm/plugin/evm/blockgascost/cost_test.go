@@ -8,9 +8,8 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBlockGasCost(t *testing.T) {

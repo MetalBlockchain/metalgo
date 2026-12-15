@@ -17,8 +17,6 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/trie"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap3"
@@ -27,10 +25,11 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/dynamic"
+	"github.com/holiman/uint256"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	corethparams "github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	avalancheutils "github.com/MetalBlockchain/metalgo/utils"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 const genesisNumber = 0
@@ -136,8 +135,10 @@ func parseGenesis(ctx *snow.Context, b []byte) (*genesis, error) {
 }
 
 var (
-	mainnetChainID = big.NewInt(43114)
-	fujiChainID    = big.NewInt(43113)
+	mainnetChainID      = big.NewInt(43114)
+	fujiChainID         = big.NewInt(43113)
+	metalMainnetChainID = big.NewInt(381931)
+	tahoeChainID        = big.NewInt(381932)
 )
 
 func berlinBlock(chainID *big.Int) int64 {
@@ -266,7 +267,11 @@ func (g *genesis) block() (*types.Block, error) {
 	}
 
 	c := corethparams.GetExtra(g.Config)
-	if c.IsApricotPhase3(g.Timestamp) { // Also called London
+	// Metal mainnet and Tahoe were launched with AP3 enabled in their genesis
+	// headers, even though their configured initial activation time is later
+	// than the genesis timestamp of zero.
+	metalGenesis := g.Timestamp == 0 && (utils.BigEqual(g.Config.ChainID, metalMainnetChainID) || utils.BigEqual(g.Config.ChainID, tahoeChainID))
+	if c.IsApricotPhase3(g.Timestamp) || metalGenesis { // Also called London
 		h.BaseFee = g.BaseFee
 		if h.BaseFee == nil {
 			h.BaseFee = big.NewInt(ap3.InitialBaseFee)

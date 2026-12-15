@@ -6,10 +6,9 @@ package gossip
 import (
 	"crypto/rand"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/bloom"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 // NewBloomFilter returns a new instance of a bloom filter with at least [minTargetElements] elements

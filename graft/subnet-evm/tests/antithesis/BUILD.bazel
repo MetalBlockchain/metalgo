@@ -8,7 +8,7 @@ package(default_visibility = [
 go_library(
     name = "antithesis_lib",
     srcs = ["main.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/tests/antithesis",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/tests/antithesis",
     visibility = ["//visibility:private"],
     deps = [
         "//graft/subnet-evm/accounts/abi/bind",
@@ -23,10 +23,10 @@ go_library(
         "//utils/timer",
         "@com_github_antithesishq_antithesis_sdk_go//assert",
         "@com_github_antithesishq_antithesis_sdk_go//lifecycle",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//crypto",
-        "@com_github_ava_labs_libevm//params",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//crypto",
+        "@com_github_metalblockchain_libevm//params",
         "@com_github_stretchr_testify//require",
         "@org_uber_go_zap//:zap",
     ],

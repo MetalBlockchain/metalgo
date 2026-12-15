@@ -10,7 +10,7 @@ go_library(
         "syncer.go",
         "workheap.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/database/merkle/sync",
+    importpath = "github.com/MetalBlockchain/metalgo/database/merkle/sync",
     visibility = ["//visibility:public"],
     deps = [
         "//database/merkle/sync/protoutils",

@@ -9,7 +9,7 @@ go_library(
         "hash.go",
         "payload.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/warp/payload",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

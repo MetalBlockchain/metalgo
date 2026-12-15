@@ -10,7 +10,6 @@ import (
 	"github.com/MetalBlockchain/libevm/eth/filters"
 	"github.com/MetalBlockchain/libevm/eth/tracers"
 	"github.com/MetalBlockchain/libevm/libevm/ethapi"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/gasprice"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/txgossip"
 )

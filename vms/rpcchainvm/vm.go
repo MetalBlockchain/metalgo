@@ -11,15 +11,14 @@ import (
 	"syscall"
 	"time"
 
-	"google.golang.org/grpc"
-	"google.golang.org/grpc/health"
-
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/version"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/gruntime"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/runtime"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/health"
 
 	vmpb "github.com/MetalBlockchain/metalgo/proto/pb/vm"
 	runtimepb "github.com/MetalBlockchain/metalgo/proto/pb/vm/runtime"

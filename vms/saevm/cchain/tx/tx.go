@@ -11,11 +11,6 @@ import (
 	"fmt"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/holiman/uint256"
-
-	// Imported for [atomic.TxBytesGas] comment resolution.
-	_ "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/extstate"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap5"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -26,6 +21,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/holiman/uint256"
+
+	// Imported for [atomic.TxBytesGas] comment resolution.
+	_ "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 
 	chainsatomic "github.com/MetalBlockchain/metalgo/chains/atomic"
 )

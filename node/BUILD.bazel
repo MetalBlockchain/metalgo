@@ -9,7 +9,7 @@ go_library(
         "node.go",
         "overridden_manager.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/node",
+    importpath = "github.com/MetalBlockchain/metalgo/node",
     visibility = ["//visibility:public"],
     deps = [
         "//api/admin",

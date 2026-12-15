@@ -17,7 +17,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arr4n/shed/testerr"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
@@ -31,6 +30,14 @@ import (
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/rpc"
+	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
+	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
+	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest/escrow"
+	"github.com/arr4n/shed/testerr"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/holiman/uint256"
@@ -41,17 +48,9 @@ import (
 	_ "github.com/MetalBlockchain/libevm/core/txpool"
 	_ "github.com/MetalBlockchain/libevm/eth/filters"
 
-	"github.com/MetalBlockchain/metalgo/utils"
-	"github.com/MetalBlockchain/metalgo/utils/set"
-	"github.com/MetalBlockchain/metalgo/version"
-	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
-	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
-	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
-	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest/escrow"
-
+	ethereum "github.com/MetalBlockchain/libevm"
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
 	saerpc "github.com/MetalBlockchain/metalgo/vms/saevm/sae/rpc"
-	ethereum "github.com/MetalBlockchain/libevm"
 )
 
 var zeroAddr common.Address

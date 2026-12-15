@@ -15,7 +15,6 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm/ethapi"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/rpc"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
 )
 

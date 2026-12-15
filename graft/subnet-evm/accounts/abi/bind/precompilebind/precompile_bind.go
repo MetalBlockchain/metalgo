@@ -37,10 +37,10 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/MetalBlockchain/libevm/accounts/abi"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind/precompilebind/templatetest"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist"
-	"github.com/MetalBlockchain/libevm/accounts/abi"
 )
 
 var errNoAnonymousEvent = errors.New("event type must not be anonymous")

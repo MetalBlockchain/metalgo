@@ -6,7 +6,7 @@ go_library(
         "runtime_client.go",
         "runtime_server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/rpcchainvm/gruntime",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/rpcchainvm/gruntime",
     visibility = ["//visibility:public"],
     deps = [
         "//proto/pb/vm/runtime",

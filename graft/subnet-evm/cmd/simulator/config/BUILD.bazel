@@ -8,7 +8,7 @@ package(default_visibility = [
 go_library(
     name = "config",
     srcs = ["flags.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/cmd/simulator/config",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/cmd/simulator/config",
     deps = [
         "@com_github_spf13_pflag//:pflag",
         "@com_github_spf13_viper//:viper",

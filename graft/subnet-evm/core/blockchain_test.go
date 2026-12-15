@@ -33,7 +33,6 @@ import (
 	"os"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/upgrade"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
@@ -41,6 +40,7 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/eth/tracers/logger"
 	"github.com/MetalBlockchain/libevm/ethdb"
+	"github.com/MetalBlockchain/metalgo/upgrade"
 	"github.com/stretchr/testify/require"
 
 	"github.com/MetalBlockchain/metalgo/graft/evm/core/state/pruner"

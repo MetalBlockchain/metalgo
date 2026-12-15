@@ -15,8 +15,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/chains/atomic"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
@@ -35,6 +33,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/synchronoustest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/warp/warptest"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/stretchr/testify/require"
 
 	evmconstants "github.com/MetalBlockchain/metalgo/graft/evm/constants"
 )

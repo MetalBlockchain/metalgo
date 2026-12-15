@@ -6,7 +6,7 @@ go_library(
         "context.go",
         "wallet.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/txs/txstest",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/txs/txstest",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

@@ -8,10 +8,9 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/log"
-	"go.uber.org/goleak"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/customtypes"
+	"go.uber.org/goleak"
 )
 
 // TestMain uses goleak to verify tests in this package do not leak unexpected

@@ -10,9 +10,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/genesis"
@@ -50,6 +47,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/vms/types"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 
 	safemath "github.com/MetalBlockchain/metalgo/utils/math"
 	txfee "github.com/MetalBlockchain/metalgo/vms/platformvm/txs/fee"

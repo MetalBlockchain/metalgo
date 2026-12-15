@@ -8,7 +8,7 @@ go_library(
         "db_server.go",
         "errors.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/database/rpcdb",
+    importpath = "github.com/MetalBlockchain/metalgo/database/rpcdb",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

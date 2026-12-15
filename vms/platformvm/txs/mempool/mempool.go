@@ -9,9 +9,6 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/google/btree"
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
@@ -23,6 +20,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs/fee"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/utxo"
+	"github.com/google/btree"
+	"github.com/prometheus/client_golang/prometheus"
 
 	txmempool "github.com/MetalBlockchain/metalgo/vms/txs/mempool"
 )

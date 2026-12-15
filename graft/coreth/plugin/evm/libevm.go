@@ -5,7 +5,6 @@ package evm
 
 import (
 	"github.com/MetalBlockchain/libevm/libevm"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/extstate"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"

@@ -15,13 +15,13 @@ go_library(
         "role.go",
     ],
     embedsrcs = ["IAllowList.abi"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/precompile/allowlist",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist",
     deps = [
         "//graft/subnet-evm/precompile/contract",
         "//graft/subnet-evm/precompile/precompileconfig",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//core/vm",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//core/vm",
     ],
 )
 
@@ -39,8 +39,8 @@ graft_go_test(
         "//graft/subnet-evm/precompile/contract",
         "//graft/subnet-evm/precompile/modules",
         "//graft/subnet-evm/precompile/precompileconfig",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//crypto",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//crypto",
         "@com_github_stretchr_testify//require",
     ],
 )

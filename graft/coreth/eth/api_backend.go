@@ -33,15 +33,6 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core/txpool"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/eth/gasprice"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/eth/tracers"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/internal/ethapi"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
-	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/libevm/accounts"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/bloombits"
@@ -51,6 +42,15 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/event"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core/txpool"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/eth/gasprice"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/eth/tracers"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/internal/ethapi"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
+	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 )
 
 var ErrUnfinalizedData = errors.New("cannot query unfinalized data")

@@ -7,7 +7,7 @@ go_library(
         "bag.go",
         "unique_bag.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/bag",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/bag",
     visibility = ["//visibility:public"],
     deps = [
         "//utils",
