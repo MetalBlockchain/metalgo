@@ -9,7 +9,7 @@ go_library(
         "noop.go",
         "tracer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/trace",
+    importpath = "github.com/MetalBlockchain/metalgo/trace",
     visibility = ["//visibility:public"],
     deps = [
         "@io_opentelemetry_go_otel//attribute",

@@ -9,7 +9,6 @@ import (
 	"fmt"
 
 	"github.com/MetalBlockchain/libevm/log"
-
 	"github.com/MetalBlockchain/metalgo/cache"
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/database"

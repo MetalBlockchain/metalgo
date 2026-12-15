@@ -11,7 +11,7 @@ go_library(
         "metrics.go",
         "voter.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/snowman",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/snowman",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

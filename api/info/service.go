@@ -9,9 +9,6 @@ import (
 	"net/http"
 	"net/netip"
 
-	"github.com/gorilla/rpc/v2"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/chains"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network"
@@ -31,6 +28,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/signer"
 	"github.com/MetalBlockchain/metalgo/vms/propertyfx"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/gorilla/rpc/v2"
+	"go.uber.org/zap"
 )
 
 var (

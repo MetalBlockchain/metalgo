@@ -7,7 +7,7 @@ go_library(
         "aggregator.go",
         "handler.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/network/p2p/acp118",
+    importpath = "github.com/MetalBlockchain/metalgo/network/p2p/acp118",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

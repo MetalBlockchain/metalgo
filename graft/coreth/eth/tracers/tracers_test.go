@@ -32,17 +32,17 @@ import (
 	"os"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/tests"
-	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/eth/tracers/logger"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/tests"
+	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 )
 
 func TestMain(m *testing.M) {

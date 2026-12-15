@@ -8,9 +8,9 @@ package(default_visibility = [
 go_library(
     name = "key",
     srcs = ["key.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/cmd/simulator/key",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/cmd/simulator/key",
     deps = [
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//crypto",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//crypto",
     ],
 )

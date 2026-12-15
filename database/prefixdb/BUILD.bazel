@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "prefixdb",
     srcs = ["db.go"],
-    importpath = "github.com/ava-labs/avalanchego/database/prefixdb",
+    importpath = "github.com/MetalBlockchain/metalgo/database/prefixdb",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

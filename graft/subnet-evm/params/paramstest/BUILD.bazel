@@ -8,7 +8,7 @@ package(default_visibility = [
 go_library(
     name = "paramstest",
     srcs = ["forks.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/params/paramstest",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/paramstest",
     deps = [
         "//graft/subnet-evm/params",
         "//upgrade/upgradetest",

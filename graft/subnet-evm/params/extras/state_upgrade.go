@@ -13,7 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/common/math"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 
 	ethparams "github.com/MetalBlockchain/libevm/params"

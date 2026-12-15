@@ -9,10 +9,6 @@ import (
 	"net/http"
 
 	"connectrpc.com/grpcreflect"
-	"github.com/gorilla/rpc/v2"
-	"github.com/prometheus/client_golang/prometheus"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/connectproto/pb/xsvm/xsvmconnect"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/versiondb"
@@ -30,6 +26,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/execute"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/genesis"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/state"
+	"github.com/gorilla/rpc/v2"
+	"github.com/prometheus/client_golang/prometheus"
+	"go.uber.org/zap"
 
 	smblock "github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	xsblock "github.com/MetalBlockchain/metalgo/vms/example/xsvm/block"

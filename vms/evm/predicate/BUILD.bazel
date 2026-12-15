@@ -7,15 +7,15 @@ go_library(
         "predicate.go",
         "results.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/evm/predicate",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/evm/predicate",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",
         "//codec/linearcodec",
         "//utils/set",
         "//utils/units",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
     ],
 )
 
@@ -29,8 +29,8 @@ go_test(
     deps = [
         "//codec",
         "//utils/set",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
         "@com_github_stretchr_testify//require",
     ],
 )

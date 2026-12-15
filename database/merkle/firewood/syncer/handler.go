@@ -4,10 +4,9 @@
 package syncer
 
 import (
+	"github.com/MetalBlockchain/metalgo/database/merkle/sync"
 	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/prometheus/client_golang/prometheus"
-
-	"github.com/MetalBlockchain/metalgo/database/merkle/sync"
 )
 
 // NewGetProofHandler returns a handler that services proof requests

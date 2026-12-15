@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/metrics"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 )
 

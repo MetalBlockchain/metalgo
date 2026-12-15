@@ -14,7 +14,7 @@ go_library(
         "verifier.go",
         "warp_verifier.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/block/executor",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/block/executor",
     visibility = ["//visibility:public"],
     deps = [
         "//chains/atomic",

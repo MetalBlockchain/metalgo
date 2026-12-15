@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
@@ -19,14 +18,14 @@ import (
 	"github.com/MetalBlockchain/libevm/trie/triestate"
 	"github.com/MetalBlockchain/libevm/triedb"
 	"github.com/MetalBlockchain/libevm/triedb/database"
+	"github.com/MetalBlockchain/metalgo/utils/linked"
+	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"go.uber.org/zap"
 
 	// comment resolution
 	_ "github.com/MetalBlockchain/libevm/core/state"
 	_ "github.com/MetalBlockchain/libevm/trie"
-
-	"github.com/MetalBlockchain/metalgo/utils/linked"
-	"github.com/MetalBlockchain/metalgo/utils/logging"
 )
 
 var (

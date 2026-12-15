@@ -8,7 +8,6 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/state"
@@ -16,10 +15,6 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/database/merkle/firewood/syncer"
 	"github.com/MetalBlockchain/metalgo/graft/evm/firewood"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
@@ -31,6 +26,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p/p2ptest"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
+	"golang.org/x/sync/errgroup"
 
 	handlerstats "github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers/stats"
 )

@@ -13,10 +13,9 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
-
-	"github.com/MetalBlockchain/metalgo/utils/logging"
 )
 
 // logger is the common wrapper around [Recorder] and [Logger] handlers,

@@ -8,8 +8,6 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/cache"
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/cache/metercacher"
@@ -18,6 +16,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 func cachedBlockSize(_ ids.ID, bw *BlockWrapper) int {

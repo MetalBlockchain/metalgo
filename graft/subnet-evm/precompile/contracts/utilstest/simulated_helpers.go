@@ -10,14 +10,13 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/eth/ethconfig"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/node"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
+	"github.com/stretchr/testify/require"
 
 	sim "github.com/MetalBlockchain/metalgo/graft/subnet-evm/ethclient/simulated"
 )

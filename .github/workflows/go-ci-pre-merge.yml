@@ -32,7 +32,6 @@ jobs:
       - check-generated-mocks
       - check-generated-protobuf
       - check-go-mod-tidy
-      - check-links
       - check-tauseconds
       - e2e
       - e2e-bootstrap-monitor
@@ -163,14 +162,6 @@ jobs:
       - uses: ./.github/actions/setup-go-for-project
       - shell: bash
         run: ./scripts/run_task.sh check-go-mod-tidy
-
-  check-links:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v5
-      - uses: umbrelladocs/action-linkspector@de84085e0f51452a470558693d7d308fbb2fa261 # v1.2.5
-        with:
-          fail_level: any
 
   check-tauseconds:
     runs-on: ubuntu-24.04

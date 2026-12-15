@@ -15,11 +15,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/stretchr/testify/require"
-	"google.golang.org/protobuf/proto"
-
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/eth/tracers"
@@ -47,6 +42,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/components/chain"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"
+	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/proto"
+
+	_ "embed"
 
 	warpcontract "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/warp"
 	commonEng "github.com/MetalBlockchain/metalgo/snow/engine/common"

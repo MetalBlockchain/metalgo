@@ -11,5 +11,5 @@ go_library(
         "precompile_config_test_template.go",
         "precompile_contract_test_template.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/accounts/abi/bind/precompilebind/templatetest",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind/precompilebind/templatetest",
 )

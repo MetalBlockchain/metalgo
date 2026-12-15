@@ -7,11 +7,10 @@ import (
 	"context"
 	"time"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/block"
+	"go.uber.org/zap"
 
 	smblock "github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 )

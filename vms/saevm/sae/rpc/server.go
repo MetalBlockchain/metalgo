@@ -10,13 +10,12 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm/debug"
 	"github.com/MetalBlockchain/libevm/libevm/ethapi"
 	"github.com/MetalBlockchain/libevm/rpc"
+	"github.com/MetalBlockchain/metalgo/utils/set"
 
 	// Force-load tracer engines to trigger registration of the JS and native
 	// (e.g. "callTracer") tracers available to debug_trace* APIs.
 	_ "github.com/MetalBlockchain/libevm/eth/tracers/js"
 	_ "github.com/MetalBlockchain/libevm/eth/tracers/native"
-
-	"github.com/MetalBlockchain/metalgo/utils/set"
 )
 
 // Taken as the default from geth / libevm's `node.DefaultConfig`.

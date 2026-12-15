@@ -8,7 +8,7 @@ go_library(
         "state.go",
         "versions.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/avm/state",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/avm/state",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

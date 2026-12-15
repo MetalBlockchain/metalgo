@@ -8,5 +8,5 @@ package(default_visibility = [
 go_library(
     name = "peertest",
     srcs = ["request_id.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/network/peertest",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/network/peertest",
 )

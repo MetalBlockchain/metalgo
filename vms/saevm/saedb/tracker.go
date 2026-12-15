@@ -17,11 +17,10 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/triedb"
 	"github.com/MetalBlockchain/libevm/triedb/hashdb"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/firewood"
+	"go.uber.org/zap"
 
 	graftfw "github.com/MetalBlockchain/metalgo/graft/evm/firewood"
 )

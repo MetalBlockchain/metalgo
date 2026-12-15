@@ -9,11 +9,10 @@ import (
 	"fmt"
 	"sync"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"golang.org/x/exp/maps"
 )
 
 var ErrNotFound = errors.New("not found")

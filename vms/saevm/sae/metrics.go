@@ -6,9 +6,8 @@ package sae
 import (
 	"errors"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 type metrics struct {

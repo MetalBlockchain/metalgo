@@ -28,7 +28,7 @@ COPY --from=builder /opt/antithesis/lib/libvoidstar.so /usr/lib/libvoidstar.so
 WORKDIR /avalanchego/build
 
 # Copy the executable into the container
-COPY --from=builder /instrumented/customer/build/avalanchego ./avalanchego
+COPY --from=builder /instrumented/customer/build/metalgo ./metalgo
 
 COPY tests/antithesis/avalanchego/entrypoint.sh ./entrypoint.sh
 RUN chmod +x ./entrypoint.sh

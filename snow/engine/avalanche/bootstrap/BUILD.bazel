@@ -10,7 +10,7 @@ go_library(
         "tx_job.go",
         "vertex_job.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/avalanche/bootstrap",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/avalanche/bootstrap",
     visibility = ["//visibility:public"],
     deps = [
         "//cache/lru",

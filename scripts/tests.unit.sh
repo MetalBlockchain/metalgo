@@ -17,9 +17,9 @@ if [[ -n "${NO_RACE:-}" ]]; then
   race=""
 fi
 
-readonly coreth_prefix="github.com/ava-labs/avalanchego/graft/coreth"
-readonly evm_prefix="github.com/ava-labs/avalanchego/graft/evm"
-readonly subnet_evm_prefix="github.com/ava-labs/avalanchego/graft/subnet-evm"
+readonly coreth_prefix="github.com/MetalBlockchain/metalgo/graft/coreth"
+readonly evm_prefix="github.com/MetalBlockchain/metalgo/graft/evm"
+readonly subnet_evm_prefix="github.com/MetalBlockchain/metalgo/graft/subnet-evm"
 
 package_list_file="$(mktemp)"
 readonly package_list_file

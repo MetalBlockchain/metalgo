@@ -12,7 +12,7 @@ go_library(
         "mint_output.go",
         "owned_output.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/propertyfx",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/propertyfx",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

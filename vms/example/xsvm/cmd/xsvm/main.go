@@ -8,14 +8,13 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/spf13/cobra"
-
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/account"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/chain"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/run"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/version"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/versionjson"
+	"github.com/spf13/cobra"
 )
 
 func init() {

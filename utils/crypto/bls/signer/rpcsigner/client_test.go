@@ -8,12 +8,11 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-	"google.golang.org/grpc"
-
 	"github.com/MetalBlockchain/metalgo/proto/pb/signer"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls/signer/localsigner"
+	"github.com/stretchr/testify/require"
+	"google.golang.org/grpc"
 )
 
 var (

@@ -14,7 +14,7 @@ go_library(
         "no_log.go",
         "sanitize.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/logging",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/logging",
     visibility = ["//visibility:public"],
     deps = [
         "@in_gopkg_natefinch_lumberjack_v2//:lumberjack_v2",

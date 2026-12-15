@@ -31,9 +31,6 @@ import (
 	"math"
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/extras"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/upgrade/legacy"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/state"
@@ -41,6 +38,9 @@ import (
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/crypto"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/extras"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/upgrade/legacy"
 	"github.com/holiman/uint256"
 )
 

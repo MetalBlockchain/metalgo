@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
 go_library(
     name = "sign-l1-validator-registration_lib",
     srcs = ["main.go"],
-    importpath = "github.com/ava-labs/avalanchego/wallet/subnet/primary/examples/sign-l1-validator-registration",
+    importpath = "github.com/MetalBlockchain/metalgo/wallet/subnet/primary/examples/sign-l1-validator-registration",
     visibility = ["//visibility:private"],
     deps = [
         "//api/info",

@@ -105,7 +105,7 @@ tmpnet network requires specifying an avalanchego path (either as an
 argument or an env var):
 
 ```bash
-$ go run ./tests/antithesis/avalanchego --avalanchego-path=/path/to/avalanchego
+$ go run ./tests/antithesis/metalgo --metalgo-path=/path/to/metalgo
 ```
 
 All tmpnet flags are supported (e.g. `--reuse-network`,

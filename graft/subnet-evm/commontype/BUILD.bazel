@@ -13,10 +13,10 @@ go_library(
         "gas_price_config.go",
         "test_fee_config.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/commontype",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype",
     deps = [
         "//graft/evm/utils",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
     ],
 )
 
@@ -30,7 +30,7 @@ graft_go_test(
     embed = [":commontype"],
     deps = [
         "//utils",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@com_github_stretchr_testify//require",
     ],
 )

@@ -7,7 +7,7 @@ go_library(
         "subnet.go",
         "verification.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/components/verify",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/components/verify",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

@@ -9,7 +9,7 @@ go_library(
         "tx_verifier.go",
         "warp.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/network",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/network",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

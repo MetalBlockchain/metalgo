@@ -8,11 +8,10 @@ import (
 	"math/big"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/modules"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
+	"github.com/holiman/uint256"
 )
 
 var _ contract.Configurator = (*configurator)(nil)

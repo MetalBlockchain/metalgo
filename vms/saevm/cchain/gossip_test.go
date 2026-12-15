@@ -6,15 +6,14 @@ package cchain
 import (
 	"testing"
 
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/bloom"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx/txtest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/warp/warptest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 // assertTxBloomContains asserts that the transaction bloom contains the given

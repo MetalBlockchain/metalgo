@@ -14,14 +14,13 @@ import (
 	"testing"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/network/peer"
+	"github.com/MetalBlockchain/metalgo/staking"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/sync/errgroup"
 
 	_ "embed"
-
-	"github.com/MetalBlockchain/metalgo/network/peer"
-	"github.com/MetalBlockchain/metalgo/staking"
 )
 
 // 8192RSA_test.pem is used here because it's too expensive

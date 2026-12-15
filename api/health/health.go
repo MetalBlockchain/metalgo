@@ -7,10 +7,9 @@ import (
 	"context"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/prometheus/client_golang/prometheus"
 	"go.uber.org/zap"
-
-	"github.com/MetalBlockchain/metalgo/utils/logging"
 )
 
 const (

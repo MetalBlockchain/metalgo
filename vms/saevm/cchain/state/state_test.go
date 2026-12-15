@@ -14,10 +14,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/libevm/options"
-	"github.com/google/go-cmp/cmp"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/database/prefixdb"
@@ -34,6 +30,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx/txtest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/google/go-cmp/cmp"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	chainsatomic "github.com/MetalBlockchain/metalgo/chains/atomic"
 	oldstate "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/state"
@@ -435,7 +434,7 @@ func TestApply_BonusBlock(t *testing.T) {
 		},
 		{
 			name:               "non_mainnet_bonus_height",
-			networkID:          constants.FujiID,
+			networkID:          constants.TahoeID,
 			height:             bonusHeight,
 			wantInSharedMemory: true,
 		},

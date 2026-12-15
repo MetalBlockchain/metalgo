@@ -9,7 +9,6 @@ import (
 	"fmt"
 
 	"github.com/MetalBlockchain/libevm/core/types"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap0"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap3"

@@ -35,14 +35,14 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/nativeasset"
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	ethereum "github.com/MetalBlockchain/libevm"
 	"github.com/MetalBlockchain/libevm/accounts/abi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/event"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/nativeasset"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 )
 
 const basefeeWiggleMultiplier = 2

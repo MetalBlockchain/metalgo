@@ -6,8 +6,6 @@ package factory
 import (
 	"fmt"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/corruptabledb"
 	"github.com/MetalBlockchain/metalgo/database/leveldb"
@@ -15,6 +13,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/database/pebbledb"
 	"github.com/MetalBlockchain/metalgo/database/versiondb"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 // New creates a new database instance based on the provided configuration.

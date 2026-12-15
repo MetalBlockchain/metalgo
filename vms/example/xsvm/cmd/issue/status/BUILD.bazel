@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "status",
     srcs = ["status.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/example/xsvm/cmd/issue/status",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/status",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

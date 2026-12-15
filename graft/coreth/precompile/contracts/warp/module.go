@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contract"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/modules"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/precompileconfig"

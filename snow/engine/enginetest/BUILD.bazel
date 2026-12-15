@@ -10,7 +10,7 @@ go_library(
         "timer.go",
         "vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/enginetest",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/enginetest",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

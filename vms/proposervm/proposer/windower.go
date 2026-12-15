@@ -9,9 +9,6 @@ import (
 	"math/bits"
 	"time"
 
-	"go.uber.org/zap"
-	"gonum.org/v1/gonum/mathext/prng"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/validators"
 	"github.com/MetalBlockchain/metalgo/utils"
@@ -19,6 +16,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/math"
 	"github.com/MetalBlockchain/metalgo/utils/sampler"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"go.uber.org/zap"
+	"gonum.org/v1/gonum/mathext/prng"
 )
 
 // Proposer list constants

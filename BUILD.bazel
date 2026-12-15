@@ -2,7 +2,7 @@ load("@bazel_gazelle//:def.bzl", "DEFAULT_LANGUAGES", "gazelle", "gazelle_binary
 
 exports_files(["BUILD.bazel"])
 
-# gazelle:prefix github.com/ava-labs/avalanchego
+# gazelle:prefix github.com/MetalBlockchain/metalgo
 # gazelle:exclude tools
 # gazelle:exclude .claude
 # gazelle:exclude .direnv

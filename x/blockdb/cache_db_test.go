@@ -6,9 +6,8 @@ package blockdb
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
+	"github.com/stretchr/testify/require"
 )
 
 func TestCacheOnMiss(t *testing.T) {

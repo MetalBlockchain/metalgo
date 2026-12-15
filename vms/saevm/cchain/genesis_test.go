@@ -10,17 +10,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arr4n/shed/testerr"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/core"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"
 	"github.com/MetalBlockchain/metalgo/snow"
@@ -28,19 +23,23 @@ import (
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
+	"github.com/arr4n/shed/testerr"
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+	"github.com/stretchr/testify/require"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	avalanchegenesis "github.com/MetalBlockchain/metalgo/genesis"
 	corethparams "github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	evmutils "github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	avalancheutils "github.com/MetalBlockchain/metalgo/utils"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 func errIsType[T error]() testerr.Want {
 	return testerr.As(func(T) string { return "" })
 }
 
-// TestParseGenesis locks in the C-Chain genesis of Mainnet, Fuji, and the Local
+// TestParseGenesis locks in the C-Chain genesis of Mainnet, Tahoe, and the Local
 // network as well as exercising invalid cases.
 //
 // It is intentionally a change detector for the deployed networks, as any
@@ -50,7 +49,7 @@ func TestParseGenesis(t *testing.T) {
 	const nativeAssetContract = "0x7300000000000000000000000000000000000000003014608060405260043610603d5760003560e01c80631e010439146042578063b6510bb314606e575b600080fd5b605c60048036036020811015605657600080fd5b503560b1565b60408051918252519081900360200190f35b818015607957600080fd5b5060af60048036036080811015608e57600080fd5b506001600160a01b03813516906020810135906040810135906060013560b6565b005b30cd90565b836001600160a01b031681836108fc8690811502906040516000604051808303818888878c8acf9550505050505015801560f4573d6000803e3d6000fd5b505050505056fea26469706673582212201eebce970fe3f5cb96bf8ac6ba5f5c133fc2908ae3dcd51082cfee8f583429d064736f6c634300060a0033"
 	var (
 		mainnetCtx = &snow.Context{NetworkUpgrades: upgrade.Mainnet}
-		fujiCtx    = &snow.Context{NetworkUpgrades: upgrade.Fuji}
+		tahoeCtx   = &snow.Context{NetworkUpgrades: upgrade.Tahoe}
 		localCtx   = &snow.Context{NetworkUpgrades: upgrade.Default}
 
 		initiallyActive = evmutils.TimeToNewUint64(upgrade.InitiallyActiveTime)
@@ -70,7 +69,7 @@ func TestParseGenesis(t *testing.T) {
 			want: &core.Genesis{
 				Config: corethparams.WithExtra(
 					&corethparams.ChainConfig{
-						ChainID:             mainnetChainID,
+						ChainID:             big.NewInt(381931),
 						HomesteadBlock:      big.NewInt(0),
 						DAOForkBlock:        big.NewInt(0),
 						DAOForkSupport:      true,
@@ -82,28 +81,28 @@ func TestParseGenesis(t *testing.T) {
 						PetersburgBlock:     big.NewInt(0),
 						IstanbulBlock:       big.NewInt(0),
 						MuirGlacierBlock:    big.NewInt(0),
-						BerlinBlock:         big.NewInt(1640340),                          // AP2 activation block
-						LondonBlock:         big.NewInt(3308552),                          // AP3 activation block
-						ShanghaiTime:        avalancheutils.PointerTo[uint64](1709740800), // Durango
-						CancunTime:          avalancheutils.PointerTo[uint64](1734368400), // Etna
+						BerlinBlock:         big.NewInt(0),                                // AP2 activation block
+						LondonBlock:         big.NewInt(0),                                // AP3 activation block
+						ShanghaiTime:        avalancheutils.PointerTo[uint64](1714982400), // Durango
+						CancunTime:          avalancheutils.PointerTo[uint64](1740477600), // Etna
 					},
 					&extras.ChainConfig{
 						NetworkUpgrades: extras.NetworkUpgrades{
-							ApricotPhase1BlockTimestamp:     avalancheutils.PointerTo[uint64](1617199200),
-							ApricotPhase2BlockTimestamp:     avalancheutils.PointerTo[uint64](1620644400),
-							ApricotPhase3BlockTimestamp:     avalancheutils.PointerTo[uint64](1629813600),
-							ApricotPhase4BlockTimestamp:     avalancheutils.PointerTo[uint64](1632344400),
-							ApricotPhase5BlockTimestamp:     avalancheutils.PointerTo[uint64](1638468000),
-							ApricotPhasePre6BlockTimestamp:  avalancheutils.PointerTo[uint64](1662341400),
-							ApricotPhase6BlockTimestamp:     avalancheutils.PointerTo[uint64](1662494400),
-							ApricotPhasePost6BlockTimestamp: avalancheutils.PointerTo[uint64](1662519600),
-							BanffBlockTimestamp:             avalancheutils.PointerTo[uint64](1666108800),
-							CortinaBlockTimestamp:           avalancheutils.PointerTo[uint64](1682434800),
-							DurangoBlockTimestamp:           avalancheutils.PointerTo[uint64](1709740800),
-							EtnaTimestamp:                   avalancheutils.PointerTo[uint64](1734368400),
-							FortunaTimestamp:                avalancheutils.PointerTo[uint64](1744124400),
-							GraniteTimestamp:                avalancheutils.PointerTo[uint64](1763568000),
-							HeliconTimestamp:                avalancheutils.PointerTo[uint64](1790089200),
+							ApricotPhase1BlockTimestamp:     avalancheutils.PointerTo[uint64](1607144400),
+							ApricotPhase2BlockTimestamp:     avalancheutils.PointerTo[uint64](1607144400),
+							ApricotPhase3BlockTimestamp:     avalancheutils.PointerTo[uint64](1607144400),
+							ApricotPhase4BlockTimestamp:     avalancheutils.PointerTo[uint64](1607144400),
+							ApricotPhase5BlockTimestamp:     avalancheutils.PointerTo[uint64](1607144400),
+							ApricotPhasePre6BlockTimestamp:  avalancheutils.PointerTo[uint64](1662667200),
+							ApricotPhase6BlockTimestamp:     avalancheutils.PointerTo[uint64](1662674400),
+							ApricotPhasePost6BlockTimestamp: avalancheutils.PointerTo[uint64](1662692400),
+							BanffBlockTimestamp:             avalancheutils.PointerTo[uint64](1671465600),
+							CortinaBlockTimestamp:           avalancheutils.PointerTo[uint64](1692266400),
+							DurangoBlockTimestamp:           avalancheutils.PointerTo[uint64](1714982400),
+							EtnaTimestamp:                   avalancheutils.PointerTo[uint64](1740477600),
+							FortunaTimestamp:                avalancheutils.PointerTo[uint64](1779721200),
+							GraniteTimestamp:                avalancheutils.PointerTo[uint64](1797847200),
+							HeliconTimestamp:                unscheduled,
 						},
 						AvalancheContext: extras.AvalancheContext{
 							SnowCtx: mainnetCtx,
@@ -112,7 +111,7 @@ func TestParseGenesis(t *testing.T) {
 							PrecompileUpgrades: []extras.PrecompileUpgrade{
 								{
 									Config: warp.NewDefaultConfig(
-										avalancheutils.PointerTo[uint64](1709740800), // Durango
+										avalancheutils.PointerTo[uint64](1714982400), // Durango
 									),
 								},
 							},
@@ -131,13 +130,13 @@ func TestParseGenesis(t *testing.T) {
 			},
 		},
 		{
-			name:    "fuji",
-			ctx:     fujiCtx,
-			genesis: avalanchegenesis.FujiConfig.CChainGenesis,
+			name:    "tahoe",
+			ctx:     tahoeCtx,
+			genesis: avalanchegenesis.TahoeConfig.CChainGenesis,
 			want: &core.Genesis{
 				Config: corethparams.WithExtra(
 					&corethparams.ChainConfig{
-						ChainID:             fujiChainID,
+						ChainID:             big.NewInt(381932),
 						HomesteadBlock:      big.NewInt(0),
 						DAOForkBlock:        big.NewInt(0),
 						DAOForkSupport:      true,
@@ -149,37 +148,37 @@ func TestParseGenesis(t *testing.T) {
 						PetersburgBlock:     big.NewInt(0),
 						IstanbulBlock:       big.NewInt(0),
 						MuirGlacierBlock:    big.NewInt(0),
-						BerlinBlock:         big.NewInt(184985),                           // AP2 activation block
-						LondonBlock:         big.NewInt(805078),                           // AP3 activation block
-						ShanghaiTime:        avalancheutils.PointerTo[uint64](1707840000), // Durango
-						CancunTime:          avalancheutils.PointerTo[uint64](1732550400), // Etna
+						BerlinBlock:         big.NewInt(0),                                // AP2 activation block
+						LondonBlock:         big.NewInt(0),                                // AP3 activation block
+						ShanghaiTime:        avalancheutils.PointerTo[uint64](1712188800), // Durango
+						CancunTime:          avalancheutils.PointerTo[uint64](1736456400), // Etna
 					},
 					&extras.ChainConfig{
 						NetworkUpgrades: extras.NetworkUpgrades{
-							ApricotPhase1BlockTimestamp:     avalancheutils.PointerTo[uint64](1616767200),
-							ApricotPhase2BlockTimestamp:     avalancheutils.PointerTo[uint64](1620223200),
-							ApricotPhase3BlockTimestamp:     avalancheutils.PointerTo[uint64](1629140400),
-							ApricotPhase4BlockTimestamp:     avalancheutils.PointerTo[uint64](1631826000),
-							ApricotPhase5BlockTimestamp:     avalancheutils.PointerTo[uint64](1637766000),
-							ApricotPhasePre6BlockTimestamp:  avalancheutils.PointerTo[uint64](1662494400),
-							ApricotPhase6BlockTimestamp:     avalancheutils.PointerTo[uint64](1662494400),
-							ApricotPhasePost6BlockTimestamp: avalancheutils.PointerTo[uint64](1662530400),
-							BanffBlockTimestamp:             avalancheutils.PointerTo[uint64](1664805600),
-							CortinaBlockTimestamp:           avalancheutils.PointerTo[uint64](1680793200),
-							DurangoBlockTimestamp:           avalancheutils.PointerTo[uint64](1707840000),
-							EtnaTimestamp:                   avalancheutils.PointerTo[uint64](1732550400),
-							FortunaTimestamp:                avalancheutils.PointerTo[uint64](1741878000),
-							GraniteTimestamp:                avalancheutils.PointerTo[uint64](1761750000),
-							HeliconTimestamp:                avalancheutils.PointerTo[uint64](1785250800),
+							ApricotPhase1BlockTimestamp:     avalancheutils.PointerTo[uint64](1607144400),
+							ApricotPhase2BlockTimestamp:     avalancheutils.PointerTo[uint64](1607144400),
+							ApricotPhase3BlockTimestamp:     avalancheutils.PointerTo[uint64](1607144400),
+							ApricotPhase4BlockTimestamp:     avalancheutils.PointerTo[uint64](1607144400),
+							ApricotPhase5BlockTimestamp:     avalancheutils.PointerTo[uint64](1607144400),
+							ApricotPhasePre6BlockTimestamp:  avalancheutils.PointerTo[uint64](1662667200),
+							ApricotPhase6BlockTimestamp:     avalancheutils.PointerTo[uint64](1662674400),
+							ApricotPhasePost6BlockTimestamp: avalancheutils.PointerTo[uint64](1662692400),
+							BanffBlockTimestamp:             avalancheutils.PointerTo[uint64](1670853600),
+							CortinaBlockTimestamp:           avalancheutils.PointerTo[uint64](1687964400),
+							DurangoBlockTimestamp:           avalancheutils.PointerTo[uint64](1712188800),
+							EtnaTimestamp:                   avalancheutils.PointerTo[uint64](1736456400),
+							FortunaTimestamp:                avalancheutils.PointerTo[uint64](1775055600),
+							GraniteTimestamp:                avalancheutils.PointerTo[uint64](1789984800),
+							HeliconTimestamp:                avalancheutils.PointerTo[uint64](1797847200),
 						},
 						AvalancheContext: extras.AvalancheContext{
-							SnowCtx: fujiCtx,
+							SnowCtx: tahoeCtx,
 						},
 						UpgradeConfig: extras.UpgradeConfig{
 							PrecompileUpgrades: []extras.PrecompileUpgrade{
 								{
 									Config: warp.NewDefaultConfig(
-										avalancheutils.PointerTo[uint64](1707840000), // Durango
+										avalancheutils.PointerTo[uint64](1712188800), // Durango
 									),
 								},
 							},
@@ -375,12 +374,12 @@ func TestGenesisHash(t *testing.T) {
 		{
 			name:      "mainnet",
 			networkID: constants.MainnetID,
-			want:      "0x31ced5b9beb7f8782b014660da0cb18cc409f121f408186886e1ca3e8eeca96b",
+			want:      "0xc06566a1d479c693ddad121fde012cfeb075237d0da463d0bbb71f19bcbf1cf9",
 		},
 		{
-			name:      "fuji",
-			networkID: constants.FujiID,
-			want:      "0x31ced5b9beb7f8782b014660da0cb18cc409f121f408186886e1ca3e8eeca96b",
+			name:      "tahoe",
+			networkID: constants.TahoeID,
+			want:      "0xc06566a1d479c693ddad121fde012cfeb075237d0da463d0bbb71f19bcbf1cf9",
 		},
 		{
 			name:      "local",
@@ -481,7 +480,7 @@ func TestWriteGenesis(t *testing.T) {
 	var (
 		latest       = upgradetest.GetConfig(upgradetest.Latest)
 		localGenesis = avalanchegenesis.LocalConfig.CChainGenesis
-		fujiGenesis  = avalanchegenesis.FujiConfig.CChainGenesis
+		fujiGenesis  = avalanchegenesis.TahoeConfig.CChainGenesis
 	)
 	type spec struct {
 		upgrades upgrade.Config

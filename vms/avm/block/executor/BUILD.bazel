@@ -7,7 +7,7 @@ go_library(
         "block.go",
         "manager.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/avm/block/executor",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/avm/block/executor",
     visibility = ["//visibility:public"],
     deps = [
         "//chains/atomic",

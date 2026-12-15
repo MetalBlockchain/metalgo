@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "utxo",
     srcs = ["verifier.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/utxo",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/utxo",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

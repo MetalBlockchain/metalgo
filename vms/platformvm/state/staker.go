@@ -7,11 +7,10 @@ import (
 	"bytes"
 	"time"
 
-	"github.com/google/btree"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
+	"github.com/google/btree"
 )
 
 var _ btree.LessFunc[*Staker] = (*Staker).Less

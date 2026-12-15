@@ -7,7 +7,7 @@ go_library(
         "blockchain_status.go",
         "status.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/status",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/status",
     visibility = ["//visibility:public"],
     deps = ["//vms/components/verify"],
 )

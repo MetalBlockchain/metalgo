@@ -7,7 +7,7 @@ go_library(
         "codec.go",
         "linkeddb.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/database/linkeddb",
+    importpath = "github.com/MetalBlockchain/metalgo/database/linkeddb",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

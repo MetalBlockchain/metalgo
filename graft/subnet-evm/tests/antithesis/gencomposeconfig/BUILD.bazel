@@ -8,7 +8,7 @@ package(default_visibility = [
 go_library(
     name = "gencomposeconfig_lib",
     srcs = ["main.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/tests/antithesis/gencomposeconfig",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/tests/antithesis/gencomposeconfig",
     visibility = ["//visibility:private"],
     deps = [
         "//graft/subnet-evm/tests",

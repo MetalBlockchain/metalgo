@@ -4,11 +4,10 @@
 package issue
 
 import (
-	"github.com/spf13/cobra"
-
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/export"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/importtx"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/transfer"
+	"github.com/spf13/cobra"
 )
 
 func Command() *cobra.Command {

@@ -6,9 +6,8 @@ package packages
 import (
 	"fmt"
 
-	"golang.org/x/tools/go/packages"
-
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"golang.org/x/tools/go/packages"
 )
 
 // GetDependencies takes a fully qualified package name and returns a map of all

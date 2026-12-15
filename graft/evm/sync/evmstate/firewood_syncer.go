@@ -7,14 +7,13 @@ import (
 	"context"
 	"sync"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/database/merkle/firewood/syncer"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/code"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/types"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 
 	merklesync "github.com/MetalBlockchain/metalgo/database/merkle/sync"
 )

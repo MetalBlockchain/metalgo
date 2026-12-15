@@ -9,10 +9,9 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/hashdb"
+	"github.com/stretchr/testify/require"
 )
 
 type stubLeafClient struct {

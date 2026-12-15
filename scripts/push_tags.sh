@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Pushes release tags for avalanchego and its submodules.
+# Pushes release tags for metalgo and its submodules.
 #
 # Usage: ./scripts/push_tags.sh <version>
 #

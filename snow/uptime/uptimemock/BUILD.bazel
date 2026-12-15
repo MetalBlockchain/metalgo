@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "uptimemock",
     srcs = ["calculator.go"],
-    importpath = "github.com/ava-labs/avalanchego/snow/uptime/uptimemock",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/uptime/uptimemock",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

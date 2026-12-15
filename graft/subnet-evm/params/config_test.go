@@ -35,13 +35,13 @@ import (
 	"testing"
 	"time"
 
+	"github.com/MetalBlockchain/libevm/common"
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/nativeminter"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/rewardmanager"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist"
 	"github.com/MetalBlockchain/metalgo/utils"
-	"github.com/MetalBlockchain/libevm/common"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 	"github.com/stretchr/testify/require"
 )
 

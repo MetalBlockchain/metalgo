@@ -6,7 +6,7 @@ go_library(
         "appsender_client.go",
         "appsender_server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/common/appsender",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/common/appsender",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

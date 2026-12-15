@@ -10,12 +10,11 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/spf13/cast"
-	"k8s.io/client-go/kubernetes"
-
 	"github.com/MetalBlockchain/metalgo/chains"
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/spf13/cast"
+	"k8s.io/client-go/kubernetes"
 
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"

@@ -9,12 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ava-labs/simplex"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/ava-labs/simplex"
+	"github.com/stretchr/testify/require"
 )
 
 var emptyBlacklist = simplex.Blacklist{}

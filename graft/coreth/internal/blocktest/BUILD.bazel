@@ -8,10 +8,10 @@ package(default_visibility = [
 go_library(
     name = "blocktest",
     srcs = ["test_hash.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/internal/blocktest",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/internal/blocktest",
     visibility = ["//graft/coreth:__subpackages__"],
     deps = [
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@org_golang_x_crypto//sha3",
     ],
 )

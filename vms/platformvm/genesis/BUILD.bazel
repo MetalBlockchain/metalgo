@@ -7,7 +7,7 @@ go_library(
         "codec.go",
         "genesis.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/genesis",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/genesis",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

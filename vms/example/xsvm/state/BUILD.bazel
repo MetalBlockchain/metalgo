@@ -6,7 +6,7 @@ go_library(
         "keys.go",
         "storage.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/example/xsvm/state",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/example/xsvm/state",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

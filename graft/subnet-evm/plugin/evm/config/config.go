@@ -11,10 +11,9 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
-	"github.com/spf13/cast"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/spf13/cast"
 )
 
 type (

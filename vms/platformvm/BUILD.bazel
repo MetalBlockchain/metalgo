@@ -11,7 +11,7 @@ go_library(
         "service.go",
         "vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm",
     visibility = ["//visibility:public"],
     deps = [
         "//api",

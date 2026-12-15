@@ -7,6 +7,6 @@ go_library(
         "storage_openbsd.go",
         "storage_unix.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/storage",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/storage",
     visibility = ["//visibility:public"],
 )

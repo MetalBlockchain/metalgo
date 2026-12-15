@@ -14,7 +14,7 @@ go_library(
         "subnet_tx_verification.go",
         "warp_verifier.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/txs/executor",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/txs/executor",
     visibility = ["//visibility:public"],
     deps = [
         "//chains/atomic",

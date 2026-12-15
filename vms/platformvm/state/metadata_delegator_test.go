@@ -6,12 +6,11 @@ package state
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"github.com/stretchr/testify/require"
 )
 
 func TestParseDelegatorMetadata(t *testing.T) {

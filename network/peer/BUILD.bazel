@@ -19,7 +19,7 @@ go_library(
         "tls_config.go",
         "upgrader.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/network/peer",
+    importpath = "github.com/MetalBlockchain/metalgo/network/peer",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

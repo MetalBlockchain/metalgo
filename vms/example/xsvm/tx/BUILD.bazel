@@ -12,7 +12,7 @@ go_library(
         "unsigned.go",
         "visitor.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/example/xsvm/tx",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/example/xsvm/tx",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

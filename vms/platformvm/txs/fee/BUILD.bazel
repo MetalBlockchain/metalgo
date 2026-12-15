@@ -9,7 +9,7 @@ go_library(
         "dynamic_calculator.go",
         "simple_calculator.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/txs/fee",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/txs/fee",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

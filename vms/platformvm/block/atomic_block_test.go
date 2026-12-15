@@ -6,12 +6,11 @@ package block
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/vms/components/avax"
 	"github.com/MetalBlockchain/metalgo/vms/components/verify"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
+	"github.com/stretchr/testify/require"
 )
 
 func TestNewApricotAtomicBlock(t *testing.T) {

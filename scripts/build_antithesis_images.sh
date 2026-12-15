@@ -90,7 +90,7 @@ else
   gen_antithesis_compose_config "${IMAGE_TAG}" \
     "${gencomposeconfig_path}" \
     "${AVALANCHE_PATH}/build/antithesis/${TEST_SETUP}" \
-    "AVALANCHEGO_PATH=${AVALANCHE_PATH}/build/avalanchego AVAGO_PLUGIN_DIR=${AVALANCHE_PATH}/build/plugins"
+    "AVALANCHEGO_PATH=${AVALANCHE_PATH}/build/metalgo AVAGO_PLUGIN_DIR=${AVALANCHE_PATH}/build/plugins"
 
   build_antithesis_images_for_avalanchego "${TEST_SETUP}" "${IMAGE_PREFIX}" "${vm_dockerfile}"
 fi

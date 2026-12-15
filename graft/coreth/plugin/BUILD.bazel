@@ -12,7 +12,7 @@ go_library(
         "main.go",
         "params.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/plugin",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/plugin",
     visibility = ["//visibility:private"],
     deps = [
         "//graft/coreth/plugin/evm",

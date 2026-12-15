@@ -8,7 +8,7 @@ go_library(
         "benchlist.go",
         "manager.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/networking/benchlist",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/networking/benchlist",
     visibility = ["//visibility:public"],
     deps = [
         "//api/metrics",

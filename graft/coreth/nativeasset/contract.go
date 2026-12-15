@@ -10,9 +10,8 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/log"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contract"
+	"github.com/holiman/uint256"
 )
 
 // PrecompiledContractsApricot contains the default set of pre-compiled Ethereum

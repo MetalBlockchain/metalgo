@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "network",
     srcs = ["dispatcher.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/evm/sync/network",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/evm/sync/network",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

@@ -8,9 +8,6 @@ import (
 	"io"
 	"sync"
 
-	"github.com/gorilla/rpc/v2"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api/server"
 	"github.com/MetalBlockchain/metalgo/chains"
 	"github.com/MetalBlockchain/metalgo/database"
@@ -25,6 +22,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/timer/mockable"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"github.com/gorilla/rpc/v2"
+	"go.uber.org/zap"
 )
 
 const (

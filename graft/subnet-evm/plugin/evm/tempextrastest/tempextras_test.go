@@ -14,9 +14,8 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm"
+	"github.com/stretchr/testify/require"
 
 	cparams "github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 )

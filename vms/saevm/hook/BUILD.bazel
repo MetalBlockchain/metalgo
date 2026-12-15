@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "hook",
     srcs = ["hook.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/saevm/hook",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/saevm/hook",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",
@@ -15,13 +15,13 @@ go_library(
         "//vms/saevm/params",
         "//vms/saevm/proxytime",
         "//vms/saevm/types",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core",
-        "@com_github_ava_labs_libevm//core/state",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//libevm",
-        "@com_github_ava_labs_libevm//params",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core",
+        "@com_github_metalblockchain_libevm//core/state",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//libevm",
+        "@com_github_metalblockchain_libevm//params",
     ],
 )
 
@@ -30,10 +30,10 @@ go_test(
     srcs = ["hook_test.go"],
     embed = [":hook"],
     deps = [
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core",
-        "@com_github_ava_labs_libevm//libevm/ethtest",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core",
+        "@com_github_metalblockchain_libevm//libevm/ethtest",
         "@com_github_stretchr_testify//assert",
         "@com_github_stretchr_testify//require",
     ],

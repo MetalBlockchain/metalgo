@@ -32,10 +32,6 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/vmerrors"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist"
 	"github.com/MetalBlockchain/libevm/common"
 	ethcore "github.com/MetalBlockchain/libevm/core"
 	"github.com/MetalBlockchain/libevm/core/state"
@@ -44,6 +40,10 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto/kzg4844"
 	"github.com/MetalBlockchain/libevm/log"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/vmerrors"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist"
 )
 
 var (

@@ -7,7 +7,6 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist/allowlisttest"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"

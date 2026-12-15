@@ -2,21 +2,21 @@
 
 set -euo pipefail
 
-AVALANCHE_ROOT=$PKG_ROOT/avalanchego-$TAG
+AVALANCHE_ROOT=$PKG_ROOT/metalgo-$TAG
 
 mkdir -p "$AVALANCHE_ROOT"
 
-OK=$(cp ./build/avalanchego "$AVALANCHE_ROOT")
+OK=$(cp ./build/metalgo "$AVALANCHE_ROOT")
 if [[ $OK -ne 0 ]]; then
   exit "$OK";
 fi
 
 
-echo "Build avalanchego tgz package..."
+echo "Build metalgo tgz package..."
 cd "$PKG_ROOT"
 echo "Tag: $TAG"
-tar -czvf "avalanchego-linux-$ARCH-$TAG.tar.gz" "avalanchego-$TAG"
-aws s3 cp "avalanchego-linux-$ARCH-$TAG.tar.gz" "s3://$BUCKET/linux/binaries/ubuntu/$RELEASE/$ARCH/"
+tar -czvf "metalgo-linux-$ARCH-$TAG.tar.gz" "metalgo-$TAG"
+aws s3 cp "metalgo-linux-$ARCH-$TAG.tar.gz" "s3://$BUCKET/linux/binaries/ubuntu/$RELEASE/$ARCH/"
 
 echo "Build subnet-evm tgz package..."
 SUBNET_EVM_ROOT=$PKG_ROOT/subnet-evm-$TAG

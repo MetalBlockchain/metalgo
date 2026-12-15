@@ -13,7 +13,7 @@ go_library(
         "metrics.go",
         "parser.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/networking/handler",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/networking/handler",
     visibility = ["//visibility:public"],
     deps = [
         "//api/health",

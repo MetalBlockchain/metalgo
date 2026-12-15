@@ -6,8 +6,6 @@ package x
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/secp256k1"
@@ -20,6 +18,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/wallet/chain/x/builder"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common/utxotest"
+	"github.com/stretchr/testify/require"
 )
 
 var (

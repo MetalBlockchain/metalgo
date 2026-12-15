@@ -12,9 +12,8 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
+	"github.com/stretchr/testify/require"
 )
 
 func TestOfflinePruning(t *testing.T) {

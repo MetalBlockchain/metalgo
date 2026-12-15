@@ -6,7 +6,7 @@ go_library(
         "state.go",
         "warp.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/validators/validatorstest",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/validators/validatorstest",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

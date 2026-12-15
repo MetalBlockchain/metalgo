@@ -100,7 +100,7 @@ A temporary network can be managed by the `tmpnetctl` cli tool:
 # From the root of the avalanchego repo
 
 # Start a new network. Possible to specify the number of nodes (> 1) with --node-count.
-$ ./bin/tmpnetctl start-network --avalanchego-path=/path/to/avalanchego
+$ ./bin/tmpnetctl start-network --metalgo-path=/path/to/metalgo
 ...
 Started network /home/me/.tmpnet/networks/20240306-152305.924531 (UUID: abaab590-b375-44f6-9ca5-f8a6dc061725)
 
@@ -135,7 +135,7 @@ extend a cli tool like `tmpnetctl` to support similar capabilities.
 For repo-level `direnv` setup and behavior, see [CONTRIBUTING.md](../../../CONTRIBUTING.md#direnv).
 In this workflow, the repo's [`.envrc`](../../../.envrc) makes
 `tmpnetctl` available without a `./bin/` prefix and avoids having to
-specify the `--avalanchego-path` or `--plugin-dir` flags.
+specify the `--metalgo-path` or `--plugin-dir` flags.
 
 ### Via code
 [Top](#table-of-contents)

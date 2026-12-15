@@ -8,7 +8,7 @@ go_library(
         "no_op.go",
         "tx_metrics.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/metrics",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/metrics",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

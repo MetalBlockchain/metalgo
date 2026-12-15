@@ -6,8 +6,6 @@ package txs
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/snow/snowtest"
@@ -18,6 +16,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/reward"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/vms/types"
+	"github.com/stretchr/testify/require"
 )
 
 func TestSetAutoRenewedValidatorConfigTxSyntacticVerify(t *testing.T) {

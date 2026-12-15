@@ -10,7 +10,7 @@ go_library(
         "prefix.go",
         "set.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/consensus/snowman/poll",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/consensus/snowman/poll",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

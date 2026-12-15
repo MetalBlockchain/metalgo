@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "localsigner",
     srcs = ["localsigner.go"],
-    importpath = "github.com/ava-labs/avalanchego/utils/crypto/bls/signer/localsigner",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/crypto/bls/signer/localsigner",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/crypto/bls",

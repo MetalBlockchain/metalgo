@@ -7,7 +7,7 @@ go_library(
         "hash.go",
         "password.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/password",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/password",
     visibility = ["//visibility:public"],
     deps = [
         "@com_github_nbutton23_zxcvbn_go//:zxcvbn-go",

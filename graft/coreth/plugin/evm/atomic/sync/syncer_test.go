@@ -14,8 +14,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/trie"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/database/versiondb"
@@ -26,6 +24,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/leaf"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/synctest"
+	"github.com/stretchr/testify/require"
 
 	handlerstats "github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers/stats"
 )

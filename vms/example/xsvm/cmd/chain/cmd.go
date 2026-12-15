@@ -4,10 +4,9 @@
 package chain
 
 import (
-	"github.com/spf13/cobra"
-
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/chain/create"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/chain/genesis"
+	"github.com/spf13/cobra"
 )
 
 func Command() *cobra.Command {

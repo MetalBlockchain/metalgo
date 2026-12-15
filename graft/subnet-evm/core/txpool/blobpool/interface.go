@@ -30,11 +30,11 @@ package blobpool
 import (
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 )
 
 // BlockChain defines the minimal set of methods needed to back a blob pool with

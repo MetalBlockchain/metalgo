@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Shared module definitions for avalanchego multi-module scripts.
+# Shared module definitions for metalgo multi-module scripts.
 #
 # Provides:
 #   GO_MODS        - Array of go.mod file paths
@@ -22,7 +22,7 @@ fi
 
 cd "$REPO_ROOT" || exit
 
-ROOT_MODULE="github.com/ava-labs/avalanchego"
+ROOT_MODULE="github.com/MetalBlockchain/metalgo"
 
 # Canonical list of release module prefixes. Update when adding or removing modules.
 TAG_PREFIXES=(

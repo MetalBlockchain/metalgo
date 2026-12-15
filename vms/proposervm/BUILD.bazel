@@ -17,7 +17,7 @@ go_library(
         "state_syncable_vm.go",
         "vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/proposervm",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/proposervm",
     visibility = ["//visibility:public"],
     deps = [
         "//api",

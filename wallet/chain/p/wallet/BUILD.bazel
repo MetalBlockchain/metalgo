@@ -8,7 +8,7 @@ go_library(
         "wallet.go",
         "with_options.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/wallet/chain/p/wallet",
+    importpath = "github.com/MetalBlockchain/metalgo/wallet/chain/p/wallet",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

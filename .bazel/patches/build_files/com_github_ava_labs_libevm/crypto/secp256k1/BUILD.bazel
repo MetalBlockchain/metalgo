@@ -16,7 +16,7 @@ go_library(
         "-Icrypto/secp256k1/libsecp256k1",
         "-Icrypto/secp256k1/libsecp256k1/src",
     ],
-    importpath = "github.com/ava-labs/libevm/crypto/secp256k1",
+    importpath = "github.com/MetalBlockchain/libevm/crypto/secp256k1",
     visibility = ["//visibility:public"],
 )
 

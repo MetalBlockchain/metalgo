@@ -30,10 +30,10 @@ package params
 import (
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
-	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/libevm/libevm"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
+	"github.com/MetalBlockchain/metalgo/utils"
 )
 
 // Avalanche ChainIDs
