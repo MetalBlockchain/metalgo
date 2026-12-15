@@ -7,10 +7,9 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/MetalBlockchain/metalgo/utils/metric"
 	"github.com/prometheus/client_golang/prometheus"
 	"google.golang.org/protobuf/proto"
-
-	"github.com/MetalBlockchain/metalgo/utils/metric"
 
 	dto "github.com/prometheus/client_model/go"
 )

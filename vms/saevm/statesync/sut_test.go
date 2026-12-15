@@ -17,8 +17,6 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -35,10 +33,11 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest/escrow"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/txgossip/txgossiptest"
+	"github.com/stretchr/testify/require"
 
+	ethcommon "github.com/MetalBlockchain/libevm/common"
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
 	saetypes "github.com/MetalBlockchain/metalgo/vms/saevm/types"
-	ethcommon "github.com/MetalBlockchain/libevm/common"
 )
 
 // TODO(alarso16): Reconsider scope of tests once full integration is added on

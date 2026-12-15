@@ -8,9 +8,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/vm"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/constants"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/extstate"
@@ -18,6 +15,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/rewardmanager"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompiletest"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 
 	ethtypes "github.com/MetalBlockchain/libevm/core/types"
 )

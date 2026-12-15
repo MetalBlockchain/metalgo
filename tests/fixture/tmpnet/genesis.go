@@ -11,7 +11,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/core"
 	"github.com/MetalBlockchain/libevm/params"
-
 	"github.com/MetalBlockchain/metalgo/genesis"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"

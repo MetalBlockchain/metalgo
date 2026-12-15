@@ -10,12 +10,11 @@ import (
 	"testing"
 
 	"github.com/DataDog/zstd"
+	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/MetalBlockchain/metalgo/utils/units"
 	"github.com/stretchr/testify/require"
 
 	_ "embed"
-
-	"github.com/MetalBlockchain/metalgo/utils"
-	"github.com/MetalBlockchain/metalgo/utils/units"
 )
 
 const maxMessageSize = 2 * units.MiB // Max message size. Can't import due to cycle.

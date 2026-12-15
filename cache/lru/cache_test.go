@@ -6,10 +6,9 @@ package lru
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/cache/cachetest"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 )
 
 func TestCache(t *testing.T) {

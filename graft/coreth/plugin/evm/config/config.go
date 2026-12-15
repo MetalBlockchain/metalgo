@@ -11,13 +11,12 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
-	"github.com/spf13/cast"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
+	"github.com/spf13/cast"
 )
 
 var errNonDefaultCommitInterval = errors.New("cannot use non-default commit interval on production network")

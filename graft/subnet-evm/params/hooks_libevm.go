@@ -13,7 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/libevm"
 	"github.com/MetalBlockchain/libevm/libevm/legacy"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/customheader"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
@@ -24,8 +23,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 
-	evmprecompileconfig "github.com/MetalBlockchain/metalgo/graft/evm/precompileconfig"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	evmprecompileconfig "github.com/MetalBlockchain/metalgo/graft/evm/precompileconfig"
 )
 
 // invalidateDelegateTime is the Unix timestamp for August 2nd, 2025, midnight Eastern Time

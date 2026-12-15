@@ -6,10 +6,9 @@ package cachetest
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/cache"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 )
 
 const IntSize = ids.IDLen + 8

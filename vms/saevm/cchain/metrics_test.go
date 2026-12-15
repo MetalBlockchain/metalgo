@@ -6,10 +6,9 @@ package cchain
 import (
 	"testing"
 
+	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx/txtest"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"github.com/stretchr/testify/require"
-
-	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx/txtest"
 )
 
 func TestMinBlockDelayMetric(t *testing.T) {

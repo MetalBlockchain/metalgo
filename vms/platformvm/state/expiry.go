@@ -7,12 +7,11 @@ import (
 	"encoding/binary"
 	"fmt"
 
-	"github.com/google/btree"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/iterator"
+	"github.com/google/btree"
 )
 
 // expiryEntry = [timestamp] + [validationID]

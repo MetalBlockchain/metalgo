@@ -14,11 +14,10 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap3"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAcceptedLogsSubscription(t *testing.T) {

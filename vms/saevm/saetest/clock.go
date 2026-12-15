@@ -9,10 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/gastime"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/params"
+	"github.com/stretchr/testify/require"
 )
 
 // Clock is a mutable, test-controlled clock used to drive the block-building and

@@ -8,12 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ava-labs/simplex"
-	"github.com/ava-labs/simplex/wal"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -25,6 +19,11 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls/signer/localsigner"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/ava-labs/simplex"
+	"github.com/ava-labs/simplex/wal"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 
 	simplexparams "github.com/MetalBlockchain/metalgo/snow/consensus/simplex"
 )

@@ -8,10 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/units"
+	"github.com/stretchr/testify/require"
 )
 
 func equal(require *require.Assertions, want, have Block) {

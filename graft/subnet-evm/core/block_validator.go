@@ -31,12 +31,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
 	ethparams "github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/trie"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 )
 
 // BlockValidator is responsible for validating block headers, uncles and

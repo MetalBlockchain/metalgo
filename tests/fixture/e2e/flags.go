@@ -10,10 +10,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/spf13/cast"
-
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet/flags"
+	"github.com/spf13/cast"
 )
 
 type NetworkCmd int

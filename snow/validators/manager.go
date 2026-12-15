@@ -9,12 +9,11 @@ import (
 	"strings"
 	"sync"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"golang.org/x/exp/maps"
 )
 
 var (

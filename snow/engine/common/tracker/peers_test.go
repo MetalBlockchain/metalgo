@@ -6,10 +6,9 @@ package tracker
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/stretchr/testify/require"
 )
 
 func TestPeers(t *testing.T) {

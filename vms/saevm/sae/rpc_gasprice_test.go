@@ -13,9 +13,8 @@ import (
 	"github.com/MetalBlockchain/libevm/ethclient"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/rpc"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/gastime"
+	"github.com/stretchr/testify/require"
 
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
 )

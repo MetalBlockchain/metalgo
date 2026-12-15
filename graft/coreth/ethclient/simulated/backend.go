@@ -32,6 +32,10 @@ import (
 	"math/big"
 	"time"
 
+	ethereum "github.com/MetalBlockchain/libevm"
+	"github.com/MetalBlockchain/libevm/common"
+	"github.com/MetalBlockchain/libevm/core/rawdb"
+	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/eth"
@@ -43,10 +47,6 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/evm/constants"
 	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/metalgo/utils/timer/mockable"
-	ethereum "github.com/MetalBlockchain/libevm"
-	"github.com/MetalBlockchain/libevm/common"
-	"github.com/MetalBlockchain/libevm/core/rawdb"
-	"github.com/MetalBlockchain/libevm/core/types"
 )
 
 var _ eth.PushGossiper = (*fakePushGossiper)(nil)

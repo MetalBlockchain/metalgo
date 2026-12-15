@@ -17,14 +17,13 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/log"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/cmd/simulator/config"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/cmd/simulator/key"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/cmd/simulator/metrics"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/cmd/simulator/txs"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
+	"golang.org/x/sync/errgroup"
 
 	ethcrypto "github.com/MetalBlockchain/libevm/crypto"
 	ethparams "github.com/MetalBlockchain/libevm/params"

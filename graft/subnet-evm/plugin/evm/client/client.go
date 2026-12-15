@@ -7,12 +7,11 @@ import (
 	"context"
 	"fmt"
 
-	"golang.org/x/exp/slog"
-
 	"github.com/MetalBlockchain/metalgo/api"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/config"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/rpc"
+	"golang.org/x/exp/slog"
 )
 
 // Interface compliance

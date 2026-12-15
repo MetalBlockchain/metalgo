@@ -8,10 +8,9 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/stretchr/testify/require"
 )
 
 // Valid result parsing is tested by [TestBlockResultsBytes]

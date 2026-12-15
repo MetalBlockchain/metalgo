@@ -6,12 +6,11 @@ package create
 import (
 	"math"
 
-	"github.com/spf13/pflag"
-
 	"github.com/MetalBlockchain/metalgo/genesis"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/secp256k1"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary"
+	"github.com/spf13/pflag"
 )
 
 const (

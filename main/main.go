@@ -9,13 +9,12 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/spf13/pflag"
-	"golang.org/x/term"
-
 	"github.com/MetalBlockchain/metalgo/app"
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/spf13/pflag"
+	"golang.org/x/term"
 )
 
 func main() {

@@ -8,10 +8,9 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/core/rawdb"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/synctest"
+	"github.com/stretchr/testify/require"
 )
 
 func TestGetAncestors(t *testing.T) {

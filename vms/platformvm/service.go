@@ -14,8 +14,6 @@ import (
 	"slices"
 	"time"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api"
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/database"
@@ -40,6 +38,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/message"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/vms/types"
+	"go.uber.org/zap"
 
 	avajson "github.com/MetalBlockchain/metalgo/utils/json"
 	safemath "github.com/MetalBlockchain/metalgo/utils/math"

@@ -32,6 +32,11 @@ import (
 	"math/big"
 	"sync"
 
+	"github.com/MetalBlockchain/libevm/common"
+	"github.com/MetalBlockchain/libevm/common/lru"
+	"github.com/MetalBlockchain/libevm/core/types"
+	"github.com/MetalBlockchain/libevm/event"
+	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
@@ -40,11 +45,6 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/upgrade/legacy"
 	"github.com/MetalBlockchain/metalgo/utils/timer/mockable"
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp176"
-	"github.com/MetalBlockchain/libevm/common"
-	"github.com/MetalBlockchain/libevm/common/lru"
-	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/MetalBlockchain/libevm/event"
-	"github.com/MetalBlockchain/libevm/log"
 	"golang.org/x/exp/slices"
 )
 

@@ -9,7 +9,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/libevm/options"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p"

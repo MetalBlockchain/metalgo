@@ -6,11 +6,10 @@ package version
 import (
 	"fmt"
 
-	"github.com/spf13/cobra"
-
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/version"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm"
+	"github.com/spf13/cobra"
 )
 
 const format = `%s:

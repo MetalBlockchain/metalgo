@@ -31,8 +31,6 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
@@ -40,6 +38,8 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto"
 	ethparams "github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/triedb"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 )
 
 func ExampleGenerateChain() {

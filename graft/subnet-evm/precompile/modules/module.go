@@ -7,7 +7,6 @@ import (
 	"bytes"
 
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
 )
 

@@ -10,10 +10,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/sync/errgroup"
-
-	"github.com/MetalBlockchain/metalgo/utils/logging"
 )
 
 // Test that canceling a context passed into Dial results

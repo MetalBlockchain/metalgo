@@ -10,10 +10,9 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/metrics"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/timer"
+	"go.uber.org/zap"
 
 	safemath "github.com/MetalBlockchain/metalgo/utils/math"
 )

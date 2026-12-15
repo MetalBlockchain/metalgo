@@ -6,10 +6,9 @@ package secp256k1
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/cb58"
 	"github.com/MetalBlockchain/metalgo/utils/hashing"
+	"github.com/stretchr/testify/require"
 
 	secp256k1 "github.com/decred/dcrd/dcrec/secp256k1/v4"
 )

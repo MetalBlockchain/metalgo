@@ -8,7 +8,6 @@ import (
 	"github.com/MetalBlockchain/libevm/consensus"
 	"github.com/MetalBlockchain/libevm/core"
 	"github.com/MetalBlockchain/libevm/core/types"
-
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 

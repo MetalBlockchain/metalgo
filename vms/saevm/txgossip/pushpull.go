@@ -9,7 +9,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/libevm/ethapi"
-
 	"github.com/MetalBlockchain/metalgo/network/p2p/gossip"
 )
 

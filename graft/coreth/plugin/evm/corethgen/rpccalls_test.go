@@ -13,10 +13,9 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/synchronoustest"
+	"github.com/stretchr/testify/require"
 )
 
 // recordRPCCalls records coreth's response to every call in

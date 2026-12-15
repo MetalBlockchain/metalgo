@@ -9,7 +9,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/core/types"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
 )

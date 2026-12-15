@@ -8,10 +8,9 @@ import (
 	"encoding/json"
 	"slices"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"golang.org/x/exp/maps"
 
 	avajson "github.com/MetalBlockchain/metalgo/utils/json"
 )

@@ -8,9 +8,8 @@ package idstest
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 )
 
 // An AliasTest couples a test in the Aliaser suite with a human-readable name.

@@ -19,9 +19,6 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/trie"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database/prefixdb"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
@@ -45,6 +42,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/evm/database"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	avalancheatomic "github.com/MetalBlockchain/metalgo/chains/atomic"
 	avalanchedatabase "github.com/MetalBlockchain/metalgo/database"

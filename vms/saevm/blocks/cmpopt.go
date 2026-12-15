@@ -10,11 +10,10 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 )
 
 // CmpOpt returns a configuration for [cmp.Diff] to compare [Block] instances in

@@ -6,7 +6,6 @@ package eth
 
 import (
 	"github.com/MetalBlockchain/libevm/core/types"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 )
 

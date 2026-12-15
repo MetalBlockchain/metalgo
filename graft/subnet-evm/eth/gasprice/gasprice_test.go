@@ -34,12 +34,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
@@ -47,6 +41,12 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/event"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/customtypes"
 	"github.com/stretchr/testify/require"
 )
 

@@ -33,14 +33,14 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/upgrade/legacy"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/upgrade/legacy"
 )
 
 func verifyUnbrokenCanonchain(bc *BlockChain) error {

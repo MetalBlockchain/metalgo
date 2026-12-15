@@ -8,7 +8,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/ethdb"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 )
 

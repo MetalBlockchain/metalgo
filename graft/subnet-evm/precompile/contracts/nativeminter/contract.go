@@ -11,12 +11,11 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
 	"github.com/holiman/uint256"
 
 	_ "embed"
-
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
 )
 
 const (

@@ -21,9 +21,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/google/uuid"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/chains"
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/genesis"
@@ -37,6 +34,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/perms"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm"
+	"github.com/google/uuid"
+	"go.uber.org/zap"
 )
 
 // The Network type is defined in this file (orchestration) and

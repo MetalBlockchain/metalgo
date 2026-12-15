@@ -7,9 +7,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/stretchr/testify/assert"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
+	"github.com/stretchr/testify/assert"
 )
 
 func TestRulesExtra_MinimumGasConsumption(t *testing.T) {

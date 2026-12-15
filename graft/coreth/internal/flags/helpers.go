@@ -33,8 +33,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/internal/version"
 	"github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/internal/version"
 	"github.com/mattn/go-isatty"
 	"github.com/urfave/cli/v2"
 )

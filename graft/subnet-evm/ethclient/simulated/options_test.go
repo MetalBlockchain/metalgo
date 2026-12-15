@@ -33,10 +33,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	ethereum "github.com/MetalBlockchain/libevm"
 	"github.com/MetalBlockchain/libevm/core/types"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 )
 
 // Tests that the simulator starts with the initial gas limit in the genesis block,

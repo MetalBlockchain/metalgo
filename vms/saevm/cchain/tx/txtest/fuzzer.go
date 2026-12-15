@@ -9,14 +9,13 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-
-	// Imported for [codec.Manager] comment resolution.
-	_ "github.com/MetalBlockchain/metalgo/codec"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/vms/components/avax"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+
+	// Imported for [codec.Manager] comment resolution.
+	_ "github.com/MetalBlockchain/metalgo/codec"
 )
 
 // F works like [testing.F], but allows for the usage of [tx.Tx].

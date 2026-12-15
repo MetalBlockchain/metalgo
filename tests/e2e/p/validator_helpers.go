@@ -6,8 +6,6 @@ package p
 import (
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/api/admin"
 	"github.com/MetalBlockchain/metalgo/api/info"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -21,6 +19,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary"
+	"github.com/stretchr/testify/require"
 
 	pwallet "github.com/MetalBlockchain/metalgo/wallet/chain/p/wallet"
 )

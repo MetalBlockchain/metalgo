@@ -18,15 +18,14 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm/eventual"
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/holiman/uint256"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
 	"github.com/MetalBlockchain/metalgo/vms/evm/prefetch"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/gastime"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
+	"github.com/holiman/uint256"
+	"go.uber.org/zap"
 )
 
 var (

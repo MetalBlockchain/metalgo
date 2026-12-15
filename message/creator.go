@@ -6,9 +6,8 @@ package message
 import (
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/utils/compression"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var _ Creator = (*creator)(nil)

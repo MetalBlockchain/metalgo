@@ -10,9 +10,8 @@ import (
 	"runtime"
 	"strings"
 
-	"golang.org/x/exp/slog"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/log"
+	"golang.org/x/exp/slog"
 
 	ethlog "github.com/MetalBlockchain/libevm/log"
 )

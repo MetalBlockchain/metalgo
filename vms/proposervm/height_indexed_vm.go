@@ -7,10 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"go.uber.org/zap"
 )
 
 const pruneCommitPeriod = 1024

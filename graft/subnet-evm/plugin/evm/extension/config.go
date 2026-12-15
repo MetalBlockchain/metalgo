@@ -8,8 +8,6 @@ import (
 	"errors"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/versiondb"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
@@ -25,9 +23,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/utils/timer/mockable"
+	"github.com/prometheus/client_golang/prometheus"
 
-	avalanchecommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	ethtypes "github.com/MetalBlockchain/libevm/core/types"
+	avalanchecommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
 )
 
 var (

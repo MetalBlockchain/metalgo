@@ -6,10 +6,9 @@ package transitionvm
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms"
+	"github.com/stretchr/testify/require"
 )
 
 var _ vms.Factory = fakeFactory{}

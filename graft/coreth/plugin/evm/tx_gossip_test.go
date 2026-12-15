@@ -12,10 +12,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-	"google.golang.org/protobuf/proto"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap0"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/vmtest"
@@ -32,6 +28,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/crypto/secp256k1"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/proto"
 
 	agoUtils "github.com/MetalBlockchain/metalgo/utils"
 )

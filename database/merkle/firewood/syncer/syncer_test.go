@@ -10,16 +10,15 @@ import (
 	"math/rand"
 	"testing"
 
+	"github.com/MetalBlockchain/metalgo/database/merkle/sync"
+	"github.com/MetalBlockchain/metalgo/database/merkle/sync/synctest"
+	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/MetalBlockchain/metalgo/network/p2p/p2ptest"
 	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/goleak"
-
-	"github.com/MetalBlockchain/metalgo/database/merkle/sync"
-	"github.com/MetalBlockchain/metalgo/database/merkle/sync/synctest"
-	"github.com/MetalBlockchain/metalgo/ids"
-	"github.com/MetalBlockchain/metalgo/network/p2p/p2ptest"
 )
 
 func TestMain(m *testing.M) {

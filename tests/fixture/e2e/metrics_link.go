@@ -7,10 +7,9 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/onsi/ginkgo/v2"
 	"go.uber.org/zap"
-
-	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 )
 
 // The ginkgo event handlers defined in this file will be automatically

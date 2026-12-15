@@ -12,7 +12,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/log"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/cmd/simulator/key"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/cmd/simulator/metrics"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/cmd/simulator/txs"

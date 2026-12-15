@@ -13,11 +13,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-	"k8s.io/client-go/kubernetes"
-
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/tests"
@@ -27,6 +22,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet/flags"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
+	"k8s.io/client-go/kubernetes"
 
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
@@ -463,6 +462,7 @@ func waitForLogOutput(tc tests.TestContext, clientset *kubernetes.Clientset, nam
 
 	req := clientset.CoreV1().Pods(namespace).GetLogs(podName, &corev1.PodLogOptions{
 		Container: containerName,
+		Follow:    true,
 	})
 
 	// Stream the logs until the desired output is seen
@@ -478,4 +478,6 @@ func waitForLogOutput(tc tests.TestContext, clientset *kubernetes.Clientset, nam
 			return
 		}
 	}
+	require.NoError(tc, scanner.Err(), "reading logs for container %s in pod %s", containerName, podName)
+	require.FailNow(tc, "expected log output not found", "container %s in pod %s did not log %q", containerName, podName, desiredOutput)
 }

@@ -9,11 +9,10 @@ import (
 	"os"
 	"time"
 
-	"github.com/spf13/cobra"
-
 	"github.com/MetalBlockchain/metalgo/tests/fixture/bootstrapmonitor"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/spf13/cobra"
 )
 
 const (

@@ -11,11 +11,10 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/libevm"
 	"github.com/MetalBlockchain/libevm/libevm/stateconf"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
+	"github.com/holiman/uint256"
 )
 
 // RegisterExtras registers hooks with libevm to achieve Avalanche state

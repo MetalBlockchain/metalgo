@@ -14,7 +14,6 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/triedb"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/adaptor"
@@ -23,8 +22,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/network"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/types"
 
-	snowcommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	ethcommon "github.com/MetalBlockchain/libevm/common"
+	snowcommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
 )
 
 var _ adaptor.ChainVM[*blocks.Block] = (*SinceGenesis[hook.Transaction])(nil)
