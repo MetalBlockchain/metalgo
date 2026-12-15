@@ -13,8 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/ethdb"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/utils"
@@ -23,6 +21,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/network"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/statesync"
+	"go.uber.org/zap"
 )
 
 var _ adaptor.SyncableVM[*summary] = (*Handler)(nil)

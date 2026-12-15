@@ -9,9 +9,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/goleak"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/precompileconfig"
@@ -24,6 +21,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/warp/warptest"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/goleak"
 
 	corethwarp "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"
 	avalanchewarp "github.com/MetalBlockchain/metalgo/vms/platformvm/warp"

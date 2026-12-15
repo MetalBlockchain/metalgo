@@ -8,8 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/snow/engine/enginetest"
@@ -17,6 +15,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
 	"github.com/MetalBlockchain/metalgo/version"
 	"github.com/MetalBlockchain/metalgo/vms/evm/uptimetracker"
+	"github.com/stretchr/testify/require"
 
 	commonEng "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	avagovalidators "github.com/MetalBlockchain/metalgo/snow/validators"

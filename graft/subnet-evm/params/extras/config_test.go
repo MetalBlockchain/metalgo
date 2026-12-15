@@ -9,14 +9,13 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/upgrade"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
+	"github.com/stretchr/testify/require"
 )
 
 func TestChainConfigDescription(t *testing.T) {

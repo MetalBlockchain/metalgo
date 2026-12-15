@@ -12,17 +12,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arr4n/shed/testerr"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/google/go-cmp/cmp"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/logging/loggingtest"
@@ -32,6 +26,11 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook/hookstest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/arr4n/shed/testerr"
+	"github.com/google/go-cmp/cmp"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	saetypes "github.com/MetalBlockchain/metalgo/vms/saevm/types"
 )

@@ -11,14 +11,13 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/log"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/tests"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/tests/utils"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/e2e"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/stretchr/testify/require"
 
 	ginkgo "github.com/onsi/ginkgo/v2"
 )

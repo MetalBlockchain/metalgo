@@ -9,13 +9,12 @@ import (
 	"slices"
 	"sync"
 
-	"go.opentelemetry.io/otel/attribute"
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/maybe"
+	"go.opentelemetry.io/otel/attribute"
+	"golang.org/x/exp/maps"
 
 	oteltrace "go.opentelemetry.io/otel/trace"
 )

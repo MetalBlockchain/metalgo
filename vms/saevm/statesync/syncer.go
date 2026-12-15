@@ -16,8 +16,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/params"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/evmstate"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/snow"
@@ -28,6 +26,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/network"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/sae"
+	"golang.org/x/sync/errgroup"
 
 	graftsnap "github.com/MetalBlockchain/metalgo/graft/evm/core/state/snapshot"
 	syncblock "github.com/MetalBlockchain/metalgo/vms/evm/sync/block"

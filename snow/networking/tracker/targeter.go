@@ -4,12 +4,11 @@
 package tracker
 
 import (
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/validators"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"go.uber.org/zap"
 )
 
 var _ Targeter = (*targeter)(nil)

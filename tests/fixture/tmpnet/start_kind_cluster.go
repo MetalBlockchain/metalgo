@@ -13,6 +13,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
+	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"go.uber.org/zap"
 	"k8s.io/apimachinery/pkg/util/wait"
 	"k8s.io/client-go/dynamic"
@@ -22,9 +24,6 @@ import (
 	"k8s.io/utils/ptr"
 
 	_ "embed"
-
-	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
-	"github.com/MetalBlockchain/metalgo/utils/logging"
 
 	authenticationv1 "k8s.io/api/authentication/v1"
 	corev1 "k8s.io/api/core/v1"

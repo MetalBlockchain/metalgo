@@ -15,7 +15,7 @@ source "$SUBNET_EVM_PATH"/scripts/constants.sh
 EXTRA_ARGS=()
 AVALANCHEGO_BUILD_PATH="${AVALANCHEGO_BUILD_PATH:-}"
 if [[ -n "${AVALANCHEGO_BUILD_PATH}" ]]; then
-  EXTRA_ARGS=("--avalanchego-path=${AVALANCHEGO_BUILD_PATH}/avalanchego")
+  EXTRA_ARGS=("--metalgo-path=${AVALANCHEGO_BUILD_PATH}/metalgo")
   echo "Running with extra args:" "${EXTRA_ARGS[@]}"
 fi
 

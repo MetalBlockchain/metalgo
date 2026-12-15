@@ -9,7 +9,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/log"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/utils/set"

@@ -14,13 +14,12 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"go.uber.org/zap"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/core/state/snapshot"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/leaf"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/types"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"go.uber.org/zap"
+	"golang.org/x/sync/errgroup"
 )
 
 const (

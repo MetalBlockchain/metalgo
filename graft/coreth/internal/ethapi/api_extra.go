@@ -11,7 +11,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/rlp"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"

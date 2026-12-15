@@ -10,10 +10,6 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-	"golang.org/x/exp/rand"
-	"google.golang.org/protobuf/proto"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/proto/pb/platformvm"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
@@ -27,6 +23,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/message"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"
+	"github.com/stretchr/testify/require"
+	"golang.org/x/exp/rand"
+	"google.golang.org/protobuf/proto"
 )
 
 func TestSignatureRequestVerify(t *testing.T) {

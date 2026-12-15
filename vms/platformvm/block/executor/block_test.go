@@ -7,8 +7,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -26,6 +24,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs/executor"
 	"github.com/MetalBlockchain/metalgo/vms/types"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBlockOptions(t *testing.T) {

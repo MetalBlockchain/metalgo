@@ -7,7 +7,6 @@ import (
 	"fmt"
 
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/state"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"

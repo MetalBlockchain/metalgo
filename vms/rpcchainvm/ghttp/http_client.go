@@ -7,13 +7,12 @@ import (
 	"io"
 	"net/http"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/proto/pb/io/reader"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/ghttp/greader"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/ghttp/gresponsewriter"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils"
+	"go.uber.org/zap"
 
 	httppb "github.com/MetalBlockchain/metalgo/proto/pb/http"
 	responsewriterpb "github.com/MetalBlockchain/metalgo/proto/pb/http/responsewriter"

@@ -35,12 +35,12 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	ethereum "github.com/MetalBlockchain/libevm"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/core/types"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 )
 
 // Client defines typed wrappers for the Ethereum RPC API.

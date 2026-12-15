@@ -33,11 +33,6 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/libevm/accounts"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/bloombits"
@@ -46,6 +41,11 @@ import (
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/event"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 )
 
 // Backend interface provides the common API services (that are provided by

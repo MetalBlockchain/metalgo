@@ -7,9 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/timer/mockable"
+	"github.com/stretchr/testify/require"
 )
 
 const (

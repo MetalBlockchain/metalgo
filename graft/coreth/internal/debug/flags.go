@@ -37,8 +37,8 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/internal/flags"
 	"github.com/MetalBlockchain/libevm/log"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/internal/flags"
 	"github.com/mattn/go-colorable"
 	"github.com/mattn/go-isatty"
 	"github.com/urfave/cli/v2"

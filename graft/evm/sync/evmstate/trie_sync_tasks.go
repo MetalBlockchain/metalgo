@@ -13,9 +13,8 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/trie"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/syncutils"
+	"go.uber.org/zap"
 )
 
 var (

@@ -30,11 +30,11 @@ package core
 import (
 	"fmt"
 
-	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/ethdb"
+	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 )
 
 // flushWindow is the distance to the [commitInterval] when we start

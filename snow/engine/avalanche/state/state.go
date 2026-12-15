@@ -4,8 +4,6 @@
 package state
 
 import (
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/cache"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -13,6 +11,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow/engine/avalanche/vertex"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"go.uber.org/zap"
 )
 
 type state struct {

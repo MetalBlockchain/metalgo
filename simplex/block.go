@@ -11,12 +11,11 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/ava-labs/simplex"
-
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/utils/hashing"
 	"github.com/MetalBlockchain/metalgo/utils/tree"
+	"github.com/ava-labs/simplex"
 )
 
 var (

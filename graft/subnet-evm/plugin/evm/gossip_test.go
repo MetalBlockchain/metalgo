@@ -16,9 +16,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
@@ -26,6 +23,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/txpool/legacypool"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/metalgo/network/p2p/gossip"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
 )
 
 func TestGossipEthTxMarshaller(t *testing.T) {

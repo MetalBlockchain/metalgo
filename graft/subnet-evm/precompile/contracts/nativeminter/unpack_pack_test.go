@@ -11,10 +11,9 @@ import (
 	"github.com/MetalBlockchain/libevm/accounts/abi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/constants"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
+	"github.com/stretchr/testify/require"
 )
 
 var mintSignature = contract.CalculateFunctionSelector("mintNativeCoin(address,uint256)") // address, amount

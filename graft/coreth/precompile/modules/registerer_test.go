@@ -8,9 +8,8 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/constants"
+	"github.com/stretchr/testify/require"
 )
 
 func TestInsertSortedByAddress(t *testing.T) {

@@ -8,9 +8,8 @@ import (
 	"encoding/json"
 	"errors"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/utils"
+	"golang.org/x/exp/maps"
 )
 
 var (

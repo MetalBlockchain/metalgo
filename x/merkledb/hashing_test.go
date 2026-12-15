@@ -7,10 +7,9 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/maybe"
+	"github.com/stretchr/testify/require"
 )
 
 var sha256HashNodeTests = []struct {

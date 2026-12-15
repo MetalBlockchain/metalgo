@@ -34,12 +34,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/ethclient/simulated"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/ethclient/simulated"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 )
 
 var (

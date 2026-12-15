@@ -8,7 +8,6 @@ import (
 	"fmt"
 
 	"github.com/MetalBlockchain/libevm/common/hexutil"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/metalgo/ids"
 )

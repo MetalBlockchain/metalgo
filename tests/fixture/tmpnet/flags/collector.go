@@ -6,10 +6,9 @@ package flags
 import (
 	"flag"
 
+	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/spf13/cast"
 	"github.com/spf13/pflag"
-
-	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 )
 
 type CollectorVars struct {

@@ -6,11 +6,10 @@ package galiasreader
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/ids/idstest"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils"
+	"github.com/stretchr/testify/require"
 
 	aliasreaderpb "github.com/MetalBlockchain/metalgo/proto/pb/aliasreader"
 )

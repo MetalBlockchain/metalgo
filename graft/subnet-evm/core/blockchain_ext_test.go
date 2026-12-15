@@ -15,9 +15,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/ethdb"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
@@ -27,6 +24,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/deployerallowlist"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/feemanager"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/require"
 
 	ethparams "github.com/MetalBlockchain/libevm/params"
 )

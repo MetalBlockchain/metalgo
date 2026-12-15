@@ -7,9 +7,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var ErrFailedRegistering = errors.New("failed registering metric")

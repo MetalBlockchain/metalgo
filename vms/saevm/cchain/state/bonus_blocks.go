@@ -6,10 +6,10 @@ package state
 import (
 	"encoding/json"
 
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+
+	_ "embed"
 )
 
 var (

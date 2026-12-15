@@ -6,12 +6,11 @@ package statesync
 import (
 	"context"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/state"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/statesync"
+	"go.uber.org/zap"
 )
 
 // StateSyncEnabled checks whether the node should query for state summaries.

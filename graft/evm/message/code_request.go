@@ -9,7 +9,6 @@ import (
 	"strings"
 
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 )
 

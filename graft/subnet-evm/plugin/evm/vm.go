@@ -15,7 +15,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
@@ -24,17 +23,6 @@ import (
 	"github.com/MetalBlockchain/libevm/metrics"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/prometheus/client_golang/prometheus"
-
-	// Force-load tracer engine to trigger registration
-	//
-	// We must import this package (not referenced elsewhere) so that the native "callTracer"
-	// is added to a map of client-accessible tracers. In geth, this is done
-	// inside of cmd/geth.
-	_ "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/registry" // Force-load precompiles to trigger registration
-	_ "github.com/MetalBlockchain/libevm/eth/tracers/js"
-	_ "github.com/MetalBlockchain/libevm/eth/tracers/native"
-
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/cache/metercacher"
 	"github.com/MetalBlockchain/metalgo/codec"
@@ -80,7 +68,19 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/metalgo/vms/evm/uptimetracker"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
+	"github.com/prometheus/client_golang/prometheus"
 
+	// Force-load tracer engine to trigger registration
+	//
+	// We must import this package (not referenced elsewhere) so that the native "callTracer"
+	// is added to a map of client-accessible tracers. In geth, this is done
+	// inside of cmd/geth.
+	_ "github.com/MetalBlockchain/libevm/eth/tracers/js"
+	_ "github.com/MetalBlockchain/libevm/eth/tracers/native"
+	_ "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/registry" // Force-load precompiles to trigger registration
+
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	handlerstats "github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers/stats"
 	subnetevmlog "github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/log"
 	avalanchegossip "github.com/MetalBlockchain/metalgo/network/p2p/gossip"
@@ -88,7 +88,6 @@ import (
 	avalancheUtils "github.com/MetalBlockchain/metalgo/utils"
 	avajson "github.com/MetalBlockchain/metalgo/utils/json"
 	avalanchegoprometheus "github.com/MetalBlockchain/metalgo/vms/evm/metrics/prometheus"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 	avalancheRPC "github.com/gorilla/rpc/v2"
 )
 

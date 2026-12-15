@@ -13,9 +13,8 @@ import (
 	"fmt"
 	"math/big"
 
-	"golang.org/x/crypto/cryptobyte"
-
 	"github.com/MetalBlockchain/metalgo/utils/units"
+	"golang.org/x/crypto/cryptobyte"
 
 	cryptobyte_asn1 "golang.org/x/crypto/cryptobyte/asn1"
 )

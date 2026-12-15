@@ -7,14 +7,13 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/rlp"
+	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/MetalBlockchain/metalgo/vms/saevm/adaptor"
 	"go.uber.org/zap"
 
 	// Imported to allow IDE resolution of comments like [types.Block]. The
 	// package is imported in other files so this is a no-op beyond devex.
 	_ "github.com/MetalBlockchain/libevm/core/types"
-
-	"github.com/MetalBlockchain/metalgo/ids"
-	"github.com/MetalBlockchain/metalgo/vms/saevm/adaptor"
 )
 
 var _ adaptor.BlockProperties = (*Block)(nil)

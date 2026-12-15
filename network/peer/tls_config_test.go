@@ -12,11 +12,10 @@ import (
 	"crypto/x509"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-	"golang.org/x/crypto/ed25519"
-
 	"github.com/MetalBlockchain/metalgo/network/peer"
 	"github.com/MetalBlockchain/metalgo/staking"
+	"github.com/stretchr/testify/require"
+	"golang.org/x/crypto/ed25519"
 )
 
 func TestValidateCertificate(t *testing.T) {

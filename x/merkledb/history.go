@@ -8,13 +8,12 @@ import (
 	"fmt"
 	"slices"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/database/merkle/sync"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/buffer"
 	"github.com/MetalBlockchain/metalgo/utils/heap"
 	"github.com/MetalBlockchain/metalgo/utils/maybe"
+	"golang.org/x/exp/maps"
 )
 
 // stores previous trie states

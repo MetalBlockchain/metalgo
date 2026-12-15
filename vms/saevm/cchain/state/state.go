@@ -18,8 +18,6 @@ import (
 	"github.com/MetalBlockchain/libevm/trie/trienode"
 	"github.com/MetalBlockchain/libevm/triedb"
 	"github.com/MetalBlockchain/libevm/triedb/hashdb"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/prefixdb"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/state"
@@ -28,6 +26,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/units"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
+	"go.uber.org/zap"
 
 	chainsatomic "github.com/MetalBlockchain/metalgo/chains/atomic"
 	saetypes "github.com/MetalBlockchain/metalgo/vms/saevm/types"

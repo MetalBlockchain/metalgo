@@ -14,12 +14,11 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/trie"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/leaf"
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
+	"go.uber.org/zap"
 )
 
 var (

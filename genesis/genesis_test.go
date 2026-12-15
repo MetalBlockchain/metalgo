@@ -14,16 +14,15 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/core"
-	"github.com/stretchr/testify/require"
-
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/upgrade"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/hashing"
 	"github.com/MetalBlockchain/metalgo/utils/perms"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/genesis"
+	"github.com/stretchr/testify/require"
+
+	_ "embed"
 )
 
 var (
