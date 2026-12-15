@@ -8,10 +8,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/types"
+	"github.com/stretchr/testify/require"
 )
 
 // A ClonableHeightIndex extends [database.HeightIndex] with the ability to

@@ -14,11 +14,10 @@ import (
 	"fmt"
 	"slices"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/sae/rpc"
+	"go.uber.org/zap"
 )
 
 var errUnknownLegacyEthAPI = errors.New(`unknown "eth-apis" name`)

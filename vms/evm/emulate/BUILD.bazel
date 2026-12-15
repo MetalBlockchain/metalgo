@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "emulate",
     srcs = ["emulate.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/evm/emulate",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/evm/emulate",
     visibility = ["//visibility:public"],
     deps = [
         "//graft/coreth/plugin/evm",
@@ -19,7 +19,7 @@ go_test(
     deps = [
         "//graft/coreth/plugin/evm/customtypes",
         "//graft/subnet-evm/plugin/evm/customtypes",
-        "@com_github_ava_labs_libevm//core/types",
+        "@com_github_metalblockchain_libevm//core/types",
         "@com_github_stretchr_testify//require",
     ],
 )

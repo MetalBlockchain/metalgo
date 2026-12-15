@@ -9,7 +9,7 @@ go_library(
         "router.go",
         "server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/api/server",
+    importpath = "github.com/MetalBlockchain/metalgo/api/server",
     visibility = ["//visibility:public"],
     deps = [
         "//api",

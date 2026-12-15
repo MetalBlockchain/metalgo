@@ -4,9 +4,8 @@
 package iterator
 
 import (
-	"github.com/google/btree"
-
 	"github.com/MetalBlockchain/metalgo/utils/heap"
+	"github.com/google/btree"
 )
 
 var _ Iterator[any] = (*merged[any])(nil)

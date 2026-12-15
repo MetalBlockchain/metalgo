@@ -11,7 +11,7 @@ go_library(
         "config.go",
         "gen_config.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/eth/ethconfig",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/eth/ethconfig",
     deps = [
         "//graft/coreth/core",
         "//graft/coreth/core/txpool/blobpool",
@@ -19,7 +19,7 @@ go_library(
         "//graft/coreth/eth/gasprice",
         "//graft/coreth/internal/ethapi",
         "//graft/coreth/miner",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//params",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//params",
     ],
 )

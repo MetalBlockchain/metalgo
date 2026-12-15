@@ -6,7 +6,7 @@ go_library(
         "test_vertex.go",
         "vertex.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/consensus/avalanche",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/consensus/avalanche",
     visibility = ["//visibility:public"],
     deps = [
         "//snow/choices",

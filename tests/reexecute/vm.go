@@ -7,8 +7,6 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/chains/atomic"
 	"github.com/MetalBlockchain/metalgo/database"
@@ -27,6 +25,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/metervm"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var (

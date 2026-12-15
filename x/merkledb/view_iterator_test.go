@@ -10,11 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/utils/maybe"
+	"github.com/stretchr/testify/require"
+	"golang.org/x/exp/maps"
 )
 
 func Test_View_Iterator(t *testing.T) {

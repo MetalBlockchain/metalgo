@@ -14,7 +14,6 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/rlp"
-
 	"github.com/MetalBlockchain/metalgo/database"
 )
 

@@ -6,14 +6,13 @@ package tmpnet
 import (
 	"context"
 
+	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
+	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"go.uber.org/zap"
 	"k8s.io/client-go/dynamic"
 	"k8s.io/client-go/kubernetes"
 
 	_ "embed"
-
-	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
-	"github.com/MetalBlockchain/metalgo/utils/logging"
 
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"

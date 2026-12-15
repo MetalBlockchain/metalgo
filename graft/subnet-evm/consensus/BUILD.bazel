@@ -11,12 +11,12 @@ go_library(
         "consensus.go",
         "errors.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/consensus",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus",
     deps = [
         "//graft/subnet-evm/commontype",
         "//graft/subnet-evm/params",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/state",
-        "@com_github_ava_labs_libevm//core/types",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/state",
+        "@com_github_metalblockchain_libevm//core/types",
     ],
 )

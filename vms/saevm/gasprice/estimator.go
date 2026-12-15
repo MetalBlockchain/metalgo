@@ -20,11 +20,10 @@ import (
 	"github.com/MetalBlockchain/libevm/event"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/rpc"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/math/intmath"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
+	"go.uber.org/zap"
 )
 
 // Backend that the [Estimator] depends on for chain data.

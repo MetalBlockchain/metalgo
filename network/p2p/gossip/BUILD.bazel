@@ -11,7 +11,7 @@ go_library(
         "set.go",
         "system.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/network/p2p/gossip",
+    importpath = "github.com/MetalBlockchain/metalgo/network/p2p/gossip",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

@@ -15,8 +15,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/dbtest"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
@@ -25,6 +23,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/maybe"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/utils/units"
+	"github.com/stretchr/testify/require"
 )
 
 // newDB returns a new merkle database with the underlying type so that tests can access unexported fields

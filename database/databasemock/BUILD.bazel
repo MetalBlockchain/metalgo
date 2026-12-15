@@ -6,7 +6,7 @@ go_library(
         "batch.go",
         "iterator.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/database/databasemock",
+    importpath = "github.com/MetalBlockchain/metalgo/database/databasemock",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

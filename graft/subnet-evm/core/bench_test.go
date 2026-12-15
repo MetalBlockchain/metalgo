@@ -32,9 +32,6 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
-	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/math"
 	ethcore "github.com/MetalBlockchain/libevm/core"
@@ -44,6 +41,9 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
+	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 )
 
 func BenchmarkInsertChain_empty_memdb(b *testing.B) {

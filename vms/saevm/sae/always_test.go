@@ -7,10 +7,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/version"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook/hookstest"
+	"github.com/stretchr/testify/require"
 )
 
 func TestSinceGenesisBeforeInit(t *testing.T) {

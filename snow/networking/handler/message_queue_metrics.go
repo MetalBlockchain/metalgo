@@ -6,9 +6,8 @@ package handler
 import (
 	"errors"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/utils/metric"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 const opLabel = "op"

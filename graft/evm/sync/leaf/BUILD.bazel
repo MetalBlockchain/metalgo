@@ -4,12 +4,12 @@ load("//.bazel:defs.bzl", "graft_go_test")
 go_library(
     name = "leaf",
     srcs = ["syncer.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/evm/sync/leaf",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/evm/sync/leaf",
     visibility = ["//visibility:public"],
     deps = [
         "//graft/evm/utils",
         "//vms/evm/sync/hashdb",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@org_golang_x_sync//errgroup",
     ],
 )
@@ -21,7 +21,7 @@ graft_go_test(
     deps = [
         "//graft/evm/utils",
         "//vms/evm/sync/hashdb",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@com_github_stretchr_testify//require",
     ],
 )

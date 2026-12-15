@@ -14,7 +14,7 @@ go_library(
         "tx_heap.go",
         "txs.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/plugin/evm/atomic/txpool",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/txpool",
     deps = [
         "//cache/lru",
         "//graft/coreth/plugin/evm/atomic",
@@ -23,9 +23,9 @@ go_library(
         "//network/p2p/gossip",
         "//snow",
         "//utils/bloom",
-        "@com_github_ava_labs_libevm//log",
-        "@com_github_ava_labs_libevm//metrics",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//log",
+        "@com_github_metalblockchain_libevm//metrics",
         "@com_github_prometheus_client_golang//prometheus",
     ],
 )

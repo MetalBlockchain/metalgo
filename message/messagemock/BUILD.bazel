@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "messagemock",
     srcs = ["outbound_message_builder.go"],
-    importpath = "github.com/ava-labs/avalanchego/message/messagemock",
+    importpath = "github.com/MetalBlockchain/metalgo/message/messagemock",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

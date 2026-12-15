@@ -28,8 +28,8 @@
 package node
 
 import (
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/libevm/accounts"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 )
 
 // Node is a container on which services can be registered.

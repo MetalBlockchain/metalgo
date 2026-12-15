@@ -9,7 +9,7 @@ go_library(
         "keys.go",
         "viper.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/config",
+    importpath = "github.com/MetalBlockchain/metalgo/config",
     visibility = ["//visibility:public"],
     deps = [
         "//api/server",

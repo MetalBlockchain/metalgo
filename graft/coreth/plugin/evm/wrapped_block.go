@@ -17,7 +17,6 @@ import (
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/trie"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"

@@ -8,11 +8,11 @@ import (
 	"fmt"
 	"net/netip"
 
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/sampler"
+
+	_ "embed"
 )
 
 var (

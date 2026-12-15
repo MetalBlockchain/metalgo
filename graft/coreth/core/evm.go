@@ -31,11 +31,6 @@ import (
 	"bytes"
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core/extstate"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customheader"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/consensus/misc/eip4844"
 	"github.com/MetalBlockchain/libevm/core/state"
@@ -43,6 +38,11 @@ import (
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/libevm"
 	"github.com/MetalBlockchain/libevm/libevm/stateconf"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core/extstate"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customheader"
 	"github.com/holiman/uint256"
 )
 

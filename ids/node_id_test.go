@@ -8,9 +8,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/cb58"
+	"github.com/stretchr/testify/require"
 )
 
 func TestNodeIDEquality(t *testing.T) {

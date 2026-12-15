@@ -15,9 +15,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common/math"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
@@ -30,6 +27,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/upgrade"
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
 	"github.com/MetalBlockchain/metalgo/vms/components/chain"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/require"
 
 	commonEng "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	avalancheutils "github.com/MetalBlockchain/metalgo/utils"

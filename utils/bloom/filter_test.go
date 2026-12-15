@@ -7,9 +7,8 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/units"
+	"github.com/stretchr/testify/require"
 )
 
 func TestNewErrors(t *testing.T) {

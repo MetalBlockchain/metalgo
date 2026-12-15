@@ -6,10 +6,10 @@ package firewood
 import (
 	"fmt"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/log"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 )
 
 var _ state.Database = (*reconstructedStateAccessor)(nil)

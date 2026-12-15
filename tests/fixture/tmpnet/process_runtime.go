@@ -21,13 +21,12 @@ import (
 	"syscall"
 	"time"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/config/node"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/perms"
+	"go.uber.org/zap"
 )
 
 const (

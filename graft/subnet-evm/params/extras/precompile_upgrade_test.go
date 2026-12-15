@@ -8,11 +8,10 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/deployerallowlist"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/stretchr/testify/require"
 )
 
 func TestVerifyUpgradeConfig(t *testing.T) {

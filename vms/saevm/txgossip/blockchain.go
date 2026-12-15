@@ -10,12 +10,11 @@ import (
 	"github.com/MetalBlockchain/libevm/core/txpool/legacypool"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
 
 	// Imported for [core.ChainHeadEvent] comment resolution. Already a
 	// downstream dependency.
 	_ "github.com/MetalBlockchain/libevm/core"
-
-	"github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
 
 	saetypes "github.com/MetalBlockchain/metalgo/vms/saevm/types"
 )

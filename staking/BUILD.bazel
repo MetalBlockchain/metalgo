@@ -10,7 +10,7 @@ go_library(
         "tls.go",
         "verify.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/staking",
+    importpath = "github.com/MetalBlockchain/metalgo/staking",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/perms",

@@ -9,10 +9,9 @@ import (
 	"testing"
 	"testing/synctest"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
+	"github.com/stretchr/testify/require"
 )
 
 // TestTransitionMaintainsState verifies the consensus state set before the

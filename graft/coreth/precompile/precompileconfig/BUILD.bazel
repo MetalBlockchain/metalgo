@@ -13,14 +13,14 @@ go_library(
         "mocks.go",
         "upgradeable.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/precompile/precompileconfig",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/precompileconfig",
     deps = [
         "//graft/evm/precompileconfig",
         "//graft/evm/utils",
         "//snow",
         "//vms/evm/predicate",
         "//vms/platformvm/warp",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@org_uber_go_mock//gomock",
     ],
 )

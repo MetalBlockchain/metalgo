@@ -13,7 +13,7 @@ readonly GRACE_PERIOD=1
 
 trap 'exit 0' TERM
 
-./avalanchego "$@" &
+./metalgo "$@" &
 child_pid=$!
 
 sleep "$GRACE_PERIOD" &

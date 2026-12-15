@@ -12,14 +12,13 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
+	"golang.org/x/sync/errgroup"
 
 	corethwarp "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"
 	avalanchewarp "github.com/MetalBlockchain/metalgo/vms/platformvm/warp"

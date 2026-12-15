@@ -10,8 +10,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/rlp"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message/messagetest"
@@ -20,6 +18,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/synctest"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/units"
+	"github.com/stretchr/testify/require"
 )
 
 type blockRequestTest struct {

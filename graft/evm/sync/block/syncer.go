@@ -12,7 +12,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/log"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/client"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/types"
 )

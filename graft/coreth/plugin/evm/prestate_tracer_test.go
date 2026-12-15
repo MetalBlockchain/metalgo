@@ -17,11 +17,10 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/eth/tracers"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/tests"
+	"github.com/stretchr/testify/require"
 )
 
 func TestPrestateWithDiffModeANTTracer(t *testing.T) {

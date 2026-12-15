@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
 go_library(
     name = "main_lib",
     srcs = ["main.go"],
-    importpath = "github.com/ava-labs/avalanchego/tests/load/main",
+    importpath = "github.com/MetalBlockchain/metalgo/tests/load/main",
     visibility = ["//visibility:private"],
     deps = [
         "//tests",
@@ -11,10 +11,10 @@ go_library(
         "//tests/fixture/tmpnet",
         "//tests/load",
         "//tests/load/contracts",
-        "@com_github_ava_labs_libevm//accounts/abi/bind",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//crypto",
-        "@com_github_ava_labs_libevm//ethclient",
+        "@com_github_metalblockchain_libevm//accounts/abi/bind",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//crypto",
+        "@com_github_metalblockchain_libevm//ethclient",
         "@com_github_prometheus_client_golang//prometheus",
         "@com_github_stretchr_testify//require",
         "@org_golang_x_exp//maps",

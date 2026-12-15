@@ -9,9 +9,8 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
+	"github.com/stretchr/testify/require"
 )
 
 func TestFeeInfoProvider(t *testing.T) {

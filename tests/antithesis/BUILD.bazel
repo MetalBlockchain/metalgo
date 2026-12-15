@@ -9,7 +9,7 @@ go_library(
         "init_db.go",
         "node_health.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/tests/antithesis",
+    importpath = "github.com/MetalBlockchain/metalgo/tests/antithesis",
     visibility = ["//visibility:public"],
     deps = [
         "//api/health",

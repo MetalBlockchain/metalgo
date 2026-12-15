@@ -8,13 +8,12 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/extension"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/vmtest"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
+	"github.com/stretchr/testify/require"
 
 	ethparams "github.com/MetalBlockchain/libevm/params"
 )

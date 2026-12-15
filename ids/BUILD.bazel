@@ -12,7 +12,7 @@ go_library(
         "short.go",
         "test_generator.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/ids",
+    importpath = "github.com/MetalBlockchain/metalgo/ids",
     visibility = ["//visibility:public"],
     deps = [
         "//staking",

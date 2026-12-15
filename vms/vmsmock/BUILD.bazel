@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "vmsmock",
     srcs = ["factory.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/vmsmock",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/vmsmock",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/logging",

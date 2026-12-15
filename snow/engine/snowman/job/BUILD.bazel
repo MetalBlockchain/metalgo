@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "job",
     srcs = ["scheduler.go"],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/snowman/job",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/snowman/job",
     visibility = ["//visibility:public"],
 )
 

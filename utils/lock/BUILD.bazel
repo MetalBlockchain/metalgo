@@ -7,7 +7,7 @@ go_library(
         "cond.go",
         "progress.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/lock",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/lock",
     visibility = ["//visibility:public"],
 )
 

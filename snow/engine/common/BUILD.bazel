@@ -22,7 +22,7 @@ go_library(
         "traced_state_syncer.go",
         "vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/common",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/common",
     visibility = ["//visibility:public"],
     deps = [
         "//api/health",

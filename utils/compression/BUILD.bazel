@@ -9,7 +9,7 @@ go_library(
         "type.go",
         "zstd_compressor.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/compression",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/compression",
     visibility = ["//visibility:public"],
     deps = ["@com_github_datadog_zstd//:zstd"],
 )

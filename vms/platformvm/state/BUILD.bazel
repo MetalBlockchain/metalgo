@@ -20,7 +20,7 @@ go_library(
         "subnet_id_node_id.go",
         "versions.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/state",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/state",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

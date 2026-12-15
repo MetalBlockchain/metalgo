@@ -34,14 +34,14 @@ import (
 	"math"
 	"math/big"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/log"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 )
 
 // Options are the contextual parameters to execute the requested call.

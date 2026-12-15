@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "utxomock",
     srcs = ["verifier.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/utxo/utxomock",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/utxo/utxomock",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

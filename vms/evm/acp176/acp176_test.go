@@ -9,9 +9,8 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
+	"github.com/stretchr/testify/require"
 )
 
 const nAVAX = 1_000_000_000

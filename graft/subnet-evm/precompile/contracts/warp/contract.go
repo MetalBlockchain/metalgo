@@ -12,13 +12,12 @@ import (
 	"github.com/MetalBlockchain/libevm/common/math"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
-
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"
+
+	_ "embed"
 )
 
 const addWarpMessageBaseGasCost uint64 = 20_000 // Cost of producing and serving a BLS Signature

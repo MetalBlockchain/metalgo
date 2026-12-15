@@ -9,7 +9,7 @@ go_library(
         "sampleable_set.go",
         "set.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/set",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/set",
     visibility = ["//visibility:public"],
     deps = [
         "//utils",

@@ -4,9 +4,8 @@
 package interval
 
 import (
-	"github.com/google/btree"
-
 	"github.com/MetalBlockchain/metalgo/database"
+	"github.com/google/btree"
 )
 
 // TODO: Benchmark what degree to use.

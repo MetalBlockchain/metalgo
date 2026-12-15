@@ -14,7 +14,7 @@ go_library(
         "validator_sets.go",
         "workflow.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/tests/e2e/p",
+    importpath = "github.com/MetalBlockchain/metalgo/tests/e2e/p",
     visibility = ["//visibility:public"],
     deps = [
         "//api/admin",

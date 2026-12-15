@@ -15,18 +15,17 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message/messagetest"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/synctest"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	clientstats "github.com/MetalBlockchain/metalgo/graft/evm/sync/client/stats"
 	handlerstats "github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers/stats"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 func TestGetCode(t *testing.T) {

@@ -5,7 +5,6 @@ package message
 
 import (
 	"github.com/MetalBlockchain/libevm/core/types"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 )

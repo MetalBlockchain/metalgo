@@ -6,10 +6,9 @@ package merkledb
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
+	"github.com/stretchr/testify/require"
 )
 
 func Test_Metrics_Basic_Usage(t *testing.T) {

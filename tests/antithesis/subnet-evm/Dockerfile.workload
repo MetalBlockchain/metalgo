@@ -14,7 +14,7 @@ WORKDIR $BUILDER_WORKDIR
 
 # Build the workload from graft location (where it can import from graft/subnet-evm)
 RUN go build -o ./build/antithesis-subnet-evm-workload \
-    github.com/ava-labs/avalanchego/graft/subnet-evm/tests/antithesis
+    github.com/MetalBlockchain/metalgo/graft/subnet-evm/tests/antithesis
 
 # ============= Cleanup Stage ================
 # Base the workflow on the node image to support bootstrap testing

@@ -12,12 +12,11 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/event"
 	"github.com/MetalBlockchain/libevm/libevm"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
+	"go.uber.org/zap"
 )
 
 // SetPreference updates the VM's currently [preferred block] with the given block context,

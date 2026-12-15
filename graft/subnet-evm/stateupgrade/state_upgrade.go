@@ -7,9 +7,8 @@ import (
 	"math/big"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/extras"
+	"github.com/holiman/uint256"
 )
 
 // Configure applies the state upgrade to the state.

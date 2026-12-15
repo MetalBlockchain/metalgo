@@ -35,9 +35,18 @@ import (
 	"sync"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 
+	"github.com/MetalBlockchain/libevm/accounts"
+	"github.com/MetalBlockchain/libevm/common"
+	"github.com/MetalBlockchain/libevm/core/bloombits"
+	"github.com/MetalBlockchain/libevm/core/rawdb"
+	"github.com/MetalBlockchain/libevm/core/types"
+	"github.com/MetalBlockchain/libevm/core/vm"
+	"github.com/MetalBlockchain/libevm/ethdb"
+	"github.com/MetalBlockchain/libevm/event"
+	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/metalgo/graft/evm/core/state/pruner"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
@@ -55,15 +64,6 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/timer/mockable"
 	"github.com/MetalBlockchain/metalgo/version"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
-	"github.com/MetalBlockchain/libevm/accounts"
-	"github.com/MetalBlockchain/libevm/common"
-	"github.com/MetalBlockchain/libevm/core/bloombits"
-	"github.com/MetalBlockchain/libevm/core/rawdb"
-	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/MetalBlockchain/libevm/core/vm"
-	"github.com/MetalBlockchain/libevm/ethdb"
-	"github.com/MetalBlockchain/libevm/event"
-	"github.com/MetalBlockchain/libevm/log"
 )
 
 // Config contains the configuration options of the ETH protocol.

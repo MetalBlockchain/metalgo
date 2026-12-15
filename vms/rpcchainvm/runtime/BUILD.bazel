@@ -6,6 +6,6 @@ go_library(
         "manager.go",
         "runtime.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/rpcchainvm/runtime",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/rpcchainvm/runtime",
     visibility = ["//visibility:public"],
 )

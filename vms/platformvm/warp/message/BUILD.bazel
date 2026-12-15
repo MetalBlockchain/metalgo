@@ -11,7 +11,7 @@ go_library(
         "register_l1_validator.go",
         "subnet_to_l1_conversion.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/warp/message",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/warp/message",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

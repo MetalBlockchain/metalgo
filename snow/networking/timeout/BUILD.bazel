@@ -7,7 +7,7 @@ go_library(
         "manager.go",
         "metrics.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/networking/timeout",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/networking/timeout",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

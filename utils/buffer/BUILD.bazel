@@ -8,7 +8,7 @@ go_library(
         "unbounded_blocking_deque.go",
         "unbounded_deque.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/buffer",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/buffer",
     visibility = ["//visibility:public"],
     deps = ["//utils"],
 )

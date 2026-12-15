@@ -6,9 +6,8 @@ package utilstest
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 )
 
 func TestNewTestSnowContext(t *testing.T) {

@@ -28,10 +28,10 @@
 package node
 
 import (
-	"github.com/MetalBlockchain/metalgo/graft/coreth/internal/debug"
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/crypto"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/internal/debug"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 )
 
 // apis returns the collection of built-in RPC APIs.

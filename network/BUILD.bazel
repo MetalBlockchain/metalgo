@@ -12,7 +12,7 @@ go_library(
         "test_network.go",
         "tracked_ip.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/network",
+    importpath = "github.com/MetalBlockchain/metalgo/network",
     visibility = ["//visibility:public"],
     deps = [
         "//api/health",

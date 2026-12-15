@@ -8,7 +8,7 @@ package(default_visibility = [
 go_library(
     name = "sign-uptime-message_lib",
     srcs = ["main.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/examples/sign-uptime-message",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/examples/sign-uptime-message",
     visibility = ["//visibility:private"],
     deps = [
         "//api/info",

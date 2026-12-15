@@ -8,7 +8,7 @@ package(default_visibility = [
 go_library(
     name = "extrastest",
     srcs = ["rules.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/params/extras/extrastest",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/extras/extrastest",
     deps = [
         "//graft/subnet-evm/params/extras",
         "//upgrade",

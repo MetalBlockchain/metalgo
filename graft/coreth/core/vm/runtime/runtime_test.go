@@ -34,10 +34,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/eth/tracers"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/libevm/accounts/abi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/asm"
@@ -46,6 +42,10 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/eth/tracers/logger"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/eth/tracers"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 
 	// force-load js tracers to trigger registration
 	_ "github.com/MetalBlockchain/libevm/eth/tracers/js"

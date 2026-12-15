@@ -11,10 +11,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/core/rawdb"
-	"github.com/google/go-cmp/cmp"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/logging/loggingtest"
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
@@ -23,6 +19,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/params"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/proxytime"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/google/go-cmp/cmp"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 //nolint:testableexamples // Output is meaningless

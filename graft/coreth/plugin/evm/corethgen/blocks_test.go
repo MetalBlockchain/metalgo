@@ -14,8 +14,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/rlp"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/chains/atomic"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/extstate"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/nativeasset"
@@ -35,12 +33,13 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/synchronoustest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/stretchr/testify/require"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	corethatomic "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 	warpcontract "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"
 	commoneng "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	avalanchewarp "github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 // sendWarpMessageBlock is the height of the block whose sendWarpMessage logs

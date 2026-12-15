@@ -11,7 +11,7 @@ go_library(
         "vcs.go",
         "version.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/internal/version",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/internal/version",
     visibility = ["//graft/subnet-evm:__subpackages__"],
-    deps = ["@com_github_ava_labs_libevm//params"],
+    deps = ["@com_github_metalblockchain_libevm//params"],
 )

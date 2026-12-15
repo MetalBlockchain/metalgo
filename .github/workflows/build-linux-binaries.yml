@@ -126,7 +126,7 @@ jobs:
         shell: bash
 
       - name: Create tgz package structure and upload to S3
-        run: ./.github/workflows/build-tgz-pkg.sh
+        run: ./scripts/workflow-build-tgz-pkg.sh
         env:
           PKG_ROOT: /tmp/metalgo
           TAG: ${{ env.TAG }}

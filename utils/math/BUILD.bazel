@@ -10,7 +10,7 @@ go_library(
         "safe_math.go",
         "sync_averager.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/math",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/math",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

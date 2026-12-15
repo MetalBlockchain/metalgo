@@ -7,7 +7,7 @@ go_library(
         "continuous.go",
         "profiler.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/profiler",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/profiler",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/filesystem",

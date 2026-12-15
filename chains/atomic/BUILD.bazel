@@ -11,7 +11,7 @@ go_library(
         "state.go",
         "writer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/chains/atomic",
+    importpath = "github.com/MetalBlockchain/metalgo/chains/atomic",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

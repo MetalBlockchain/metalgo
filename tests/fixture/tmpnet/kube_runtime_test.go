@@ -6,10 +6,9 @@ package tmpnet
 import (
 	"testing"
 
+	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/stretchr/testify/require"
 	"k8s.io/utils/ptr"
-
-	"github.com/MetalBlockchain/metalgo/config"
 
 	corev1 "k8s.io/api/core/v1"
 	discoveryv1 "k8s.io/api/discovery/v1"

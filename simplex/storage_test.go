@@ -6,14 +6,13 @@ package simplex
 import (
 	"testing"
 
-	"github.com/ava-labs/simplex"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman/snowmantest"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/snow/snowtest"
+	"github.com/ava-labs/simplex"
+	"github.com/stretchr/testify/require"
 )
 
 func TestStorageNew(t *testing.T) {

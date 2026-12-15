@@ -6,7 +6,7 @@ go_library(
         "sync.go",
         "vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/saevm/adaptor",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/saevm/adaptor",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

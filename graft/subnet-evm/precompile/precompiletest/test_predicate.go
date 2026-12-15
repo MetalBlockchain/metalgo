@@ -7,10 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
+	"github.com/stretchr/testify/require"
 )
 
 // PredicateTest defines a unit test/benchmark for verifying a precompile predicate.

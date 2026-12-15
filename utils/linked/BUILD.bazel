@@ -7,7 +7,7 @@ go_library(
         "hashmap.go",
         "list.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/linked",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/linked",
     visibility = ["//visibility:public"],
     deps = ["//utils"],
 )

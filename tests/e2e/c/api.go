@@ -8,12 +8,11 @@ import (
 
 	"connectrpc.com/connect"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/api/connectclient"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/e2e"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
 
 	pbproposervm "github.com/MetalBlockchain/metalgo/connectproto/pb/proposervm"
 	pb "github.com/MetalBlockchain/metalgo/connectproto/pb/proposervm/proposervmconnect"

@@ -6,10 +6,9 @@ package secp256k1
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/hashing"
+	"github.com/stretchr/testify/require"
 )
 
 func BenchmarkVerify(b *testing.B) {

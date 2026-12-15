@@ -8,7 +8,7 @@ go_library(
         "errors.go",
         "packing.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/wrappers",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/wrappers",
     visibility = ["//visibility:public"],
 )
 

@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "connectclient",
     srcs = ["client.go"],
-    importpath = "github.com/ava-labs/avalanchego/api/connectclient",
+    importpath = "github.com/MetalBlockchain/metalgo/api/connectclient",
     visibility = ["//visibility:public"],
     deps = [
         "//api/server",

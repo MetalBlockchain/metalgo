@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "types",
     srcs = ["types.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/evm/sync/types",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/evm/sync/types",
     visibility = ["//visibility:public"],
     deps = [
         "//database/versiondb",

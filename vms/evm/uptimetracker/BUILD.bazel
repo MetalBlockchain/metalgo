@@ -7,7 +7,7 @@ go_library(
         "state.go",
         "uptime_tracker.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/evm/uptimetracker",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/evm/uptimetracker",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

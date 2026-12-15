@@ -10,11 +10,10 @@ import (
 	"io"
 
 	"connectrpc.com/connect"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/connectproto/pb/xsvm"
 	"github.com/MetalBlockchain/metalgo/connectproto/pb/xsvm/xsvmconnect"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"go.uber.org/zap"
 )
 
 var _ xsvmconnect.PingHandler = (*PingService)(nil)

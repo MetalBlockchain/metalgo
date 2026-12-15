@@ -11,10 +11,9 @@ import (
 	"sort"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/hashdb"
+	"golang.org/x/sync/errgroup"
 )
 
 var (

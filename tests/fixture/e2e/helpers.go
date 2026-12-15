@@ -13,9 +13,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient"
 	"github.com/MetalBlockchain/metalgo/tests"
@@ -26,6 +23,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/wallet/chain/p/builder"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 
 	ethereum "github.com/MetalBlockchain/libevm"
 )
