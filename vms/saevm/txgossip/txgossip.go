@@ -16,12 +16,11 @@ import (
 	"github.com/MetalBlockchain/libevm/core/txpool"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/rlp"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p/gossip"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/worstcase"
+	"github.com/holiman/uint256"
 
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
 )

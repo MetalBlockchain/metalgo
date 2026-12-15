@@ -9,9 +9,6 @@ import (
 	"path"
 	"sync"
 
-	"github.com/gorilla/rpc/v2"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api"
 	"github.com/MetalBlockchain/metalgo/api/server"
 	"github.com/MetalBlockchain/metalgo/chains"
@@ -27,6 +24,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/profiler"
 	"github.com/MetalBlockchain/metalgo/vms"
 	"github.com/MetalBlockchain/metalgo/vms/registry"
+	"github.com/gorilla/rpc/v2"
+	"go.uber.org/zap"
 
 	rpcdbpb "github.com/MetalBlockchain/metalgo/proto/pb/rpcdb"
 )

@@ -6,12 +6,11 @@ package simplex
 import (
 	"testing"
 
-	"github.com/ava-labs/simplex"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/ava-labs/simplex"
+	"github.com/stretchr/testify/require"
 )
 
 // TestQCDuplicateSigners tests verification fails if the

@@ -7,9 +7,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/constants"
+	"github.com/stretchr/testify/require"
 )
 
 func TestWriteMsgLen(t *testing.T) {

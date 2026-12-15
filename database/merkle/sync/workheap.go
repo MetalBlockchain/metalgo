@@ -7,12 +7,11 @@ import (
 	"bytes"
 	"math"
 
-	"github.com/google/btree"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/heap"
 	"github.com/MetalBlockchain/metalgo/utils/maybe"
 	"github.com/MetalBlockchain/metalgo/utils/timer"
+	"github.com/google/btree"
 )
 
 // A priority queue of syncWorkItems.

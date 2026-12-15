@@ -4,11 +4,10 @@
 package account
 
 import (
-	"github.com/spf13/pflag"
-
 	"github.com/MetalBlockchain/metalgo/genesis"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary"
+	"github.com/spf13/pflag"
 )
 
 const (

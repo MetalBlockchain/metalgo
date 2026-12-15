@@ -4,10 +4,9 @@
 package metervm
 
 import (
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/utils/metric"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 func newAverager(name string, reg prometheus.Registerer, errs *wrappers.Errs) metric.Averager {

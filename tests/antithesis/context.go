@@ -8,10 +8,9 @@ import (
 	"fmt"
 	"maps"
 
-	"github.com/antithesishq/antithesis-sdk-go/assert"
-
 	"github.com/MetalBlockchain/metalgo/tests"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/antithesishq/antithesis-sdk-go/assert"
 )
 
 // NewInstrumentedTestContext returns a test context that makes antithesis SDK assertions.

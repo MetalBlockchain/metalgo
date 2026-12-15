@@ -6,11 +6,10 @@ package snowman
 import (
 	"context"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/job"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var _ job.Job[ids.ID] = (*issuer)(nil)

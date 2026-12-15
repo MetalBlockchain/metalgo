@@ -14,11 +14,10 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/trie"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/network"
+	"go.uber.org/zap"
 
 	syncpb "github.com/MetalBlockchain/metalgo/proto/pb/sync"
 )

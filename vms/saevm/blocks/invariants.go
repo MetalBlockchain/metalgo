@@ -12,12 +12,11 @@ import (
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/trie"
-	"github.com/holiman/uint256"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/gastime"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
+	"github.com/holiman/uint256"
+	"go.uber.org/zap"
 )
 
 // WorstCaseBounds define the limits of certain values, predicted by the block

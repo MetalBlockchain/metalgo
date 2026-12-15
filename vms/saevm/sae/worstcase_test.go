@@ -21,13 +21,12 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm"
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/math/intmath"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/worstcase"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
 )

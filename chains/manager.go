@@ -13,9 +13,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api/health"
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/api/server"
@@ -62,6 +59,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/proposervm"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/vms/tracedvm"
+	"github.com/prometheus/client_golang/prometheus"
+	"go.uber.org/zap"
 
 	p2ppb "github.com/MetalBlockchain/metalgo/proto/pb/p2p"
 	smcon "github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
@@ -528,14 +527,15 @@ func (m *manager) buildChain(chainParams ChainParameters, sb subnets.Subnet) (*c
 	}
 
 	// The Banff timestamp for mainnet c-chain needs to change, no way around this
-	if chainParams.ID == mainnetCChainID {
+	switch chainParams.ID {
+	case mainnetCChainID:
 		ctx.NetworkUpgrades.ApricotPhase1Time = time.Unix(0, 0)
 		ctx.NetworkUpgrades.ApricotPhase2Time = time.Unix(0, 0)
 		ctx.NetworkUpgrades.ApricotPhase3Time = time.Unix(0, 0)
 		ctx.NetworkUpgrades.ApricotPhase4Time = time.Unix(0, 0)
 		ctx.NetworkUpgrades.ApricotPhase5Time = time.Unix(0, 0)
 		ctx.NetworkUpgrades.BanffTime = time.Date(2022, time.October, 19, 14, 0, 0, 0, time.UTC)
-	} else if chainParams.ID == tahoeCChainID {
+	case tahoeCChainID:
 		ctx.NetworkUpgrades.ApricotPhase1Time = time.Unix(0, 0)
 		ctx.NetworkUpgrades.ApricotPhase2Time = time.Unix(0, 0)
 		ctx.NetworkUpgrades.ApricotPhase3Time = time.Unix(0, 0)

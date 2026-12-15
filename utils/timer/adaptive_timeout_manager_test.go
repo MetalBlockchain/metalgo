@@ -8,10 +8,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/require"
-
-	"github.com/MetalBlockchain/metalgo/ids"
 )
 
 // Test that Initialize works

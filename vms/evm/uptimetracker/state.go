@@ -8,14 +8,13 @@ import (
 	"math"
 	"time"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/codec/linearcodec"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/uptime"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"golang.org/x/exp/maps"
 )
 
 const codecVersion uint16 = 0

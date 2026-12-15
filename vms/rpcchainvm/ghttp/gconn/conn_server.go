@@ -11,9 +11,8 @@ import (
 	"os"
 	"time"
 
-	"google.golang.org/protobuf/types/known/emptypb"
-
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils"
+	"google.golang.org/protobuf/types/known/emptypb"
 
 	connpb "github.com/MetalBlockchain/metalgo/proto/pb/net/conn"
 )

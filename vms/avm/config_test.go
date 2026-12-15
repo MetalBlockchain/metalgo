@@ -7,9 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/vms/avm/network"
+	"github.com/stretchr/testify/require"
 )
 
 func TestParseConfig(t *testing.T) {

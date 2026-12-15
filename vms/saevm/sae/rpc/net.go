@@ -7,7 +7,6 @@ import (
 	"strconv"
 
 	"github.com/MetalBlockchain/libevm/common/hexutil"
-
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 )
 

@@ -9,10 +9,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/spf13/pflag"
-
 	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
+	"github.com/spf13/pflag"
 )
 
 const (

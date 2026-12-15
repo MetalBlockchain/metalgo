@@ -11,15 +11,14 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/arr4n/shed/testerr"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/logging/loggingtest"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/sae/rpc"
+	"github.com/arr4n/shed/testerr"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 )
 
 func TestParseConfigDeprecated(t *testing.T) {

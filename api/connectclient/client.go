@@ -10,9 +10,8 @@ import (
 	"net/http"
 
 	"connectrpc.com/connect"
-	"golang.org/x/net/http2"
-
 	"github.com/MetalBlockchain/metalgo/api/server"
+	"golang.org/x/net/http2"
 )
 
 var _ connect.Interceptor = (*SetRouteHeaderInterceptor)(nil)

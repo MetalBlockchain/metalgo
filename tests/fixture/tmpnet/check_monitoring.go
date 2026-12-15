@@ -17,14 +17,13 @@ import (
 	"strings"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
+	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/MetalBlockchain/metalgo/utils/rpc"
 	"github.com/prometheus/client_golang/api"
 	"github.com/prometheus/client_golang/api/prometheus/v1"
 	"github.com/prometheus/common/model"
 	"go.uber.org/zap"
-
-	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
-	"github.com/MetalBlockchain/metalgo/utils/logging"
-	"github.com/MetalBlockchain/metalgo/utils/rpc"
 )
 
 type getCountFunc func() (int, error)

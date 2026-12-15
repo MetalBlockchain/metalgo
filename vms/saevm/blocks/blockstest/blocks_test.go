@@ -16,14 +16,13 @@ import (
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/rlp"
+	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
+	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/holiman/uint256"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
-	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 )
 
 func TestIntegration(t *testing.T) {

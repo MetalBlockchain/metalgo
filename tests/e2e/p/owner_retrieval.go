@@ -4,14 +4,13 @@
 package p
 
 import (
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/e2e"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
 )
 
 var _ = e2e.DescribePChain("[P-Chain Wallet]", func() {

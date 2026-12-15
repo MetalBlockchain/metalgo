@@ -6,10 +6,9 @@ package tree
 import (
 	"context"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
+	"golang.org/x/exp/maps"
 )
 
 // Tree handles the propagation of block acceptance and rejection to inner

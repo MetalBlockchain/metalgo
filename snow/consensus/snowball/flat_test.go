@@ -6,9 +6,8 @@ package snowball
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/bag"
+	"github.com/stretchr/testify/require"
 )
 
 func TestFlat(t *testing.T) {

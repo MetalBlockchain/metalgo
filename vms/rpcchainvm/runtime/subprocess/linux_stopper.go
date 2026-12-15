@@ -13,11 +13,10 @@ import (
 	"os/exec"
 	"syscall"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/runtime"
+	"go.uber.org/zap"
 )
 
 func NewCmd(path string, args ...string) *exec.Cmd {

@@ -7,9 +7,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
+	"github.com/stretchr/testify/require"
 
 	safemath "github.com/MetalBlockchain/metalgo/utils/math"
 )

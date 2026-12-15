@@ -7,9 +7,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var (

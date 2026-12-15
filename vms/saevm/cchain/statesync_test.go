@@ -11,8 +11,6 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
@@ -21,9 +19,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx/txtest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/stretchr/testify/require"
 
-	snowcommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	snowcommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
 )
 
 // acceptBlockWith issues stx and ethTx on s, accepts one block that MUST

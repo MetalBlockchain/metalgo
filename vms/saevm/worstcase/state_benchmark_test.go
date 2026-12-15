@@ -12,10 +12,9 @@ import (
 	"github.com/MetalBlockchain/libevm/core/state/snapshot"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/stretchr/testify/require"
 )
 
 func BenchmarkApplyTxWithSnapshot(b *testing.B) {

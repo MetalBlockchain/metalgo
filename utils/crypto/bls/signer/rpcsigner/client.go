@@ -9,11 +9,10 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/backoff"
 	"google.golang.org/grpc/credentials/insecure"
-
-	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 
 	pb "github.com/MetalBlockchain/metalgo/proto/pb/signer"
 )

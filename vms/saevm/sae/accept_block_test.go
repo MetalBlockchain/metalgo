@@ -10,12 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
 )

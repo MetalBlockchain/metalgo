@@ -6,9 +6,8 @@ package account
 import (
 	"log"
 
-	"github.com/spf13/cobra"
-
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/api"
+	"github.com/spf13/cobra"
 )
 
 func Command() *cobra.Command {

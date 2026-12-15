@@ -13,14 +13,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/antithesishq/antithesis-sdk-go/assert"
-	"github.com/antithesishq/antithesis-sdk-go/lifecycle"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api/info"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/genesis"
@@ -45,12 +40,16 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
+	"github.com/antithesishq/antithesis-sdk-go/assert"
+	"github.com/antithesishq/antithesis-sdk-go/lifecycle"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 
+	ethcommon "github.com/MetalBlockchain/libevm/common"
 	timerpkg "github.com/MetalBlockchain/metalgo/utils/timer"
 	xtxs "github.com/MetalBlockchain/metalgo/vms/avm/txs"
 	ptxs "github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
 	xbuilder "github.com/MetalBlockchain/metalgo/wallet/chain/x/builder"
-	ethcommon "github.com/MetalBlockchain/libevm/common"
 )
 
 const NumKeys = 5

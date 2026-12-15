@@ -12,13 +12,12 @@ import (
 	"fmt"
 	"sync/atomic"
 
-	"github.com/ava-labs/simplex"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/ava-labs/simplex"
+	"go.uber.org/zap"
 )
 
 var (

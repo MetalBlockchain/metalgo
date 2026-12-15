@@ -6,11 +6,10 @@ package state
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-	"github.com/thepudds/fzgen/fuzzer"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
+	"github.com/thepudds/fzgen/fuzzer"
 )
 
 func FuzzMarshalDiffKeyBySubnetID(f *testing.F) {
