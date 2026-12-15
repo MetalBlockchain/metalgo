@@ -17,7 +17,7 @@ go_library(
         "min_delay_excess.go",
         "time.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/plugin/evm/customheader",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/customheader",
     deps = [
         "//graft/subnet-evm/commontype",
         "//graft/subnet-evm/params/extras",
@@ -26,10 +26,10 @@ go_library(
         "//graft/subnet-evm/plugin/evm/upgrade/subnetevm",
         "//utils/math",
         "//vms/evm/acp226",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//common/math",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//params",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//common/math",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//params",
     ],
 )
 
@@ -53,9 +53,9 @@ graft_go_test(
         "//graft/subnet-evm/plugin/evm/upgrade/subnetevm",
         "//utils",
         "//vms/evm/acp226",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//params",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//params",
         "@com_github_stretchr_testify//require",
     ],
 )

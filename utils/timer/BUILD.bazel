@@ -10,7 +10,7 @@ go_library(
         "stopped_timer.go",
         "timer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/timer",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/timer",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

@@ -7,10 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/state"
+	"github.com/stretchr/testify/require"
 
 	. "github.com/MetalBlockchain/metalgo/utils/iterator"
 )

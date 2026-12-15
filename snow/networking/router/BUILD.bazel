@@ -11,7 +11,7 @@ go_library(
         "router.go",
         "traced_router.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/networking/router",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/networking/router",
     visibility = ["//visibility:public"],
     deps = [
         "//api/health",

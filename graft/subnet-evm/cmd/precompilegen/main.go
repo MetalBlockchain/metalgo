@@ -36,11 +36,11 @@ import (
 
 	_ "embed"
 
+	"github.com/MetalBlockchain/libevm/cmd/utils"
+	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind/precompilebind"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/internal/flags"
-	"github.com/MetalBlockchain/libevm/cmd/utils"
-	"github.com/MetalBlockchain/libevm/log"
 	"github.com/urfave/cli/v2"
 )
 

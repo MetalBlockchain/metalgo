@@ -9,7 +9,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/math"
 	"github.com/MetalBlockchain/libevm/core/vm"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contract"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"

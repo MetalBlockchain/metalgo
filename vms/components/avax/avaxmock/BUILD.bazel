@@ -6,7 +6,7 @@ go_library(
         "transferable_in.go",
         "transferable_out.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/components/avax/avaxmock",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/components/avax/avaxmock",
     visibility = ["//visibility:public"],
     deps = [
         "//snow",

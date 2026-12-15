@@ -7,9 +7,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/database"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 const methodLabel = "method"

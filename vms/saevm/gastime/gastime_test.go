@@ -9,13 +9,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/vms/components/gas"
+	"github.com/MetalBlockchain/metalgo/vms/saevm/proxytime"
 	"github.com/arr4n/shed/testerr"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/stretchr/testify/require"
-
-	"github.com/MetalBlockchain/metalgo/vms/components/gas"
-	"github.com/MetalBlockchain/metalgo/vms/saevm/proxytime"
 )
 
 func mustNew(tb testing.TB, at time.Time, target gas.Gas, startingPrice gas.Price, c GasPriceConfig) *Time {

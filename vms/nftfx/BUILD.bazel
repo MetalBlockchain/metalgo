@@ -12,7 +12,7 @@ go_library(
         "transfer_operation.go",
         "transfer_output.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/nftfx",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/nftfx",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

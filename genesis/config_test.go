@@ -7,9 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAllocationCompare(t *testing.T) {

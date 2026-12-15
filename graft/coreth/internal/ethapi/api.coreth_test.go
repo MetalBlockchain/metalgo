@@ -10,10 +10,9 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp176"
+	"github.com/stretchr/testify/require"
 )
 
 type testSuggestPriceOptionsBackend struct {

@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "window",
     srcs = ["window.go"],
-    importpath = "github.com/ava-labs/avalanchego/utils/window",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/window",
     visibility = ["//visibility:public"],
     deps = [
         "//utils",

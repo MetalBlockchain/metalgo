@@ -6,9 +6,8 @@ package handler
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/proto/pb/p2p"
+	"github.com/stretchr/testify/require"
 )
 
 func TestEngineManager_Get(t *testing.T) {

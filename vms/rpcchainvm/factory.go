@@ -7,8 +7,6 @@ import (
 	"context"
 	"fmt"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/resource"
@@ -16,6 +14,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/runtime"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/runtime/subprocess"
+	"go.uber.org/zap"
 )
 
 var _ vms.Factory = (*factory)(nil)

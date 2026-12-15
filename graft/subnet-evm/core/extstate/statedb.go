@@ -7,7 +7,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 )

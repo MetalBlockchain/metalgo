@@ -11,8 +11,6 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/libevm/options"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -26,6 +24,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/stretchr/testify/require"
 
 	smblock "github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 )
@@ -574,7 +573,7 @@ func TestEagerTransition(t *testing.T) {
 		},
 		{
 			name:         "fresh_node_syncing_fuji",
-			networkID:    constants.FujiID,
+			networkID:    constants.TahoeID,
 			preStateSync: true,
 			wantVersion:  "post",
 		},

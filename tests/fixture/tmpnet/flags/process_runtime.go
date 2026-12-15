@@ -9,17 +9,16 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/spf13/pflag"
-
 	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
+	"github.com/spf13/pflag"
 )
 
 const (
 	processRuntime   = "process"
 	processDocPrefix = "[process runtime] "
 
-	avalanchegoPathFlag = "avalanchego-path"
+	avalanchegoPathFlag = "metalgo-path"
 )
 
 var errAvalancheGoRequired = fmt.Errorf("--%s or %s are required", avalanchegoPathFlag, tmpnet.AvalancheGoPathEnvName)

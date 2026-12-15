@@ -6,7 +6,6 @@ package handlers
 import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/core/state/snapshot"
 )
 

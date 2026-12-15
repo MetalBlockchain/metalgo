@@ -11,10 +11,9 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/maybe"
+	"github.com/stretchr/testify/require"
 )
 
 var (

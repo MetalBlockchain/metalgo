@@ -7,10 +7,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/block"
+	"github.com/stretchr/testify/require"
 )
 
 func TestOptionsUnexpectedBlockType(t *testing.T) {

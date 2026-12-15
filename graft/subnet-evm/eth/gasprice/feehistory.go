@@ -34,10 +34,10 @@ import (
 	"math/big"
 	"slices"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/log"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 )
 
 var (

@@ -13,13 +13,13 @@ go_library(
         "constants.go",
         "default_config.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/plugin/evm/config",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/config",
     deps = [
         "//database/pebbledb",
         "//ids",
         "//utils/set",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//common/hexutil",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//common/hexutil",
         "@com_github_spf13_cast//:cast",
     ],
 )
@@ -32,7 +32,7 @@ graft_go_test(
         "//ids",
         "//utils/constants",
         "//utils/set",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@com_github_stretchr_testify//require",
     ],
 )

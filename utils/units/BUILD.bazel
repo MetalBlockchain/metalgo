@@ -6,6 +6,6 @@ go_library(
         "avax.go",
         "bytes.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/units",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/units",
     visibility = ["//visibility:public"],
 )

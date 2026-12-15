@@ -8,7 +8,7 @@ go_library(
         "internal.go",
         "network.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/config",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/config",
     visibility = ["//visibility:public"],
     deps = [
         "//chains",

@@ -33,12 +33,12 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/stretchr/testify/require"
 )
 

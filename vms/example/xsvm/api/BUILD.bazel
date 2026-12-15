@@ -7,7 +7,7 @@ go_library(
         "ping.go",
         "server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/example/xsvm/api",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/example/xsvm/api",
     visibility = ["//visibility:public"],
     deps = [
         "//connectproto/pb/xsvm",

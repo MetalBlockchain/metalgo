@@ -10,8 +10,6 @@ import (
 	"math"
 	"time"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
@@ -26,6 +24,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs/fee"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs/mempool"
+	"go.uber.org/zap"
 
 	smblock "github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	blockexecutor "github.com/MetalBlockchain/metalgo/vms/platformvm/block/executor"

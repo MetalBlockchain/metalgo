@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "validatorsmock",
     srcs = ["state.go"],
-    importpath = "github.com/ava-labs/avalanchego/snow/validators/validatorsmock",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/validators/validatorsmock",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

@@ -20,7 +20,6 @@ import (
 	"github.com/MetalBlockchain/libevm/event"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/trie"
-
 	"github.com/MetalBlockchain/metalgo/utils/lock"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
 )

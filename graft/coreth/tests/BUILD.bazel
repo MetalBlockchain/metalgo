@@ -8,7 +8,7 @@ package(default_visibility = [
 go_library(
     name = "tests",
     srcs = ["state_test_util.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/tests",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/tests",
     deps = [
         "//graft/coreth/core/extstate",
         "//graft/evm/core/state/snapshot",
@@ -16,12 +16,12 @@ go_library(
         "//graft/evm/triedb/hashdb",
         "//graft/evm/triedb/pathdb",
         "//vms/evm/sync/customrawdb",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/rawdb",
-        "@com_github_ava_labs_libevm//core/state",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//ethdb",
-        "@com_github_ava_labs_libevm//triedb",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/rawdb",
+        "@com_github_metalblockchain_libevm//core/state",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//ethdb",
+        "@com_github_metalblockchain_libevm//triedb",
     ],
 )

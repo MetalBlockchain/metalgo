@@ -37,11 +37,6 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core/txpool"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customheader"
-	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/prque"
 	"github.com/MetalBlockchain/libevm/core/state"
@@ -49,6 +44,11 @@ import (
 	"github.com/MetalBlockchain/libevm/event"
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/metrics"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core/txpool"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customheader"
+	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/holiman/uint256"
 
 	// Force libevm metrics of the same name to be registered first.

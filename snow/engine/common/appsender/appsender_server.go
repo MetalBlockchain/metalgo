@@ -6,11 +6,10 @@ package appsender
 import (
 	"context"
 
-	"google.golang.org/protobuf/types/known/emptypb"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"google.golang.org/protobuf/types/known/emptypb"
 
 	appsenderpb "github.com/MetalBlockchain/metalgo/proto/pb/appsender"
 )

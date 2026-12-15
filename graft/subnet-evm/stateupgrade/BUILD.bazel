@@ -11,11 +11,11 @@ go_library(
         "interfaces.go",
         "state_upgrade.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/stateupgrade",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/stateupgrade",
     deps = [
         "//graft/subnet-evm/params/extras",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//libevm/stateconf",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//libevm/stateconf",
     ],
 )

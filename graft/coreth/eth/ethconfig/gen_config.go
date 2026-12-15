@@ -5,13 +5,13 @@ package ethconfig
 import (
 	"time"
 
+	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/txpool/blobpool"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core/txpool/legacypool"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/eth/gasprice"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/internal/ethapi"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/miner"
-	"github.com/MetalBlockchain/libevm/common"
 )
 
 // MarshalTOML marshals as TOML.

@@ -12,7 +12,7 @@ go_library(
         "unsigned_message.go",
         "validator.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/warp",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/warp",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

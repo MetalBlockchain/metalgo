@@ -12,7 +12,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/trie"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"

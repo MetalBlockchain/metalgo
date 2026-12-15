@@ -11,14 +11,9 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/antithesishq/antithesis-sdk-go/assert"
-	"github.com/antithesishq/antithesis-sdk-go/lifecycle"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/ethclient"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/tests"
@@ -27,10 +22,14 @@ import (
 	"github.com/MetalBlockchain/metalgo/tests/antithesis"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/antithesishq/antithesis-sdk-go/assert"
+	"github.com/antithesishq/antithesis-sdk-go/lifecycle"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	ago_tests "github.com/MetalBlockchain/metalgo/tests"
 	timerpkg "github.com/MetalBlockchain/metalgo/utils/timer"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 const NumKeys = 5

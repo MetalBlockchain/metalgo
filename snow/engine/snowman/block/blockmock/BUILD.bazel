@@ -9,7 +9,7 @@ go_library(
         "state_syncable_vm.go",
         "with_verify_context.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/snowman/block/blockmock",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/snowman/block/blockmock",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

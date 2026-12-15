@@ -10,7 +10,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/state/snapshot"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/triedb"
-
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/block"

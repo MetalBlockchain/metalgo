@@ -12,12 +12,11 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/libevm/options"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/client"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/types"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
+	"golang.org/x/sync/errgroup"
 )
 
 const defaultNumCodeFetchingWorkers = 5

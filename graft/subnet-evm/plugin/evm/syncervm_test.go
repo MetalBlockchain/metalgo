@@ -20,9 +20,6 @@ import (
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/trie"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/database/prefixdb"
 	"github.com/MetalBlockchain/metalgo/graft/evm/constants"
@@ -44,10 +41,12 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/evm/database"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	avalanchedatabase "github.com/MetalBlockchain/metalgo/database"
 	commonEng "github.com/MetalBlockchain/metalgo/snow/engine/common"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 func TestSkipStateSync(t *testing.T) {

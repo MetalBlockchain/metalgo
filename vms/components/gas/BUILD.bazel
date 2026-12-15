@@ -9,7 +9,7 @@ go_library(
         "gas.go",
         "state.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/components/gas",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/components/gas",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/math",

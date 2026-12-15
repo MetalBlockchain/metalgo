@@ -7,7 +7,7 @@ go_library(
         "calculator.go",
         "config.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/reward",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/reward",
     visibility = ["//visibility:public"],
     deps = [
         "//upgrade",

@@ -10,7 +10,7 @@ go_library(
         "metrics.go",
         "storage.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/snowman/bootstrap",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/snowman/bootstrap",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

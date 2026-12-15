@@ -6,7 +6,7 @@ go_library(
         "block.go",
         "codec.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/example/xsvm/block",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/example/xsvm/block",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

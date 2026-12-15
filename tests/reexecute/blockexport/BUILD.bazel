@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
 go_library(
     name = "blockexport_lib",
     srcs = ["main.go"],
-    importpath = "github.com/ava-labs/avalanchego/tests/reexecute/blockexport",
+    importpath = "github.com/MetalBlockchain/metalgo/tests/reexecute/blockexport",
     visibility = ["//visibility:private"],
     deps = [
         "//database/leveldb",

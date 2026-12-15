@@ -31,13 +31,13 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap0"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
 	ethparams "github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/trie"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap0"
 )
 
 // BlockValidator is responsible for validating block headers, uncles and

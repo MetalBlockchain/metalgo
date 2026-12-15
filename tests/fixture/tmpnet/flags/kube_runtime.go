@@ -8,10 +8,9 @@ import (
 	"flag"
 	"fmt"
 
-	"github.com/spf13/pflag"
-
 	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
+	"github.com/spf13/pflag"
 )
 
 const (
@@ -56,7 +55,7 @@ func (v *kubeRuntimeVars) register(stringVar varFunc[string], uintVar varFunc[ui
 	stringVar(
 		&v.image,
 		"kube-image",
-		"avaplatform/avalanchego:latest",
+		"metalblockchain/metalgo:latest",
 		kubeDocPrefix+"The name of the docker image to use for creating nodes",
 	)
 	uintVar(

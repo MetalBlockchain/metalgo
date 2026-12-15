@@ -8,5 +8,5 @@ package(default_visibility = [
 go_library(
     name = "legacy",
     srcs = ["params.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/plugin/evm/upgrade/legacy",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/upgrade/legacy",
 )

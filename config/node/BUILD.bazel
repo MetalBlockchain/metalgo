@@ -7,7 +7,7 @@ go_library(
         "config.go",
         "process_context.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/config/node",
+    importpath = "github.com/MetalBlockchain/metalgo/config/node",
     visibility = ["//visibility:public"],
     deps = [
         "//api/server",

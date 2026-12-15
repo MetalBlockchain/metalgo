@@ -9,7 +9,7 @@ go_library(
         "snow.go",
         "timeout.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/evm/utils/utilstest",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/evm/utils/utilstest",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",
@@ -18,8 +18,8 @@ go_library(
         "//snow/validators",
         "//snow/validators/validatorstest",
         "//utils/constants",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//crypto",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//crypto",
         "@com_github_stretchr_testify//require",
     ],
 )

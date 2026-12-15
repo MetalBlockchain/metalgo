@@ -13,7 +13,7 @@ go_library(
         "state_syncable_vm.go",
         "vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/snowman/block",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/snowman/block",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

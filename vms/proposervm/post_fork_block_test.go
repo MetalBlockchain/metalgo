@@ -10,8 +10,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
@@ -22,6 +20,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/acp181"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/block"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/proposer"
+	"github.com/stretchr/testify/require"
 )
 
 var (

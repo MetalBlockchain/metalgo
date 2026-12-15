@@ -4,14 +4,13 @@
 package simplex
 
 import (
-	"github.com/ava-labs/simplex"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/message"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/snow/networking/sender"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/ava-labs/simplex"
 
 	simplexparams "github.com/MetalBlockchain/metalgo/snow/consensus/simplex"
 )

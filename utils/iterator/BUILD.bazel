@@ -11,7 +11,7 @@ go_library(
         "slice.go",
         "tree.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/iterator",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/iterator",
     visibility = ["//visibility:public"],
     deps = [
         "//utils",

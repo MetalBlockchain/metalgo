@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "genesistest",
     srcs = ["genesis.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/genesis/genesistest",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/genesis/genesistest",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

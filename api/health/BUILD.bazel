@@ -12,7 +12,7 @@ go_library(
         "service.go",
         "worker.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/api/health",
+    importpath = "github.com/MetalBlockchain/metalgo/api/health",
     visibility = ["//visibility:public"],
     deps = [
         "//utils",

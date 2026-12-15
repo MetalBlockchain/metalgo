@@ -7,10 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/upgrade"
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
+	"github.com/stretchr/testify/require"
 
 	statelessblock "github.com/MetalBlockchain/metalgo/vms/proposervm/block"
 )

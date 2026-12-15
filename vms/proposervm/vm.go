@@ -11,10 +11,6 @@ import (
 	"time"
 
 	"connectrpc.com/grpcreflect"
-	"github.com/gorilla/rpc/v2"
-	"github.com/prometheus/client_golang/prometheus"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api/server"
 	"github.com/MetalBlockchain/metalgo/cache"
 	"github.com/MetalBlockchain/metalgo/cache/lru"
@@ -38,6 +34,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/acp181"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/proposer"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/state"
+	"github.com/gorilla/rpc/v2"
+	"github.com/prometheus/client_golang/prometheus"
+	"go.uber.org/zap"
 
 	statelessblock "github.com/MetalBlockchain/metalgo/vms/proposervm/block"
 )

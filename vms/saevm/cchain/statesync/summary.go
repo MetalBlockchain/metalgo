@@ -9,7 +9,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/crypto"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/adaptor"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/statesync"

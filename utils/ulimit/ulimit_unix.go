@@ -9,9 +9,8 @@ import (
 	"fmt"
 	"syscall"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"go.uber.org/zap"
 )
 
 const DefaultFDLimit = 32 * 1024

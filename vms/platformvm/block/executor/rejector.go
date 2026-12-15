@@ -4,9 +4,8 @@
 package executor
 
 import (
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/block"
+	"go.uber.org/zap"
 )
 
 var _ block.Visitor = (*rejector)(nil)

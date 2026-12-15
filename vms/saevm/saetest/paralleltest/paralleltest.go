@@ -17,19 +17,18 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm"
 	"github.com/MetalBlockchain/libevm/libevm/precompiles/parallel"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks/blockstest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
-	saehookstest "github.com/MetalBlockchain/metalgo/vms/saevm/hook/hookstest"
 	libevmhookstest "github.com/MetalBlockchain/libevm/libevm/hookstest"
+	saehookstest "github.com/MetalBlockchain/metalgo/vms/saevm/hook/hookstest"
 )
 
 // NewExecutor returns a new SAE block-execution queue with a precompile,

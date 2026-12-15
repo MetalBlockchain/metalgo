@@ -18,11 +18,10 @@ import (
 	"github.com/MetalBlockchain/libevm/trie"
 	"github.com/MetalBlockchain/libevm/trie/trienode"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils/utilstest"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/require"
 )
 
 // FillAccountsWithOverlappingStorage adds [numAccounts] randomly generated accounts to the secure trie at [root]

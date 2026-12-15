@@ -18,11 +18,6 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/libevm/options"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/goleak"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
@@ -31,6 +26,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/handlers"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/synctest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/goleak"
+	"golang.org/x/sync/errgroup"
 
 	syncpb "github.com/MetalBlockchain/metalgo/proto/pb/sync"
 	evmdb "github.com/MetalBlockchain/metalgo/vms/evm/database"

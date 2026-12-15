@@ -9,11 +9,10 @@ import (
 	"os"
 	"time"
 
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 )
 
 var _ TestContext = (*SimpleTestContext)(nil)

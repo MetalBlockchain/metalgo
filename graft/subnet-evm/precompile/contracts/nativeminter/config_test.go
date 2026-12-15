@@ -8,14 +8,13 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/math"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist/allowlisttest"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/nativeminter"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompiletest"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"go.uber.org/mock/gomock"
 )
 
 func TestVerify(t *testing.T) {

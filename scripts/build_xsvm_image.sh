@@ -13,8 +13,8 @@ fi
 
 source ./scripts/image_tag.sh
 
-AVALANCHEGO_IMAGE="${AVALANCHEGO_IMAGE:-avalanchego}"
-XSVM_IMAGE="${XSVM_IMAGE:-avalanchego-xsvm}"
+AVALANCHEGO_IMAGE="${AVALANCHEGO_IMAGE:-metalgo}"
+XSVM_IMAGE="${XSVM_IMAGE:-metalgo-xsvm}"
 
 # Build the avalanchego base image
 SKIP_BUILD_RACE=1 DOCKER_IMAGE="${AVALANCHEGO_IMAGE}" bash -x ./scripts/build_image.sh

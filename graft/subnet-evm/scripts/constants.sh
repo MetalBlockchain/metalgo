@@ -31,7 +31,7 @@ DEFAULT_VM_ID="srEXiWaHuhNyGwPUi444Tu47ZEDwxTWrbQiuD7FmgSAQ6X7Dy"
 # Defaults to local to avoid unintentional pushes.
 # For publishing, set: export IMAGE_NAME='avaplatform/subnet-evm'
 IMAGE_NAME="${IMAGE_NAME:-subnet-evm}"
-AVALANCHEGO_IMAGE_NAME="${AVALANCHEGO_IMAGE_NAME:-avaplatform/avalanchego}"
+AVALANCHEGO_IMAGE_NAME="${AVALANCHEGO_IMAGE_NAME:-metalblockchain/metalgo}"
 
 # Docker image tag defaults to branch/tag name
 BUILD_IMAGE_ID="${BUILD_IMAGE_ID:-${image_tag}}"

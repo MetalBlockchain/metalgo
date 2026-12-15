@@ -8,14 +8,13 @@ import (
 	"fmt"
 
 	"github.com/MetalBlockchain/libevm/log"
-	"github.com/holiman/uint256"
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/config"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p/gossip"
 	"github.com/MetalBlockchain/metalgo/utils/bloom"
+	"github.com/holiman/uint256"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var (

@@ -7,9 +7,8 @@ import (
 	"fmt"
 	"time"
 
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/utils/filesystem"
+	"golang.org/x/sync/errgroup"
 )
 
 // Config that is used to describe the options of the continuous profiler.

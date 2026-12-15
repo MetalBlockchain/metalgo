@@ -10,7 +10,7 @@ go_library(
         "string.go",
     ],
     embedsrcs = ["compatibility.json"],
-    importpath = "github.com/ava-labs/avalanchego/version",
+    importpath = "github.com/MetalBlockchain/metalgo/version",
     visibility = ["//visibility:public"],
     deps = ["//utils/timer/mockable"],
 )

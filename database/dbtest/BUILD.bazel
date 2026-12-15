@@ -6,7 +6,7 @@ go_library(
         "benchmark.go",
         "dbtest.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/database/dbtest",
+    importpath = "github.com/MetalBlockchain/metalgo/database/dbtest",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

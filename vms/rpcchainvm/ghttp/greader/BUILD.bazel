@@ -7,7 +7,7 @@ go_library(
         "reader_client.go",
         "reader_server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/rpcchainvm/ghttp/greader",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/rpcchainvm/ghttp/greader",
     visibility = ["//visibility:public"],
     deps = ["//proto/pb/io/reader"],
 )

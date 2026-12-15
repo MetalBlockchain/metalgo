@@ -7,7 +7,7 @@ go_library(
         "conn_client.go",
         "conn_server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/rpcchainvm/ghttp/gconn",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/rpcchainvm/ghttp/gconn",
     visibility = ["//visibility:public"],
     deps = [
         "//proto/pb/net/conn",

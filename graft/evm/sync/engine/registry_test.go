@@ -12,13 +12,12 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 	"github.com/MetalBlockchain/metalgo/graft/evm/message/messagetest"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/types"
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils/utilstest"
+	"github.com/stretchr/testify/require"
 )
 
 var _ types.Syncer = (*mockSyncer)(nil)

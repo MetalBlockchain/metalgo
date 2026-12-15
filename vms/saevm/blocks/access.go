@@ -11,7 +11,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/rpc"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/types"
 )
 

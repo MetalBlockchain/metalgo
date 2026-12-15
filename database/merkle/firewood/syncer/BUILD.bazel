@@ -9,7 +9,7 @@ go_library(
         "proof.go",
         "syncer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/database/merkle/firewood/syncer",
+    importpath = "github.com/MetalBlockchain/metalgo/database/merkle/firewood/syncer",
     visibility = ["//visibility:public"],
     deps = [
         "//database/merkle/sync",
@@ -18,8 +18,8 @@ go_library(
         "//utils/logging",
         "//utils/maybe",
         "@com_github_ava_labs_firewood_go_ethhash_ffi//:ffi",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
         "@com_github_prometheus_client_golang//prometheus",
     ],
 )

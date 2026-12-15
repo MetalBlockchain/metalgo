@@ -10,7 +10,7 @@ go_library(
         "subnets.go",
         "test_manager.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/chains",
+    importpath = "github.com/MetalBlockchain/metalgo/chains",
     visibility = ["//visibility:public"],
     deps = [
         "//api/health",

@@ -8,16 +8,16 @@ go_library(
         "markers.go",
         "sync_progress.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/evm/sync/customrawdb",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb",
     visibility = ["//visibility:public"],
     deps = [
         "//database",
         "//utils/wrappers",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/rawdb",
-        "@com_github_ava_labs_libevm//ethdb",
-        "@com_github_ava_labs_libevm//params",
-        "@com_github_ava_labs_libevm//rlp",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/rawdb",
+        "@com_github_metalblockchain_libevm//ethdb",
+        "@com_github_metalblockchain_libevm//params",
+        "@com_github_metalblockchain_libevm//rlp",
     ],
 )
 
@@ -32,10 +32,10 @@ go_test(
     deps = [
         "//database",
         "//utils/set",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/rawdb",
-        "@com_github_ava_labs_libevm//ethdb",
-        "@com_github_ava_labs_libevm//params",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/rawdb",
+        "@com_github_metalblockchain_libevm//ethdb",
+        "@com_github_metalblockchain_libevm//params",
         "@com_github_stretchr_testify//require",
     ],
 )

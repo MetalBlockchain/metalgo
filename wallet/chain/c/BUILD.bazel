@@ -11,7 +11,7 @@ go_library(
         "wallet.go",
         "wallet_with_options.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/wallet/chain/c",
+    importpath = "github.com/MetalBlockchain/metalgo/wallet/chain/c",
     visibility = ["//visibility:public"],
     deps = [
         "//api/info",
@@ -33,6 +33,6 @@ go_library(
         "//vms/components/verify",
         "//vms/secp256k1fx",
         "//wallet/subnet/primary/common",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
     ],
 )

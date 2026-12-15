@@ -8,10 +8,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/validators/validatorstest"
+	"github.com/stretchr/testify/require"
 
 	. "github.com/MetalBlockchain/metalgo/snow/validators"
 )

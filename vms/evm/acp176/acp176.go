@@ -13,10 +13,9 @@ import (
 	"math/big"
 	"sort"
 
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
+	"github.com/holiman/uint256"
 
 	safemath "github.com/MetalBlockchain/metalgo/utils/math"
 )

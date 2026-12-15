@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "network",
     srcs = ["network.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/saevm/network",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/saevm/network",
     visibility = ["//visibility:public"],
     deps = [
         "//api/metrics",
@@ -15,7 +15,7 @@ go_library(
         "//snow/validators",
         "//utils/set",
         "//version",
-        "@com_github_ava_labs_libevm//libevm/options",
+        "@com_github_metalblockchain_libevm//libevm/options",
     ],
 )
 
