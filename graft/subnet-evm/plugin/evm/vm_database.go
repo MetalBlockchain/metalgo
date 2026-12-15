@@ -14,7 +14,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/log"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/database/factory"
 	"github.com/MetalBlockchain/metalgo/database/meterdb"

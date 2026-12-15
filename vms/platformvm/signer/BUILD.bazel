@@ -8,7 +8,7 @@ go_library(
         "proof_of_possession.go",
         "signer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/signer",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/signer",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/crypto/bls",

@@ -7,9 +7,8 @@ import (
 	"encoding/hex"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
+	"github.com/stretchr/testify/require"
 )
 
 func TestDynamicCalculator(t *testing.T) {

@@ -7,7 +7,7 @@ go_library(
         "config.go",
         "state_syncer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/snowman/syncer",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/snowman/syncer",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

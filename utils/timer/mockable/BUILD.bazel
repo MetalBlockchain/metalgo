@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "mockable",
     srcs = ["clock.go"],
-    importpath = "github.com/ava-labs/avalanchego/utils/timer/mockable",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/timer/mockable",
     visibility = ["//visibility:public"],
 )
 

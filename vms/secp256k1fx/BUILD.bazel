@@ -17,7 +17,7 @@ go_library(
         "tx.go",
         "vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/secp256k1fx",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/secp256k1fx",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",
@@ -36,7 +36,7 @@ go_library(
         "//utils/timer/mockable",
         "//vms/components/verify",
         "//vms/fx",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
     ],
 )
 

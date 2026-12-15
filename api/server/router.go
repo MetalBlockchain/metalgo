@@ -9,9 +9,8 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/gorilla/mux"
-
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/gorilla/mux"
 )
 
 const HTTPHeaderRoute = "Avalanche-Api-Route"

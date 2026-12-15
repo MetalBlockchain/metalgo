@@ -33,14 +33,14 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/MetalBlockchain/libevm/core/types"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/stretchr/testify/require"
 
+	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
-	"github.com/MetalBlockchain/libevm/common"
 )
 
 func TestFeeHistory(t *testing.T) {

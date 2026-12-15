@@ -6,9 +6,8 @@ package extras
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/stretchr/testify/require"
 )
 
 func TestIsTimestampForked(t *testing.T) {

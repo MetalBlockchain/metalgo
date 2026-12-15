@@ -7,13 +7,12 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/database/versiondb"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/atomictest"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/stretchr/testify/require"
 
 	avalancheatomic "github.com/MetalBlockchain/metalgo/chains/atomic"
 )

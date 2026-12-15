@@ -8,7 +8,7 @@ go_library(
         "factory.go",
         "meter.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/math/meter",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/math/meter",
     visibility = ["//visibility:public"],
 )
 

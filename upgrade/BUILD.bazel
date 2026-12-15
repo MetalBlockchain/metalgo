@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "upgrade",
     srcs = ["upgrade.go"],
-    importpath = "github.com/ava-labs/avalanchego/upgrade",
+    importpath = "github.com/MetalBlockchain/metalgo/upgrade",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

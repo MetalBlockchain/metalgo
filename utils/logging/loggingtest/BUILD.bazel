@@ -4,7 +4,7 @@ go_library(
     name = "loggingtest",
     testonly = True,
     srcs = ["logging.go"],
-    importpath = "github.com/ava-labs/avalanchego/utils/logging/loggingtest",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/logging/loggingtest",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/logging",

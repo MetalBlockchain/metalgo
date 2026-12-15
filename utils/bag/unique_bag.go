@@ -7,10 +7,9 @@ import (
 	"fmt"
 	"strings"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"golang.org/x/exp/maps"
 )
 
 // Maps a key to a bitset.

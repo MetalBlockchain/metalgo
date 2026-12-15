@@ -8,7 +8,7 @@ package(default_visibility = [
 go_library(
     name = "client",
     srcs = ["client.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/plugin/evm/client",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/client",
     deps = [
         "//api",
         "//graft/subnet-evm/plugin/evm/config",

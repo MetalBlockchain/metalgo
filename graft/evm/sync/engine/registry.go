@@ -9,10 +9,9 @@ import (
 	"fmt"
 
 	"github.com/MetalBlockchain/libevm/log"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/types"
+	"golang.org/x/sync/errgroup"
 )
 
 var errSyncerAlreadyRegistered = errors.New("syncer already registered")

@@ -8,10 +8,9 @@ import (
 	"net/netip"
 	"time"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"go.uber.org/zap"
 )
 
 const ipResolutionTimeout = 10 * time.Second

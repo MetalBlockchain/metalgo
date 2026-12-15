@@ -25,9 +25,6 @@ import (
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/trie"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
@@ -62,11 +59,13 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/require"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	warpcontract "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"
 	commonEng "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	avalancheWarp "github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 func TestMain(m *testing.M) {

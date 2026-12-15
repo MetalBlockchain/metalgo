@@ -8,14 +8,13 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/ethdb"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/handlers"
+	"go.uber.org/zap"
 
 	syncpb "github.com/MetalBlockchain/metalgo/proto/pb/sync"
 )

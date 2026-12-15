@@ -32,12 +32,12 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/rlp"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"golang.org/x/crypto/sha3"
 )
 

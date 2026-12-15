@@ -13,7 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/libevm/eventual"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
 )
 

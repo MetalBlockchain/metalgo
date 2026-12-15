@@ -6,7 +6,7 @@ go_library(
         "signer.go",
         "visitor.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/wallet/chain/p/signer",
+    importpath = "github.com/MetalBlockchain/metalgo/wallet/chain/p/signer",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

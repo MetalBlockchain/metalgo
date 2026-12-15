@@ -31,13 +31,13 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/VictoriaMetrics/fastcache"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/trie/trienode"
+	"github.com/VictoriaMetrics/fastcache"
 )
 
 // nodebuffer is a collection of modified trie nodes to aggregate the disk

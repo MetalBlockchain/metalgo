@@ -7,7 +7,7 @@ go_library(
         "beacon.go",
         "set.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/beacon",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/beacon",
     visibility = ["//visibility:public"],
     deps = ["//ids"],
 )

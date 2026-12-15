@@ -12,7 +12,7 @@ go_library(
         "tx.go",
         "vertex_vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/tracedvm",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/tracedvm",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

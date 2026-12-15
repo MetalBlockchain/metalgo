@@ -20,8 +20,6 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/logging/loggingtest"
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
@@ -29,6 +27,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook/hookstest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/stretchr/testify/require"
 )
 
 // An EthBlockOption configures the default block properties created by

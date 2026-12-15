@@ -10,8 +10,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/vm"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils/utilstest"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/extstate"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/extras"
@@ -23,6 +21,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"
+	"github.com/stretchr/testify/require"
 
 	agoUtils "github.com/MetalBlockchain/metalgo/utils"
 	avalancheWarp "github.com/MetalBlockchain/metalgo/vms/platformvm/warp"

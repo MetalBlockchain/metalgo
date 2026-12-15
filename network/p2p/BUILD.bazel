@@ -15,7 +15,7 @@ go_library(
         "throttler_handler.go",
         "validators.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/network/p2p",
+    importpath = "github.com/MetalBlockchain/metalgo/network/p2p",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

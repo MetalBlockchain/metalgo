@@ -7,7 +7,7 @@ go_library(
         "validators.go",
         "windower.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/proposervm/proposer",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/proposervm/proposer",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

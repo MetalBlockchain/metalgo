@@ -6,10 +6,9 @@ package syncer
 import (
 	"errors"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
-
 	"github.com/MetalBlockchain/metalgo/database/merkle/sync"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 )
 
 var (

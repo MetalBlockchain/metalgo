@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
 go_library(
     name = "validators_lib",
     srcs = ["main.go"],
-    importpath = "github.com/ava-labs/avalanchego/genesis/generate/validators",
+    importpath = "github.com/MetalBlockchain/metalgo/genesis/generate/validators",
     visibility = ["//visibility:private"],
     deps = [
         "//ids",

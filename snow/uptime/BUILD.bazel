@@ -10,7 +10,7 @@ go_library(
         "test_calculator.go",
         "test_state.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/uptime",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/uptime",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

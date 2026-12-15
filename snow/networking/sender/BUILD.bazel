@@ -8,7 +8,7 @@ go_library(
         "sender.go",
         "traced_sender.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/networking/sender",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/networking/sender",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

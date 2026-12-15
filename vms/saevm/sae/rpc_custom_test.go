@@ -18,14 +18,13 @@ import (
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/rpc"
-	"github.com/google/go-cmp/cmp"
-	"github.com/holiman/uint256"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest/escrow"
+	"github.com/google/go-cmp/cmp"
+	"github.com/holiman/uint256"
+	"github.com/stretchr/testify/require"
 
 	saerpc "github.com/MetalBlockchain/metalgo/vms/saevm/sae/rpc"
 )

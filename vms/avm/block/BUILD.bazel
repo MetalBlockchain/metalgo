@@ -9,7 +9,7 @@ go_library(
         "parser.go",
         "standard_block.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/avm/block",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/avm/block",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

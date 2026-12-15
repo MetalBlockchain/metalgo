@@ -12,12 +12,12 @@ go_library(
         "module.go",
         "registerer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/precompile/modules",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/modules",
     deps = [
         "//graft/coreth/precompile/contract",
         "//graft/evm/constants",
         "//graft/evm/utils",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
     ],
 )
 
@@ -27,7 +27,7 @@ graft_go_test(
     embed = [":modules"],
     deps = [
         "//graft/evm/constants",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@com_github_stretchr_testify//require",
     ],
 )

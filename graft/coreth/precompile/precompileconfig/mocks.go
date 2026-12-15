@@ -12,9 +12,9 @@ package precompileconfig
 import (
 	reflect "reflect"
 
+	common "github.com/MetalBlockchain/libevm/common"
 	precompileconfig "github.com/MetalBlockchain/metalgo/graft/evm/precompileconfig"
 	predicate "github.com/MetalBlockchain/metalgo/vms/evm/predicate"
-	common "github.com/MetalBlockchain/libevm/common"
 	gomock "go.uber.org/mock/gomock"
 )
 

@@ -6,10 +6,9 @@ package signer
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls/signer/localsigner"
+	"github.com/stretchr/testify/require"
 )
 
 func TestProofOfPossession(t *testing.T) {

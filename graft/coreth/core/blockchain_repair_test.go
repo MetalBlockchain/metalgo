@@ -35,10 +35,6 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap3"
-	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
@@ -46,6 +42,10 @@ import (
 	"github.com/MetalBlockchain/libevm/crypto"
 	ethparams "github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/triedb"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap3"
+	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/stretchr/testify/require"
 )
 

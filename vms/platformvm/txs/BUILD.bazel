@@ -37,7 +37,7 @@ go_library(
         "validator.go",
         "visitor.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/txs",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/txs",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

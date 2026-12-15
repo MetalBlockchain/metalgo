@@ -7,9 +7,8 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/google/btree"
-
 	"github.com/MetalBlockchain/metalgo/utils/hashing"
+	"github.com/google/btree"
 )
 
 var (

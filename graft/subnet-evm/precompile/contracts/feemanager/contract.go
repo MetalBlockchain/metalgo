@@ -12,12 +12,11 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
-
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
+
+	_ "embed"
 )
 
 const (

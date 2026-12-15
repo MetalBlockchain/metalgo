@@ -9,11 +9,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/spf13/pflag"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/log"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/cmd/simulator/config"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/cmd/simulator/load"
+	"github.com/spf13/pflag"
 
 	gethlog "github.com/MetalBlockchain/libevm/log"
 )

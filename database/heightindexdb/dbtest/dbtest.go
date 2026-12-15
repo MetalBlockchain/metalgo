@@ -7,9 +7,8 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
+	"github.com/stretchr/testify/require"
 )
 
 // Tests is a list of all database tests

@@ -34,12 +34,12 @@ import (
 	"runtime"
 	"runtime/debug"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient"
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	ethereum "github.com/MetalBlockchain/libevm"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/core/types"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 )
 
 // Client is a wrapper around rpc.Client that implements geth-specific functionality.

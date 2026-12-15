@@ -9,7 +9,7 @@ go_library(
         "storage.go",
         "vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/avalanche/vertex/vertextest",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/avalanche/vertex/vertextest",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

@@ -7,7 +7,7 @@ go_library(
         "diff.go",
         "state.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/avm/state/statemock",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/avm/state/statemock",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

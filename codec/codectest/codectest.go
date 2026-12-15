@@ -8,9 +8,8 @@ import (
 	"math"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"github.com/stretchr/testify/require"
 
 	codecpkg "github.com/MetalBlockchain/metalgo/codec"
 )

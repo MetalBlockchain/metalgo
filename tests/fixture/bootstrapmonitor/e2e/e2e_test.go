@@ -13,11 +13,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-	"k8s.io/client-go/kubernetes"
-
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/tests"
@@ -27,6 +22,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet/flags"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
+	"k8s.io/client-go/kubernetes"
 
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
@@ -46,7 +45,7 @@ const (
 	// of this file.
 	repoRelativePath = "tests/fixture/bootstrapmonitor/e2e"
 
-	avalanchegoImage       = "localhost:5001/avalanchego"
+	avalanchegoImage       = "localhost:5001/metalgo"
 	masterAvalanchegoImage = avalanchegoImage + ":master"
 	monitorImage           = "localhost:5001/bootstrap-monitor"
 	masterMonitorImage     = monitorImage + ":master"
@@ -93,9 +92,9 @@ var _ = ginkgo.Describe("[Bootstrap Tester]", func() {
 		require := require.New(tc)
 
 		if skipAvalanchegoImageBuild {
-			tc.Log().Warn("skipping build of avalanchego image")
+			tc.Log().Warn("skipping build of metalgo image")
 		} else {
-			ginkgo.By("Building the avalanchego image")
+			ginkgo.By("Building the metalgo image")
 			buildAvalanchegoImage(tc, avalanchegoImage, false /* forceNewHash */)
 		}
 

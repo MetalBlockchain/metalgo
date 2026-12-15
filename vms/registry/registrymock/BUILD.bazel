@@ -6,7 +6,7 @@ go_library(
         "vm_getter.go",
         "vm_registry.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/registry/registrymock",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/registry/registrymock",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

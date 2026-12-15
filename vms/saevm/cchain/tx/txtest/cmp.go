@@ -4,13 +4,12 @@
 package txtest
 
 import (
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
-
 	"github.com/MetalBlockchain/metalgo/vms/components/avax"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 )
 
 // CmpOpt returns a configuration for [cmp.Diff] to compare [tx.Tx] instances.

@@ -7,7 +7,7 @@ go_library(
         "client.go",
         "service.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/api/info",
+    importpath = "github.com/MetalBlockchain/metalgo/api/info",
     visibility = ["//visibility:public"],
     deps = [
         "//chains",

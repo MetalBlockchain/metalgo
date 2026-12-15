@@ -32,11 +32,11 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/database"
-	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/ethdb/memorydb"
+	"github.com/MetalBlockchain/metalgo/database"
+	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 )
 
 // Tests that given a database with random data content, all parts of a snapshot

@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "getter",
     srcs = ["getter.go"],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/avalanche/getter",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/avalanche/getter",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

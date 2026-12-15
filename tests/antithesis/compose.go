@@ -10,14 +10,13 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/compose-spec/compose-go/types"
-	"gopkg.in/yaml.v3"
-
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/perms"
+	"github.com/compose-spec/compose-go/types"
+	"gopkg.in/yaml.v3"
 )
 
 const bootstrapIndex = 0

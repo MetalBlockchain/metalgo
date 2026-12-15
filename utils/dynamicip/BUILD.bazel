@@ -10,7 +10,7 @@ go_library(
         "resolver.go",
         "updater.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/dynamicip",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/dynamicip",
     visibility = ["//visibility:public"],
     deps = [
         "//utils",

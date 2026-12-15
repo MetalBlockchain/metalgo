@@ -13,8 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/ethdb"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow"
@@ -22,6 +20,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/network"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
+	"go.uber.org/zap"
 
 	syncblocks "github.com/MetalBlockchain/metalgo/vms/evm/sync/block"
 )

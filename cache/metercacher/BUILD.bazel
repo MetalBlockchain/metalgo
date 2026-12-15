@@ -7,7 +7,7 @@ go_library(
         "cache.go",
         "metrics.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/cache/metercacher",
+    importpath = "github.com/MetalBlockchain/metalgo/cache/metercacher",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

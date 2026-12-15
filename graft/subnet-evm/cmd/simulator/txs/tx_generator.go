@@ -9,7 +9,6 @@ import (
 	"fmt"
 
 	"github.com/MetalBlockchain/libevm/core/types"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/ethclient"
 
 	ethcrypto "github.com/MetalBlockchain/libevm/crypto"

@@ -18,7 +18,7 @@ go_library(
         "status.go",
         "tx.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/plugin/evm/atomic",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic",
     deps = [
         "//chains/atomic",
         "//codec",
@@ -40,9 +40,9 @@ go_library(
         "//vms/components/avax",
         "//vms/components/verify",
         "//vms/secp256k1fx",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//log",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//log",
     ],
 )
 

@@ -17,7 +17,7 @@ go_library(
         "outbound_msg_throttler.go",
         "release_func.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/network/throttling",
+    importpath = "github.com/MetalBlockchain/metalgo/network/throttling",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

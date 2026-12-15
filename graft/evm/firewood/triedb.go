@@ -13,7 +13,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
@@ -25,6 +24,7 @@ import (
 	"github.com/MetalBlockchain/libevm/trie/triestate"
 	"github.com/MetalBlockchain/libevm/triedb"
 	"github.com/MetalBlockchain/libevm/triedb/database"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 )
 
 const Directory = "firewood"

@@ -6,12 +6,12 @@ package firewood
 import (
 	"errors"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/trie/trienode"
 	"github.com/MetalBlockchain/libevm/triedb/database"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 )
 
 var (

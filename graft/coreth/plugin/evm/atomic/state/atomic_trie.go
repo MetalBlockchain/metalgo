@@ -14,7 +14,6 @@ import (
 	"github.com/MetalBlockchain/libevm/trie"
 	"github.com/MetalBlockchain/libevm/trie/trienode"
 	"github.com/MetalBlockchain/libevm/triedb"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 	"github.com/MetalBlockchain/metalgo/graft/evm/triedb/hashdb"

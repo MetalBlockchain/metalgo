@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "utxotest",
     srcs = ["utxotest.go"],
-    importpath = "github.com/ava-labs/avalanchego/wallet/subnet/primary/common/utxotest",
+    importpath = "github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common/utxotest",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

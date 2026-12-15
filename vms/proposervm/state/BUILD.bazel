@@ -10,7 +10,7 @@ go_library(
         "codec.go",
         "state.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/proposervm/state",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/proposervm/state",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

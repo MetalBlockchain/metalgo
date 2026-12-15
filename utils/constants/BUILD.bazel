@@ -12,7 +12,7 @@ go_library(
         "networking.go",
         "vm_ids.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/constants",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/constants",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

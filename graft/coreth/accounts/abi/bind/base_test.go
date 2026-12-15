@@ -36,8 +36,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/nativeasset"
 	ethereum "github.com/MetalBlockchain/libevm"
 	"github.com/MetalBlockchain/libevm/accounts/abi"
 	"github.com/MetalBlockchain/libevm/common"
@@ -45,6 +43,8 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/rlp"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/nativeasset"
 	"github.com/stretchr/testify/assert"
 )
 

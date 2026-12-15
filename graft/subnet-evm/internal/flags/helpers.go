@@ -34,9 +34,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/internal/version"
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/internal/version"
 	"github.com/mattn/go-isatty"
 	"github.com/urfave/cli/v2"
 )

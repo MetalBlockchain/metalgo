@@ -13,7 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/libevm/options"
-
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 )
 

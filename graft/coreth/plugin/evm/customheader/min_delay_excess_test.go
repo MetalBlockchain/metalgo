@@ -7,12 +7,11 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
+	"github.com/stretchr/testify/require"
 )
 
 func TestMinDelayExcess(t *testing.T) {

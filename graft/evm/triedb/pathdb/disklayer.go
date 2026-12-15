@@ -32,13 +32,13 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/VictoriaMetrics/fastcache"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/trie/trienode"
 	"github.com/MetalBlockchain/libevm/trie/triestate"
+	"github.com/VictoriaMetrics/fastcache"
 	"golang.org/x/crypto/sha3"
 )
 

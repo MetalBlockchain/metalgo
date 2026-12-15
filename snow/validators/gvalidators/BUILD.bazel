@@ -7,7 +7,7 @@ go_library(
         "validator_state_client.go",
         "validator_state_server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/validators/gvalidators",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/validators/gvalidators",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

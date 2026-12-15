@@ -13,12 +13,11 @@ import (
 	"strings"
 	"time"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/gruntime"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/runtime"
+	"go.uber.org/zap"
 
 	pb "github.com/MetalBlockchain/metalgo/proto/pb/vm/runtime"
 )

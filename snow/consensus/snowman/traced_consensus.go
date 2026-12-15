@@ -6,11 +6,10 @@ package snowman
 import (
 	"context"
 
-	"go.opentelemetry.io/otel/attribute"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/trace"
 	"github.com/MetalBlockchain/metalgo/utils/bag"
+	"go.opentelemetry.io/otel/attribute"
 
 	oteltrace "go.opentelemetry.io/otel/trace"
 )

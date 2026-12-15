@@ -34,12 +34,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient/simulated"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient/simulated"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 )
 
 var (

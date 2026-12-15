@@ -13,7 +13,7 @@ go_library(
         "validator.go",
         "warp.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/validators",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/validators",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

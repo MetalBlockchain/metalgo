@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "mempool",
     srcs = ["mempool.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/txs/mempool",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/txs/mempool",
     visibility = ["//visibility:public"],
     deps = [
         "//cache/lru",

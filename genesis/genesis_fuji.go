@@ -6,12 +6,12 @@ package genesis
 import (
 	"time"
 
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/utils/units"
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/reward"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/validators/fee"
+
+	_ "embed"
 )
 
 var (

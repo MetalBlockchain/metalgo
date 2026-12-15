@@ -15,12 +15,12 @@ go_library(
         "precompile_event_template.go",
         "precompile_module_template.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/accounts/abi/bind/precompilebind",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind/precompilebind",
     deps = [
         "//graft/subnet-evm/accounts/abi/bind",
         "//graft/subnet-evm/accounts/abi/bind/precompilebind/templatetest",
         "//graft/subnet-evm/precompile/allowlist",
-        "@com_github_ava_labs_libevm//accounts/abi",
+        "@com_github_metalblockchain_libevm//accounts/abi",
     ],
 )
 
@@ -30,7 +30,7 @@ graft_go_test(
     embed = [":precompilebind"],
     deps = [
         "//graft/subnet-evm/accounts/abi/bind",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@com_github_stretchr_testify//require",
     ],
 )

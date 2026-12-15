@@ -30,12 +30,12 @@ package backends
 import (
 	"context"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/ethclient/simulated"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/interfaces"
 	ethereum "github.com/MetalBlockchain/libevm"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/ethclient/simulated"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/interfaces"
 )
 
 // Verify that SimulatedBackend implements required interfaces

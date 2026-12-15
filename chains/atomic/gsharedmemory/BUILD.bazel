@@ -8,7 +8,7 @@ go_library(
         "shared_memory_client.go",
         "shared_memory_server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/chains/atomic/gsharedmemory",
+    importpath = "github.com/MetalBlockchain/metalgo/chains/atomic/gsharedmemory",
     visibility = ["//visibility:public"],
     deps = [
         "//chains/atomic",

@@ -11,7 +11,7 @@ go_library(
         "runtime.go",
         "start_network.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/tests/fixture/tmpnet/flags",
+    importpath = "github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet/flags",
     visibility = ["//visibility:public"],
     deps = [
         "//tests/fixture/stacktrace",

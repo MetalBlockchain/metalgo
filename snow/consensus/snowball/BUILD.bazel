@@ -18,7 +18,7 @@ go_library(
         "unary_snowball.go",
         "unary_snowflake.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/consensus/snowball",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/consensus/snowball",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

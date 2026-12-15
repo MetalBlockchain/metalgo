@@ -11,7 +11,7 @@ go_library(
         "requests.go",
         "sampler.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/consensus/snowman/bootstrapper",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/consensus/snowman/bootstrapper",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

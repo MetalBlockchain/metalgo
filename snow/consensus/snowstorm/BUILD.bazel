@@ -6,7 +6,7 @@ go_library(
         "test_tx.go",
         "tx.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/consensus/snowstorm",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/consensus/snowstorm",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

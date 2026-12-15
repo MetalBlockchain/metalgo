@@ -8,8 +8,6 @@ import (
 	"fmt"
 	"net/http"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
@@ -23,6 +21,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/components/avax"
+	"go.uber.org/zap"
 
 	atomicstate "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/state"
 	avalanchegossip "github.com/MetalBlockchain/metalgo/network/p2p/gossip"

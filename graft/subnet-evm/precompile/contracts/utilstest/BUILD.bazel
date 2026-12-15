@@ -8,7 +8,7 @@ package(default_visibility = [
 go_library(
     name = "utilstest",
     srcs = ["simulated_helpers.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/precompile/contracts/utilstest",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/utilstest",
     deps = [
         "//graft/subnet-evm/accounts/abi/bind",
         "//graft/subnet-evm/eth/ethconfig",
@@ -17,8 +17,8 @@ go_library(
         "//graft/subnet-evm/params",
         "//graft/subnet-evm/params/extras",
         "//graft/subnet-evm/precompile/precompileconfig",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
         "@com_github_stretchr_testify//require",
     ],
 )

@@ -14,7 +14,7 @@ go_library(
         "vertex_metrics.go",
         "vertex_vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/metervm",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/metervm",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

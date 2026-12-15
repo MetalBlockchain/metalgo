@@ -8,12 +8,11 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/ethdb/memorydb"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/logging/loggingtest"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/synctest"
+	"github.com/stretchr/testify/require"
 
 	syncpb "github.com/MetalBlockchain/metalgo/proto/pb/sync"
 	avacommon "github.com/MetalBlockchain/metalgo/snow/engine/common"

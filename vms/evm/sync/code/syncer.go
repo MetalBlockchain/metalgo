@@ -14,12 +14,11 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/ethdb"
-	"go.uber.org/zap"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/utils/lock"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
+	"go.uber.org/zap"
+	"golang.org/x/sync/errgroup"
 
 	syncpb "github.com/MetalBlockchain/metalgo/proto/pb/sync"
 )

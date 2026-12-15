@@ -6,9 +6,8 @@ package vertex
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 )
 
 func TestVertexVerify(t *testing.T) {

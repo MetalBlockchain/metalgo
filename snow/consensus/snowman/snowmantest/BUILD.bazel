@@ -7,7 +7,7 @@ go_library(
         "engine.go",
         "require.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/consensus/snowman/snowmantest",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/consensus/snowman/snowmantest",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

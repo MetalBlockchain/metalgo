@@ -8,7 +8,7 @@ go_library(
         "db.go",
         "iterator.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/database/pebbledb",
+    importpath = "github.com/MetalBlockchain/metalgo/database/pebbledb",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

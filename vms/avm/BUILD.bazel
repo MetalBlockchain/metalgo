@@ -16,7 +16,7 @@ go_library(
         "wallet_client.go",
         "wallet_service.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/avm",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/avm",
     visibility = ["//visibility:public"],
     deps = [
         "//api",

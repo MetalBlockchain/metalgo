@@ -34,10 +34,10 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/core/types"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 )
 
 var _ feeBackend = &backendMock{}

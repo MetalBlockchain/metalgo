@@ -7,10 +7,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/MetalBlockchain/metalgo/tests"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/require"
-
-	"github.com/MetalBlockchain/metalgo/tests"
 )
 
 type metricKind uint

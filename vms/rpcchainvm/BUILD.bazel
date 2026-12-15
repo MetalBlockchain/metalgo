@@ -10,7 +10,7 @@ go_library(
         "vm_client.go",
         "vm_server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/rpcchainvm",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/rpcchainvm",
     visibility = ["//visibility:public"],
     deps = [
         "//api/metrics",

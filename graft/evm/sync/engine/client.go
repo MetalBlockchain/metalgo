@@ -13,7 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/params"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/merkle/firewood/syncer"
@@ -31,9 +30,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/vms/components/chain"
 
+	ethtypes "github.com/MetalBlockchain/libevm/core/types"
 	blocksync "github.com/MetalBlockchain/metalgo/graft/evm/sync/block"
 	syncclient "github.com/MetalBlockchain/metalgo/graft/evm/sync/client"
-	ethtypes "github.com/MetalBlockchain/libevm/core/types"
 )
 
 // BlocksToFetch is the number of the block parents the state syncs to.

@@ -30,12 +30,12 @@ package backends
 import (
 	"context"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient/simulated"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/interfaces"
 	ethereum "github.com/MetalBlockchain/libevm"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/ethclient/simulated"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/interfaces"
 )
 
 // Verify that SimulatedBackend implements required interfaces

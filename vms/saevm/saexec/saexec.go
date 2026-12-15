@@ -18,13 +18,12 @@ import (
 	"github.com/MetalBlockchain/libevm/event"
 	"github.com/MetalBlockchain/libevm/libevm/eventual"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
+	"github.com/prometheus/client_golang/prometheus"
 
 	saetypes "github.com/MetalBlockchain/metalgo/vms/saevm/types"
 )

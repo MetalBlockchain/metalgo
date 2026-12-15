@@ -7,7 +7,7 @@ go_library(
         "mempool.go",
         "metrics.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/txs/mempool",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/txs/mempool",
     visibility = ["//visibility:public"],
     deps = [
         "//cache/lru",

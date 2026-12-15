@@ -6,9 +6,8 @@ package gruntime
 import (
 	"context"
 
-	"google.golang.org/protobuf/types/known/emptypb"
-
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/runtime"
+	"google.golang.org/protobuf/types/known/emptypb"
 
 	pb "github.com/MetalBlockchain/metalgo/proto/pb/vm/runtime"
 )
