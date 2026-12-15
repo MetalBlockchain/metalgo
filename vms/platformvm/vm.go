@@ -10,9 +10,6 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/gorilla/rpc/v2"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/codec"
@@ -40,6 +37,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/utxo"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/vms/txs/mempool"
+	"github.com/gorilla/rpc/v2"
+	"go.uber.org/zap"
 
 	snowmanblock "github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	blockbuilder "github.com/MetalBlockchain/metalgo/vms/platformvm/block/builder"

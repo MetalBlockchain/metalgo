@@ -9,10 +9,9 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/metrics"
+	"github.com/MetalBlockchain/metalgo/vms/evm/metrics/metricstest"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"github.com/stretchr/testify/require"
-
-	"github.com/MetalBlockchain/metalgo/vms/evm/metrics/metricstest"
 )
 
 const expectedMetrics = `

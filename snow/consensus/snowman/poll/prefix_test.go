@@ -8,9 +8,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/stretchr/testify/require"
 )
 
 func nameVertices(pg *prefixGroup) map[*prefixGroup]string {

@@ -8,10 +8,9 @@ import (
 	"math"
 	"time"
 
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/utils/math/intmath"
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
+	"github.com/holiman/uint256"
 )
 
 // BeforeBlock is intended to be called before processing a block with the

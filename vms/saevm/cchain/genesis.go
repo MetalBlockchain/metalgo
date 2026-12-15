@@ -17,8 +17,6 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/trie"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/holiman/uint256"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap3"
@@ -27,10 +25,11 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/dynamic"
+	"github.com/holiman/uint256"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	corethparams "github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	avalancheutils "github.com/MetalBlockchain/metalgo/utils"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 const genesisNumber = 0

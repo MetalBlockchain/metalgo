@@ -7,9 +7,8 @@ import (
 	"errors"
 	"strconv"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/message"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 const (

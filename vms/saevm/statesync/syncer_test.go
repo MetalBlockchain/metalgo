@@ -17,13 +17,12 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/params"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
+	"github.com/stretchr/testify/require"
 )
 
 // TestShouldAcceptSummary checks the cases in which

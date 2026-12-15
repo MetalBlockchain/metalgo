@@ -6,10 +6,9 @@ package consistent
 import (
 	"testing"
 
+	"github.com/MetalBlockchain/metalgo/utils/hashing/hashingmock"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
-
-	"github.com/MetalBlockchain/metalgo/utils/hashing/hashingmock"
 )
 
 var (

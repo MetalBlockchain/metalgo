@@ -7,7 +7,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/event"
-
 	"github.com/MetalBlockchain/metalgo/vms/saevm/blocks"
 )
 

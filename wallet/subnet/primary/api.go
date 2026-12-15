@@ -24,10 +24,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/wallet/chain/p"
 	"github.com/MetalBlockchain/metalgo/wallet/chain/x"
 
+	ethcommon "github.com/MetalBlockchain/libevm/common"
 	pbuilder "github.com/MetalBlockchain/metalgo/wallet/chain/p/builder"
 	xbuilder "github.com/MetalBlockchain/metalgo/wallet/chain/x/builder"
 	walletcommon "github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
-	ethcommon "github.com/MetalBlockchain/libevm/common"
 )
 
 const (

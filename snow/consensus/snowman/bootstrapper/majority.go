@@ -6,13 +6,12 @@ package bootstrapper
 import (
 	"context"
 
-	"go.uber.org/zap"
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/math"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"go.uber.org/zap"
+	"golang.org/x/exp/maps"
 )
 
 var _ Poll = (*Majority)(nil)

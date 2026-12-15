@@ -6,12 +6,11 @@ package executor
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/block"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/state/statetest"
+	"github.com/stretchr/testify/require"
 
 	snowmanblock "github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 )

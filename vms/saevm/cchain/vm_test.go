@@ -24,17 +24,6 @@ import (
 	"github.com/MetalBlockchain/libevm/ethclient"
 	"github.com/MetalBlockchain/libevm/libevm/options"
 	"github.com/MetalBlockchain/libevm/rlp"
-	"github.com/google/go-cmp/cmp"
-	"github.com/holiman/uint256"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/goleak"
-	"google.golang.org/protobuf/proto"
-
-	// Imported for [saexec.Execute] comment resolution.
-	_ "github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
-
 	"github.com/MetalBlockchain/metalgo/chains/atomic"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
@@ -69,15 +58,25 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saetest"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/txgossip/txgossiptest"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/google/go-cmp/cmp"
+	"github.com/holiman/uint256"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/goleak"
+	"google.golang.org/protobuf/proto"
 
+	// Imported for [saexec.Execute] comment resolution.
+	_ "github.com/MetalBlockchain/metalgo/vms/saevm/saexec"
+
+	ethereum "github.com/MetalBlockchain/libevm"
+	ethparams "github.com/MetalBlockchain/libevm/params"
+	ethrpc "github.com/MetalBlockchain/libevm/rpc"
 	cparams "github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	corethwarp "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"
 	evmconstants "github.com/MetalBlockchain/metalgo/graft/evm/constants"
 	snowcommon "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	saeparams "github.com/MetalBlockchain/metalgo/vms/saevm/params"
-	ethereum "github.com/MetalBlockchain/libevm"
-	ethparams "github.com/MetalBlockchain/libevm/params"
-	ethrpc "github.com/MetalBlockchain/libevm/rpc"
 )
 
 func TestMain(m *testing.M) {
@@ -1286,7 +1285,7 @@ func TestFeesBurnedToBlackhole(t *testing.T) {
 // before bootstrapping (via the statesync SummaryHandler) and after (via the
 // embedded SAE VM).
 func TestParseBlock(t *testing.T) {
-	ctx, sut := newSUT(t, withNetworkID(constants.FujiID))
+	ctx, sut := newSUT(t, withNetworkID(constants.TahoeID))
 
 	genesisID, err := sut.LastAccepted(ctx)
 	require.NoError(t, err, "vm.LastAccepted()")

@@ -4,10 +4,9 @@
 package mempool
 
 import (
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/vms/avm/txs"
 	"github.com/MetalBlockchain/metalgo/vms/txs/mempool"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 func New(

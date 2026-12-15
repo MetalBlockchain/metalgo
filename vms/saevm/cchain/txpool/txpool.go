@@ -17,8 +17,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/event"
 	"github.com/MetalBlockchain/libevm/libevm"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -31,6 +29,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/dynamic"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/hook"
+	"go.uber.org/zap"
 )
 
 // Backend that the [Txpool] depends on for current chain state.

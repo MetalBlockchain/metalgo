@@ -6,10 +6,9 @@ package run
 import (
 	"context"
 
-	"github.com/spf13/cobra"
-
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm"
+	"github.com/spf13/cobra"
 )
 
 func Command() *cobra.Command {

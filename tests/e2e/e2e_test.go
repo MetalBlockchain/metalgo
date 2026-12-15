@@ -6,6 +6,10 @@ package e2e_test
 import (
 	"testing"
 
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm"
+	"github.com/MetalBlockchain/metalgo/tests/e2e/vms"
+	"github.com/MetalBlockchain/metalgo/tests/fixture/e2e"
+	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/onsi/ginkgo/v2"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
@@ -17,11 +21,6 @@ import (
 	_ "github.com/MetalBlockchain/metalgo/tests/e2e/p"
 	_ "github.com/MetalBlockchain/metalgo/tests/e2e/x"
 	_ "github.com/MetalBlockchain/metalgo/tests/e2e/x/transfer"
-
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm"
-	"github.com/MetalBlockchain/metalgo/tests/e2e/vms"
-	"github.com/MetalBlockchain/metalgo/tests/fixture/e2e"
-	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 )
 
 func TestE2E(t *testing.T) {

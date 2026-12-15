@@ -10,13 +10,12 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa"
-
 	"github.com/MetalBlockchain/metalgo/cache"
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/cb58"
 	"github.com/MetalBlockchain/metalgo/utils/hashing"
+	"github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa"
 
 	stdecdsa "crypto/ecdsa"
 	secp256k1 "github.com/decred/dcrd/dcrec/secp256k1/v4"

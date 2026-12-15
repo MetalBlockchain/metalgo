@@ -7,11 +7,10 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/formatting/address"
+	"github.com/stretchr/testify/require"
 )
 
 func TestGenesisAssetCompare(t *testing.T) {

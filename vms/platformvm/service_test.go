@@ -13,10 +13,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/api"
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/chains/atomic"
@@ -53,6 +49,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/vms/types"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
+	"golang.org/x/exp/maps"
 
 	avajson "github.com/MetalBlockchain/metalgo/utils/json"
 	pchainapi "github.com/MetalBlockchain/metalgo/vms/platformvm/api"

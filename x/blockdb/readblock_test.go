@@ -11,9 +11,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
+	"github.com/stretchr/testify/require"
 )
 
 func TestReadOperations(t *testing.T) {

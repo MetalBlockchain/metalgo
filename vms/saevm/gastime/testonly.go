@@ -7,7 +7,6 @@ package gastime
 
 import (
 	"github.com/MetalBlockchain/libevm/libevm/testonly"
-
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
 )
 

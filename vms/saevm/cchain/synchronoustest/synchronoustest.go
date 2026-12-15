@@ -15,12 +15,11 @@ import (
 	"github.com/MetalBlockchain/libevm/core"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/rlp"
+	"github.com/MetalBlockchain/metalgo/database"
+	"github.com/MetalBlockchain/metalgo/upgrade"
 	"github.com/stretchr/testify/require"
 
 	_ "embed"
-
-	"github.com/MetalBlockchain/metalgo/database"
-	"github.com/MetalBlockchain/metalgo/upgrade"
 )
 
 // A Fixture is a complete, deterministic, C-Chain history.

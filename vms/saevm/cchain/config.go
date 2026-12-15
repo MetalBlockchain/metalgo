@@ -14,8 +14,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/core/txpool/legacypool"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
@@ -28,6 +26,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/sae/rpc"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/saedb"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/statesync"
+	"go.uber.org/zap"
 )
 
 // duration is a [time.Duration] that JSON-unmarshals from a duration string

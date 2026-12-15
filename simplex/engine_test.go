@@ -9,10 +9,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ava-labs/simplex"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/proto/pb/p2p"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
@@ -23,6 +19,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/ava-labs/simplex"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 
 	simplexparams "github.com/MetalBlockchain/metalgo/snow/consensus/simplex"
 )

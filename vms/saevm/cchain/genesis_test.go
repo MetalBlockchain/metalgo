@@ -10,17 +10,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/arr4n/shed/testerr"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/core"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/google/go-cmp/cmp"
-	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"
 	"github.com/MetalBlockchain/metalgo/snow"
@@ -28,12 +23,16 @@ import (
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cmputils"
+	"github.com/arr4n/shed/testerr"
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+	"github.com/stretchr/testify/require"
 
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	avalanchegenesis "github.com/MetalBlockchain/metalgo/genesis"
 	corethparams "github.com/MetalBlockchain/metalgo/graft/coreth/params"
 	evmutils "github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	avalancheutils "github.com/MetalBlockchain/metalgo/utils"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 func errIsType[T error]() testerr.Want {
@@ -50,7 +49,7 @@ func TestParseGenesis(t *testing.T) {
 	const nativeAssetContract = "0x7300000000000000000000000000000000000000003014608060405260043610603d5760003560e01c80631e010439146042578063b6510bb314606e575b600080fd5b605c60048036036020811015605657600080fd5b503560b1565b60408051918252519081900360200190f35b818015607957600080fd5b5060af60048036036080811015608e57600080fd5b506001600160a01b03813516906020810135906040810135906060013560b6565b005b30cd90565b836001600160a01b031681836108fc8690811502906040516000604051808303818888878c8acf9550505050505015801560f4573d6000803e3d6000fd5b505050505056fea26469706673582212201eebce970fe3f5cb96bf8ac6ba5f5c133fc2908ae3dcd51082cfee8f583429d064736f6c634300060a0033"
 	var (
 		mainnetCtx = &snow.Context{NetworkUpgrades: upgrade.Mainnet}
-		fujiCtx    = &snow.Context{NetworkUpgrades: upgrade.Fuji}
+		fujiCtx    = &snow.Context{NetworkUpgrades: upgrade.Tahoe}
 		localCtx   = &snow.Context{NetworkUpgrades: upgrade.Default}
 
 		initiallyActive = evmutils.TimeToNewUint64(upgrade.InitiallyActiveTime)
@@ -133,7 +132,7 @@ func TestParseGenesis(t *testing.T) {
 		{
 			name:    "fuji",
 			ctx:     fujiCtx,
-			genesis: avalanchegenesis.FujiConfig.CChainGenesis,
+			genesis: avalanchegenesis.TahoeConfig.CChainGenesis,
 			want: &core.Genesis{
 				Config: corethparams.WithExtra(
 					&corethparams.ChainConfig{
@@ -378,8 +377,8 @@ func TestGenesisHash(t *testing.T) {
 			want:      "0x31ced5b9beb7f8782b014660da0cb18cc409f121f408186886e1ca3e8eeca96b",
 		},
 		{
-			name:      "fuji",
-			networkID: constants.FujiID,
+			name:      "tahoe",
+			networkID: constants.TahoeID,
 			want:      "0x31ced5b9beb7f8782b014660da0cb18cc409f121f408186886e1ca3e8eeca96b",
 		},
 		{
@@ -481,7 +480,7 @@ func TestWriteGenesis(t *testing.T) {
 	var (
 		latest       = upgradetest.GetConfig(upgradetest.Latest)
 		localGenesis = avalanchegenesis.LocalConfig.CChainGenesis
-		fujiGenesis  = avalanchegenesis.FujiConfig.CChainGenesis
+		fujiGenesis  = avalanchegenesis.TahoeConfig.CChainGenesis
 	)
 	type spec struct {
 		upgrades upgrade.Config

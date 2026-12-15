@@ -9,9 +9,6 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/holiman/uint256"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -28,6 +25,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/state"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/tx"
 	"github.com/MetalBlockchain/metalgo/vms/saevm/cchain/txpool"
+	"github.com/holiman/uint256"
+	"go.uber.org/zap"
 )
 
 // service is the server-side handler for the avax RPC API.

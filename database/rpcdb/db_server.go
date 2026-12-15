@@ -9,10 +9,9 @@ import (
 	"errors"
 	"sync"
 
-	"google.golang.org/protobuf/types/known/emptypb"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/utils/units"
+	"google.golang.org/protobuf/types/known/emptypb"
 
 	rpcdbpb "github.com/MetalBlockchain/metalgo/proto/pb/rpcdb"
 )
