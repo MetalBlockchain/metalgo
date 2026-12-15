@@ -124,7 +124,7 @@ function test_import_testing_only_in_tests {
   # IMPORT_GOMOCK=$( echo "${NON_TEST_GO_FILES}" | xargs grep -l '"go.uber.org/mock');
   HAVE_TEST_LOGIC=$( printf "%s\n%s\n%s\n%s\n%s" "${IMPORT_TESTING}" "${IMPORT_TESTIFY}" "${IMPORT_CMP}" "${IMPORT_FROM_TESTS}" "${IMPORT_TEST_PKG}" );
 
-  # The //main:avalanchego binary is built with 'prod' and 'nocmpopts' tags.
+  # The //main:metalgo binary is built with 'prod' and 'nocmpopts' tags.
   # Note that `./...` does not match a directory whose files are ALL excluded
   # by the tags, so the excluded set MUST be derived by inverting the built set
   # rather than read from IgnoredGoFiles.
