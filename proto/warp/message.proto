@@ -47,6 +47,10 @@ message AggregateSignaturesRequest {
   uint64 quorum_num = 6;
   // quorum_den is the denominator of the required stake fraction.
   uint64 quorum_den = 7;
+  // p_chain_height is the P-chain height at which to fetch the signing
+  // subnet's validator set. If unset, the node's current P-chain height is
+  // used. Callers that need deterministic results should set it.
+  optional uint64 p_chain_height = 8;
 }
 
 message AggregateSignaturesResponse {

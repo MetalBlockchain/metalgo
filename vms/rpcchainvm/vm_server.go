@@ -215,6 +215,7 @@ func (vm *VMServer) Initialize(ctx context.Context, req *vmpb.InitializeRequest)
 	appSenderClient := appsender.NewClient(appsenderpb.NewAppSenderClient(clientConn))
 	validatorStateClient := gvalidators.NewClient(validatorstatepb.NewValidatorStateClient(clientConn))
 	warpSignerClient := gwarp.NewClient(warppb.NewSignerClient(clientConn))
+	warpAggregatorClient := gwarp.NewAggregatorClient(warppb.NewAggregatorClient(clientConn))
 
 	vm.closed = make(chan struct{})
 
@@ -237,6 +238,8 @@ func (vm *VMServer) Initialize(ctx context.Context, req *vmpb.InitializeRequest)
 
 		// Signs warp messages
 		WarpSigner: warpSignerClient,
+		// Aggregates warp message signatures from the subnet's validators
+		WarpAggregator: warpAggregatorClient,
 
 		// The validator state is cached to avoid the gRPC overhead.
 		ValidatorState: validators.NewCachedState(validatorStateClient),

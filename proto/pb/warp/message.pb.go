@@ -140,7 +140,11 @@ type AggregateSignaturesRequest struct {
 	// quorum_num is the numerator of the required stake fraction.
 	QuorumNum uint64 `protobuf:"varint,6,opt,name=quorum_num,json=quorumNum,proto3" json:"quorum_num,omitempty"`
 	// quorum_den is the denominator of the required stake fraction.
-	QuorumDen     uint64 `protobuf:"varint,7,opt,name=quorum_den,json=quorumDen,proto3" json:"quorum_den,omitempty"`
+	QuorumDen uint64 `protobuf:"varint,7,opt,name=quorum_den,json=quorumDen,proto3" json:"quorum_den,omitempty"`
+	// p_chain_height is the P-chain height at which to fetch the signing
+	// subnet's validator set. If unset, the node's current P-chain height is
+	// used. Callers that need deterministic results should set it.
+	PChainHeight  *uint64 `protobuf:"varint,8,opt,name=p_chain_height,json=pChainHeight,proto3,oneof" json:"p_chain_height,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -224,6 +228,13 @@ func (x *AggregateSignaturesRequest) GetQuorumDen() uint64 {
 	return 0
 }
 
+func (x *AggregateSignaturesRequest) GetPChainHeight() uint64 {
+	if x != nil && x.PChainHeight != nil {
+		return *x.PChainHeight
+	}
+	return 0
+}
+
 type AggregateSignaturesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// signed_message is the serialized warp.Message containing the aggregate
@@ -299,7 +310,7 @@ const file_warp_message_proto_rawDesc = "" +
 	"\x0fsource_chain_id\x18\x02 \x01(\fR\rsourceChainId\x12\x18\n" +
 	"\apayload\x18\x03 \x01(\fR\apayload\",\n" +
 	"\fSignResponse\x12\x1c\n" +
-	"\tsignature\x18\x01 \x01(\fR\tsignature\"\xfe\x01\n" +
+	"\tsignature\x18\x01 \x01(\fR\tsignature\"\xbc\x02\n" +
 	"\x1aAggregateSignaturesRequest\x12\x1d\n" +
 	"\n" +
 	"network_id\x18\x01 \x01(\rR\tnetworkId\x12&\n" +
@@ -310,7 +321,9 @@ const file_warp_message_proto_rawDesc = "" +
 	"\n" +
 	"quorum_num\x18\x06 \x01(\x04R\tquorumNum\x12\x1d\n" +
 	"\n" +
-	"quorum_den\x18\a \x01(\x04R\tquorumDen\"\x90\x01\n" +
+	"quorum_den\x18\a \x01(\x04R\tquorumDen\x12)\n" +
+	"\x0ep_chain_height\x18\b \x01(\x04H\x00R\fpChainHeight\x88\x01\x01B\x11\n" +
+	"\x0f_p_chain_height\"\x90\x01\n" +
 	"\x1bAggregateSignaturesResponse\x12%\n" +
 	"\x0esigned_message\x18\x01 \x01(\fR\rsignedMessage\x12)\n" +
 	"\x10aggregated_stake\x18\x02 \x01(\fR\x0faggregatedStake\x12\x1f\n" +
@@ -358,6 +371,7 @@ func file_warp_message_proto_init() {
 	if File_warp_message_proto != nil {
 		return
 	}
+	file_warp_message_proto_msgTypes[2].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

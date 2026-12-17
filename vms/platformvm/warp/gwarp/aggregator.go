@@ -71,9 +71,12 @@ func (s *AggregatorServer) AggregateSignatures(
 		return nil, fmt.Errorf("failed to create unsigned message: %w", err)
 	}
 
-	pChainHeight, err := s.validatorState.GetCurrentHeight(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("failed to get current P-chain height: %w", err)
+	pChainHeight := req.GetPChainHeight()
+	if req.PChainHeight == nil {
+		pChainHeight, err = s.validatorState.GetCurrentHeight(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("failed to get current P-chain height: %w", err)
+		}
 	}
 
 	validatorSets, err := s.validatorState.GetWarpValidatorSets(ctx, pChainHeight)

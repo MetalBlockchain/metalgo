@@ -54,6 +54,10 @@ type Context struct {
 	Metrics      metrics.MultiGatherer
 
 	WarpSigner warp.Signer
+	// WarpAggregator collects signatures from the validators of a subnet. It is
+	// used by VMs that need quorum-signed messages, such as L1 VMs driving
+	// validator registration and weight updates.
+	WarpAggregator warp.Aggregator
 
 	// snowman++ attributes
 	ValidatorState validators.State // interface for P-Chain validators

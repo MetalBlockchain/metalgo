@@ -208,6 +208,29 @@ func (c *Client) Message(
 	return resp.Message, resp.Signature, resp.Message.Initialize()
 }
 
+// AggregateMessage returns the message emitted by [txID] signed by a quorum of
+// the subnet's validators.
+func (c *Client) AggregateMessage(
+	ctx context.Context,
+	txID ids.ID,
+	options ...rpc.Option,
+) (*warp.Message, error) {
+	resp := new(AggregateMessageReply)
+	err := c.Req.SendRequest(
+		ctx,
+		"xsvm.aggregateMessage",
+		&AggregateMessageArgs{
+			TxID: txID,
+		},
+		resp,
+		options...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return warp.ParseMessage(resp.Message)
+}
+
 func AwaitTxAccepted(
 	ctx context.Context,
 	c *Client,

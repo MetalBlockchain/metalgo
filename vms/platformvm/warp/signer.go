@@ -4,7 +4,9 @@
 package warp
 
 import (
+	"context"
 	"errors"
+	"math/big"
 
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
@@ -24,6 +26,33 @@ type Signer interface {
 	//
 	// Assumes the unsigned message is correctly initialized.
 	Sign(msg *UnsignedMessage) ([]byte, error)
+}
+
+// Aggregator collects signatures from the validators of a subnet and returns a
+// single aggregate signature over an unsigned message.
+//
+// This is the boundary a VM uses to obtain the quorum-signed message required
+// by L1 validator registration and weight updates. The node performs the
+// peer-to-peer signature requests on the VM's behalf.
+type Aggregator interface {
+	// AggregateSignatures requests signatures from the validators of
+	// [subnetID] until [quorumNum]/[quorumDen] of the stake has signed
+	// [msg], and returns the signed message along with the aggregated and
+	// total stake.
+	//
+	// If [pChainHeight] is nil, the node's current P-chain height is used.
+	// Callers that need deterministic results should set it.
+	//
+	// Assumes the unsigned message is correctly initialized.
+	AggregateSignatures(
+		ctx context.Context,
+		msg *UnsignedMessage,
+		justification []byte,
+		subnetID ids.ID,
+		quorumNum uint64,
+		quorumDen uint64,
+		pChainHeight *uint64,
+	) (*Message, *big.Int, *big.Int, error)
 }
 
 func NewSigner(sk bls.Signer, networkID uint32, chainID ids.ID) Signer {

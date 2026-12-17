@@ -68,15 +68,6 @@ type router struct {
 	requestID          uint32
 }
 
-// newRouter returns a new instance of Router
-func newRouter(
-	log logging.Logger,
-	sender common.AppSender,
-	metrics metrics,
-) *router {
-	return newRouterWithRequestIDOffset(log, sender, metrics, 0)
-}
-
 // newRouterWithRequestIDOffset returns a new instance of Router whose outgoing
 // requests use request IDs starting at [requestIDOffset].
 func newRouterWithRequestIDOffset(

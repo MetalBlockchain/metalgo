@@ -36,6 +36,7 @@ func (c *AggregatorClient) AggregateSignatures(
 	subnetID ids.ID,
 	quorumNum uint64,
 	quorumDen uint64,
+	pChainHeight *uint64,
 ) (*warp.Message, *big.Int, *big.Int, error) {
 	resp, err := c.client.AggregateSignatures(ctx, &pb.AggregateSignaturesRequest{
 		NetworkId:     unsignedMessage.NetworkID,
@@ -45,6 +46,7 @@ func (c *AggregatorClient) AggregateSignatures(
 		SubnetId:      subnetID[:],
 		QuorumNum:     quorumNum,
 		QuorumDen:     quorumDen,
+		PChainHeight:  pChainHeight,
 	})
 	if err != nil {
 		return nil, nil, nil, err

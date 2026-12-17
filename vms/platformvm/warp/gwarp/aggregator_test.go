@@ -119,6 +119,7 @@ func TestAggregateSignaturesRoundTrip(t *testing.T) {
 		subnetID,
 		1,
 		1,
+		nil,
 	)
 	require.NoError(err)
 	require.Equal(uint64(1), aggregatedStake.Uint64())
@@ -180,4 +181,48 @@ type acceptAllVerifier struct{}
 
 func (acceptAllVerifier) Verify(context.Context, *warp.UnsignedMessage, []byte) *common.AppError {
 	return nil
+}
+
+// TestAggregateSignaturesPinnedHeight verifies that a caller-supplied P-chain
+// height is used instead of the node's current height.
+func TestAggregateSignaturesPinnedHeight(t *testing.T) {
+	require := require.New(t)
+	ctx := t.Context()
+
+	const pinnedHeight = 42
+
+	validatorState := &validatorstest.State{
+		GetCurrentHeightF: func(context.Context) (uint64, error) {
+			return 1, nil
+		},
+		GetWarpValidatorSetsF: func(_ context.Context, height uint64) (map[ids.ID]validators.WarpSet, error) {
+			require.Equal(uint64(pinnedHeight), height)
+			return map[ids.ID]validators.WarpSet{}, nil
+		},
+	}
+
+	server := NewAggregatorServer(
+		validatorState,
+		acp118.NewSignatureAggregator(logging.NoLog{}, nil),
+	)
+
+	unsignedMessage, err := warp.NewUnsignedMessage(
+		constants.UnitTestID,
+		ids.GenerateTestID(),
+		[]byte("payload"),
+	)
+	require.NoError(err)
+
+	unknownSubnetID := ids.GenerateTestID()
+	height := uint64(pinnedHeight)
+	_, err = server.AggregateSignatures(ctx, &pb.AggregateSignaturesRequest{
+		NetworkId:     unsignedMessage.NetworkID,
+		SourceChainId: unsignedMessage.SourceChainID[:],
+		Payload:       unsignedMessage.Payload,
+		SubnetId:      unknownSubnetID[:],
+		QuorumNum:     1,
+		QuorumDen:     1,
+		PChainHeight:  &height,
+	})
+	require.ErrorIs(err, errCannotRetrieveValidatorSet)
 }

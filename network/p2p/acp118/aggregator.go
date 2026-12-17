@@ -228,7 +228,14 @@ func (r *responseHandler) HandleResponse(
 	responseBytes []byte,
 	err error,
 ) {
-	validator := r.nodeIDsToValidators[nodeID]
+	validator, ok := r.nodeIDsToValidators[nodeID]
+	if !ok {
+		// The response is from a node that was not asked to sign. This can
+		// happen if a peer sends an unsolicited response; drop it rather than
+		// dereferencing a missing validator.
+		r.results <- result{NodeID: nodeID, Err: errFailedVerification}
+		return
+	}
 	if err != nil {
 		r.results <- result{NodeID: nodeID, Validator: validator, Err: err}
 		return

@@ -671,3 +671,23 @@ func TestSignatureAggregator_AggregateSignatures(t *testing.T) {
 		})
 	}
 }
+
+// TestResponseHandlerDropsUnknownNode verifies that a response from a node that
+// was not asked to sign is dropped rather than dereferencing a missing
+// validator.
+func TestResponseHandlerDropsUnknownNode(t *testing.T) {
+	require := require.New(t)
+
+	results := make(chan result, 1)
+	handler := &responseHandler{
+		message:             &warp.Message{},
+		nodeIDsToValidators: map[ids.NodeID]indexedValidator{},
+		results:             results,
+	}
+
+	handler.HandleResponse(t.Context(), ids.GenerateTestNodeID(), []byte("response"), nil)
+
+	got := <-results
+	require.ErrorIs(got.Err, errFailedVerification)
+	require.Nil(got.Signature)
+}
