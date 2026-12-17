@@ -263,7 +263,7 @@ func TestAggregateSignaturesRejectsInvalidQuorum(t *testing.T) {
 		{name: "zero denominator", num: 67, den: 0},
 		{name: "numerator above denominator", num: 101, den: 100},
 	} {
-		t.Run(quorum.name, func(t *testing.T) {
+		t.Run(quorum.name, func(_ *testing.T) {
 			subnetID := ids.GenerateTestID()
 			_, err := server.AggregateSignatures(ctx, &pb.AggregateSignaturesRequest{
 				NetworkId:     unsignedMessage.NetworkID,
