@@ -24,6 +24,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/database/rpcdb"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/ids/galiasreader"
+	"github.com/MetalBlockchain/metalgo/network/p2p"
+	"github.com/MetalBlockchain/metalgo/network/p2p/acp118"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
@@ -62,6 +64,13 @@ const (
 	missingCacheSize    = 2048
 	unverifiedCacheSize = 64 * units.MiB
 	bytesToIDCacheSize  = 64 * units.MiB
+
+	// warpAggregatorRequestIDOffset is the first request ID used by the node's
+	// warp signature aggregator. The plugin VM and the aggregator share the
+	// node's AppSender, so their request ID ranges must be disjoint. The
+	// aggregator uses the upper half of the uint32 space, which the plugin VM
+	// would only reach after ~2^31 requests.
+	warpAggregatorRequestIDOffset = 1 << 31
 )
 
 var (
@@ -90,11 +99,13 @@ type VMClient struct {
 	processTracker  resource.ProcessTracker
 	metricsGatherer metrics.MultiGatherer
 
-	sharedMemory         *gsharedmemory.Server
-	bcLookup             *galiasreader.Server
-	appSender            *appsender.Server
-	validatorStateServer *gvalidators.Server
-	warpSignerServer     *gwarp.Server
+	sharedMemory          *gsharedmemory.Server
+	bcLookup              *galiasreader.Server
+	appSender             *appsender.Server
+	validatorStateServer  *gvalidators.Server
+	warpSignerServer      *gwarp.Server
+	warpAggregatorServer  *gwarp.AggregatorServer
+	warpAggregatorNetwork *p2p.Network
 
 	serverCloser grpcutils.ServerCloser
 	conns        []*grpc.ClientConn
@@ -172,6 +183,38 @@ func (vm *VMClient) Initialize(
 	vm.appSender = appsender.NewServer(appSender)
 	vm.validatorStateServer = gvalidators.NewServer(chainCtx.ValidatorState)
 	vm.warpSignerServer = gwarp.NewServer(chainCtx.WarpSigner)
+
+	// The aggregator lets the plugin VM request an aggregate ACP-118 signature
+	// from the validators of a subnet. The node owns the p2p network, so the VM
+	// does not need to speak ACP-118 itself. This is the boundary L1 VMs use to
+	// obtain the quorum-signed messages required by L1 validator registration
+	// and weight updates.
+	//
+	// The aggregator shares the node's AppSender with the plugin VM, so it uses
+	// a disjoint request ID range to avoid misrouting responses.
+	aggregatorPeers := &p2p.Peers{}
+	p2pNetwork, err := p2p.NewNetworkWithRequestIDOffset(
+		chainCtx.Log,
+		appSender,
+		serverReg,
+		"warp_aggregator",
+		warpAggregatorRequestIDOffset,
+		aggregatorPeers,
+	)
+	if err != nil {
+		return fmt.Errorf("failed to initialize warp aggregator network: %w", err)
+	}
+	vm.warpAggregatorNetwork = p2pNetwork
+	vm.warpAggregatorServer = gwarp.NewAggregatorServer(
+		chainCtx.ValidatorState,
+		acp118.NewSignatureAggregator(
+			chainCtx.Log,
+			p2pNetwork.NewClient(
+				p2p.SignatureRequestHandlerID,
+				p2p.PeerSampler{Peers: aggregatorPeers},
+			),
+		),
+	)
 
 	serverListener, err := grpcutils.NewListener()
 	if err != nil {
@@ -318,6 +361,7 @@ func (vm *VMClient) newInitServer() *grpc.Server {
 	healthpb.RegisterHealthServer(server, grpcHealth)
 	validatorstatepb.RegisterValidatorStateServer(server, vm.validatorStateServer)
 	warppb.RegisterSignerServer(server, vm.warpSignerServer)
+	warppb.RegisterAggregatorServer(server, vm.warpAggregatorServer)
 
 	// Ensure metric counters are zeroed on restart
 	grpc_prometheus.Register(server)
@@ -562,6 +606,12 @@ func (vm *VMClient) AppRequest(ctx context.Context, nodeID ids.NodeID, requestID
 }
 
 func (vm *VMClient) AppResponse(ctx context.Context, nodeID ids.NodeID, requestID uint32, response []byte) error {
+	// Responses to the warp aggregator's requests are routed back to it rather
+	// than forwarded to the plugin VM.
+	if vm.warpAggregatorNetwork != nil && requestID >= warpAggregatorRequestIDOffset {
+		return vm.warpAggregatorNetwork.AppResponse(ctx, nodeID, requestID, response)
+	}
+
 	_, err := vm.client.AppResponse(
 		ctx,
 		&vmpb.AppResponseMsg{
@@ -574,6 +624,10 @@ func (vm *VMClient) AppResponse(ctx context.Context, nodeID ids.NodeID, requestI
 }
 
 func (vm *VMClient) AppRequestFailed(ctx context.Context, nodeID ids.NodeID, requestID uint32, appErr *common.AppError) error {
+	if vm.warpAggregatorNetwork != nil && requestID >= warpAggregatorRequestIDOffset {
+		return vm.warpAggregatorNetwork.AppRequestFailed(ctx, nodeID, requestID, appErr)
+	}
+
 	msg := &vmpb.AppRequestFailedMsg{
 		NodeId:       nodeID.Bytes(),
 		RequestId:    requestID,

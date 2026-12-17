@@ -20,6 +20,8 @@ go_library(
         "//database/rpcdb",
         "//ids",
         "//ids/galiasreader",
+        "//network/p2p",
+        "//network/p2p/acp118",
         "//proto/pb/aliasreader",
         "//proto/pb/appsender",
         "//proto/pb/http",

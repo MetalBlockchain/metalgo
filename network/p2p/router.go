@@ -74,6 +74,17 @@ func newRouter(
 	sender common.AppSender,
 	metrics metrics,
 ) *router {
+	return newRouterWithRequestIDOffset(log, sender, metrics, 0)
+}
+
+// newRouterWithRequestIDOffset returns a new instance of Router whose outgoing
+// requests use request IDs starting at [requestIDOffset].
+func newRouterWithRequestIDOffset(
+	log logging.Logger,
+	sender common.AppSender,
+	metrics metrics,
+	requestIDOffset uint32,
+) *router {
 	return &router{
 		log:                log,
 		sender:             sender,
@@ -81,7 +92,7 @@ func newRouter(
 		handlers:           make(map[uint64]*responder),
 		pendingAppRequests: make(map[uint32]pendingAppRequest),
 		// invariant: sdk uses odd-numbered requestIDs
-		requestID: 1,
+		requestID: requestIDOffset | 1,
 	}
 }
 

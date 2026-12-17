@@ -119,3 +119,127 @@ var Signer_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "warp/message.proto",
 }
+
+const (
+	Aggregator_AggregateSignatures_FullMethodName = "/warp.Aggregator/AggregateSignatures"
+)
+
+// AggregatorClient is the client API for Aggregator service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// Aggregator collects ACP-118 signatures from the validators of a subnet and
+// returns a single aggregate signature over an unsigned warp message.
+//
+// This is the boundary a plugin VM (such as an L1 VM) uses to obtain the
+// quorum-signed message required by L1 validator registration and weight
+// updates. The node performs the peer-to-peer signature requests on the VM's
+// behalf, so the VM never needs direct access to the p2p network.
+type AggregatorClient interface {
+	// AggregateSignatures requests signatures from the validators of
+	// [subnet_id] until [quorum_num]/[quorum_den] of the stake has signed, and
+	// returns the resulting signed message.
+	AggregateSignatures(ctx context.Context, in *AggregateSignaturesRequest, opts ...grpc.CallOption) (*AggregateSignaturesResponse, error)
+}
+
+type aggregatorClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewAggregatorClient(cc grpc.ClientConnInterface) AggregatorClient {
+	return &aggregatorClient{cc}
+}
+
+func (c *aggregatorClient) AggregateSignatures(ctx context.Context, in *AggregateSignaturesRequest, opts ...grpc.CallOption) (*AggregateSignaturesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AggregateSignaturesResponse)
+	err := c.cc.Invoke(ctx, Aggregator_AggregateSignatures_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AggregatorServer is the server API for Aggregator service.
+// All implementations must embed UnimplementedAggregatorServer
+// for forward compatibility.
+//
+// Aggregator collects ACP-118 signatures from the validators of a subnet and
+// returns a single aggregate signature over an unsigned warp message.
+//
+// This is the boundary a plugin VM (such as an L1 VM) uses to obtain the
+// quorum-signed message required by L1 validator registration and weight
+// updates. The node performs the peer-to-peer signature requests on the VM's
+// behalf, so the VM never needs direct access to the p2p network.
+type AggregatorServer interface {
+	// AggregateSignatures requests signatures from the validators of
+	// [subnet_id] until [quorum_num]/[quorum_den] of the stake has signed, and
+	// returns the resulting signed message.
+	AggregateSignatures(context.Context, *AggregateSignaturesRequest) (*AggregateSignaturesResponse, error)
+	mustEmbedUnimplementedAggregatorServer()
+}
+
+// UnimplementedAggregatorServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedAggregatorServer struct{}
+
+func (UnimplementedAggregatorServer) AggregateSignatures(context.Context, *AggregateSignaturesRequest) (*AggregateSignaturesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AggregateSignatures not implemented")
+}
+func (UnimplementedAggregatorServer) mustEmbedUnimplementedAggregatorServer() {}
+func (UnimplementedAggregatorServer) testEmbeddedByValue()                    {}
+
+// UnsafeAggregatorServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to AggregatorServer will
+// result in compilation errors.
+type UnsafeAggregatorServer interface {
+	mustEmbedUnimplementedAggregatorServer()
+}
+
+func RegisterAggregatorServer(s grpc.ServiceRegistrar, srv AggregatorServer) {
+	// If the following call pancis, it indicates UnimplementedAggregatorServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&Aggregator_ServiceDesc, srv)
+}
+
+func _Aggregator_AggregateSignatures_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AggregateSignaturesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AggregatorServer).AggregateSignatures(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Aggregator_AggregateSignatures_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AggregatorServer).AggregateSignatures(ctx, req.(*AggregateSignaturesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// Aggregator_ServiceDesc is the grpc.ServiceDesc for Aggregator service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Aggregator_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "warp.Aggregator",
+	HandlerType: (*AggregatorServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "AggregateSignatures",
+			Handler:    _Aggregator_AggregateSignatures_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "warp/message.proto",
+}

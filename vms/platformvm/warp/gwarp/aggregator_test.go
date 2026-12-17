@@ -1,0 +1,183 @@
+// Copyright (C) 2019, Ava Labs, Inc. All rights reserved.
+// See the file LICENSE for licensing terms.
+
+package gwarp
+
+import (
+	"context"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+
+	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/MetalBlockchain/metalgo/network/p2p"
+	"github.com/MetalBlockchain/metalgo/network/p2p/acp118"
+	"github.com/MetalBlockchain/metalgo/network/p2p/p2ptest"
+	"github.com/MetalBlockchain/metalgo/snow/engine/common"
+	"github.com/MetalBlockchain/metalgo/snow/validators"
+	"github.com/MetalBlockchain/metalgo/snow/validators/validatorstest"
+	"github.com/MetalBlockchain/metalgo/utils/constants"
+	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
+	"github.com/MetalBlockchain/metalgo/utils/crypto/bls/signer/localsigner"
+	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
+	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/grpcutils"
+
+	pb "github.com/MetalBlockchain/metalgo/proto/pb/warp"
+)
+
+// TestAggregateSignaturesRoundTrip verifies that a plugin VM can request an
+// aggregate ACP-118 signature over an unsigned warp message through the
+// aggregator gRPC service, and that the returned message verifies against the
+// subnet's canonical validator set.
+func TestAggregateSignaturesRoundTrip(t *testing.T) {
+	require := require.New(t)
+	ctx := t.Context()
+
+	// Build a single-validator subnet whose validator signs every message.
+	sk, err := localsigner.New()
+	require.NoError(err)
+	pk := sk.PublicKey()
+
+	nodeID := ids.GenerateTestNodeID()
+	subnetID := ids.GenerateTestID()
+	chainID := ids.GenerateTestID()
+
+	validatorSet := validators.WarpSet{
+		Validators: []*validators.Warp{
+			{
+				PublicKey:      pk,
+				PublicKeyBytes: bls.PublicKeyToUncompressedBytes(pk),
+				Weight:         1,
+				NodeIDs:        []ids.NodeID{nodeID},
+			},
+		},
+		TotalWeight: 1,
+	}
+
+	validatorState := &validatorstest.State{
+		GetCurrentHeightF: func(context.Context) (uint64, error) {
+			return 1, nil
+		},
+		GetWarpValidatorSetsF: func(context.Context, uint64) (map[ids.ID]validators.WarpSet, error) {
+			return map[ids.ID]validators.WarpSet{
+				subnetID: validatorSet,
+			}, nil
+		},
+	}
+
+	// The aggregator requests signatures from the subnet's validators over
+	// ACP-118. Wire a client whose only peer is a handler that signs with [sk].
+	client := p2ptest.NewClientWithPeers(
+		t,
+		ctx,
+		ids.EmptyNodeID,
+		p2p.NoOpHandler{},
+		map[ids.NodeID]p2p.Handler{
+			nodeID: acp118.NewHandler(
+				acceptAllVerifier{},
+				warp.NewSigner(sk, constants.UnitTestID, chainID),
+			),
+		},
+	)
+
+	listener, err := grpcutils.NewListener()
+	require.NoError(err)
+	serverCloser := grpcutils.ServerCloser{}
+
+	server := grpcutils.NewServer()
+	pb.RegisterAggregatorServer(server, NewAggregatorServer(
+		validatorState,
+		acp118.NewSignatureAggregator(logging.NoLog{}, client),
+	))
+	serverCloser.Add(server)
+
+	go grpcutils.Serve(listener, server)
+
+	conn, err := grpcutils.Dial(listener.Addr().String())
+	require.NoError(err)
+
+	t.Cleanup(func() {
+		serverCloser.Stop()
+		_ = conn.Close()
+		_ = listener.Close()
+	})
+
+	aggregatorClient := NewAggregatorClient(pb.NewAggregatorClient(conn))
+
+	unsignedMessage, err := warp.NewUnsignedMessage(
+		constants.UnitTestID,
+		chainID,
+		[]byte("payload"),
+	)
+	require.NoError(err)
+
+	signedMessage, aggregatedStake, totalStake, err := aggregatorClient.AggregateSignatures(
+		ctx,
+		unsignedMessage,
+		nil,
+		subnetID,
+		1,
+		1,
+	)
+	require.NoError(err)
+	require.Equal(uint64(1), aggregatedStake.Uint64())
+	require.Equal(uint64(1), totalStake.Uint64())
+
+	// The aggregate signature must verify against the canonical validator set.
+	require.NoError(signedMessage.Signature.Verify(
+		&signedMessage.UnsignedMessage,
+		constants.UnitTestID,
+		validatorSet,
+		1,
+		1,
+	))
+}
+
+// TestAggregateSignaturesUnknownSubnet verifies that requesting signatures for
+// a subnet the node does not know about fails rather than returning an empty
+// signature.
+func TestAggregateSignaturesUnknownSubnet(t *testing.T) {
+	require := require.New(t)
+	ctx := t.Context()
+
+	validatorState := &validatorstest.State{
+		GetCurrentHeightF: func(context.Context) (uint64, error) {
+			return 1, nil
+		},
+		GetWarpValidatorSetsF: func(context.Context, uint64) (map[ids.ID]validators.WarpSet, error) {
+			return map[ids.ID]validators.WarpSet{}, nil
+		},
+	}
+
+	server := NewAggregatorServer(
+		validatorState,
+		acp118.NewSignatureAggregator(logging.NoLog{}, nil),
+	)
+
+	unknownSubnetID := ids.GenerateTestID()
+	unsignedMessage, err := warp.NewUnsignedMessage(
+		constants.UnitTestID,
+		ids.GenerateTestID(),
+		[]byte("payload"),
+	)
+	require.NoError(err)
+
+	_, err = server.AggregateSignatures(ctx, &pb.AggregateSignaturesRequest{
+		NetworkId:     unsignedMessage.NetworkID,
+		SourceChainId: unsignedMessage.SourceChainID[:],
+		Payload:       unsignedMessage.Payload,
+		SubnetId:      unknownSubnetID[:],
+		QuorumNum:     1,
+		QuorumDen:     1,
+	})
+	require.ErrorIs(err, errCannotRetrieveValidatorSet)
+}
+
+// acceptAllVerifier accepts every warp message, which is sufficient for tests
+// that only exercise the transport.
+type acceptAllVerifier struct{}
+
+func (acceptAllVerifier) Verify(context.Context, *warp.UnsignedMessage, []byte) *common.AppError {
+	return nil
+}
