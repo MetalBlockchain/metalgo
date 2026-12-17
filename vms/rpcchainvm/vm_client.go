@@ -106,6 +106,7 @@ type VMClient struct {
 	warpSignerServer      *gwarp.Server
 	warpAggregatorServer  *gwarp.AggregatorServer
 	warpAggregatorNetwork *p2p.Network
+	warpAggregatorPeers   *p2p.Peers
 
 	serverCloser grpcutils.ServerCloser
 	conns        []*grpc.ClientConn
@@ -205,6 +206,7 @@ func (vm *VMClient) Initialize(
 		return fmt.Errorf("failed to initialize warp aggregator network: %w", err)
 	}
 	vm.warpAggregatorNetwork = p2pNetwork
+	vm.warpAggregatorPeers = aggregatorPeers
 	vm.warpAggregatorServer = gwarp.NewAggregatorServer(
 		chainCtx.ValidatorState,
 		acp118.NewSignatureAggregator(
@@ -468,6 +470,9 @@ func (vm *VMClient) WaitForEvent(ctx context.Context) (common.Message, error) {
 }
 
 func (vm *VMClient) Connected(ctx context.Context, nodeID ids.NodeID, nodeVersion *version.Application) error {
+	if vm.warpAggregatorPeers != nil {
+		vm.warpAggregatorPeers.Connected(nodeID)
+	}
 	_, err := vm.client.Connected(ctx, &vmpb.ConnectedRequest{
 		NodeId: nodeID.Bytes(),
 		Name:   nodeVersion.Name,
@@ -479,6 +484,9 @@ func (vm *VMClient) Connected(ctx context.Context, nodeID ids.NodeID, nodeVersio
 }
 
 func (vm *VMClient) Disconnected(ctx context.Context, nodeID ids.NodeID) error {
+	if vm.warpAggregatorPeers != nil {
+		vm.warpAggregatorPeers.Disconnected(nodeID)
+	}
 	_, err := vm.client.Disconnected(ctx, &vmpb.DisconnectedRequest{
 		NodeId: nodeID.Bytes(),
 	})

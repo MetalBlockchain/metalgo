@@ -226,3 +226,126 @@ func TestAggregateSignaturesPinnedHeight(t *testing.T) {
 	})
 	require.ErrorIs(err, errCannotRetrieveValidatorSet)
 }
+
+// TestAggregateSignaturesRejectsInvalidQuorum verifies that a quorum of 0/den
+// (satisfied by an empty signature) or num > den (unsatisfiable) is rejected
+// before any signature requests are sent.
+func TestAggregateSignaturesRejectsInvalidQuorum(t *testing.T) {
+	require := require.New(t)
+	ctx := t.Context()
+
+	validatorState := &validatorstest.State{
+		GetCurrentHeightF: func(context.Context) (uint64, error) {
+			return 1, nil
+		},
+		GetWarpValidatorSetsF: func(context.Context, uint64) (map[ids.ID]validators.WarpSet, error) {
+			return map[ids.ID]validators.WarpSet{}, nil
+		},
+	}
+
+	server := NewAggregatorServer(
+		validatorState,
+		acp118.NewSignatureAggregator(logging.NoLog{}, nil),
+	)
+
+	unsignedMessage, err := warp.NewUnsignedMessage(
+		constants.UnitTestID,
+		ids.GenerateTestID(),
+		[]byte("payload"),
+	)
+	require.NoError(err)
+
+	for _, quorum := range []struct {
+		name     string
+		num, den uint64
+	}{
+		{name: "zero numerator", num: 0, den: 100},
+		{name: "zero denominator", num: 67, den: 0},
+		{name: "numerator above denominator", num: 101, den: 100},
+	} {
+		t.Run(quorum.name, func(t *testing.T) {
+			subnetID := ids.GenerateTestID()
+			_, err := server.AggregateSignatures(ctx, &pb.AggregateSignaturesRequest{
+				NetworkId:     unsignedMessage.NetworkID,
+				SourceChainId: unsignedMessage.SourceChainID[:],
+				Payload:       unsignedMessage.Payload,
+				SubnetId:      subnetID[:],
+				QuorumNum:     quorum.num,
+				QuorumDen:     quorum.den,
+			})
+			require.ErrorIs(err, errInvalidQuorum)
+		})
+	}
+}
+
+// TestAggregateSignaturesRejectsInsufficientStake verifies that a cancelled
+// context, which makes the aggregator return whatever partial progress it has,
+// is reported as an error rather than a signed message.
+func TestAggregateSignaturesRejectsInsufficientStake(t *testing.T) {
+	require := require.New(t)
+
+	sk, err := localsigner.New()
+	require.NoError(err)
+	pk := sk.PublicKey()
+
+	nodeID := ids.GenerateTestNodeID()
+	subnetID := ids.GenerateTestID()
+	chainID := ids.GenerateTestID()
+
+	validatorSet := validators.WarpSet{
+		Validators: []*validators.Warp{
+			{
+				PublicKey:      pk,
+				PublicKeyBytes: bls.PublicKeyToUncompressedBytes(pk),
+				Weight:         1,
+				NodeIDs:        []ids.NodeID{nodeID},
+			},
+		},
+		TotalWeight: 1,
+	}
+
+	validatorState := &validatorstest.State{
+		GetCurrentHeightF: func(context.Context) (uint64, error) {
+			return 1, nil
+		},
+		GetWarpValidatorSetsF: func(context.Context, uint64) (map[ids.ID]validators.WarpSet, error) {
+			return map[ids.ID]validators.WarpSet{subnetID: validatorSet}, nil
+		},
+	}
+
+	// A peer that never answers, so the aggregator makes no progress.
+	client := p2ptest.NewClientWithPeers(
+		t,
+		t.Context(),
+		ids.EmptyNodeID,
+		p2p.NoOpHandler{},
+		map[ids.NodeID]p2p.Handler{
+			nodeID: p2p.NoOpHandler{},
+		},
+	)
+
+	server := NewAggregatorServer(
+		validatorState,
+		acp118.NewSignatureAggregator(logging.NoLog{}, client),
+	)
+
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+
+	unsignedMessage, err := warp.NewUnsignedMessage(
+		constants.UnitTestID,
+		chainID,
+		[]byte("payload"),
+	)
+	require.NoError(err)
+
+	_, err = server.AggregateSignatures(ctx, &pb.AggregateSignaturesRequest{
+		NetworkId:     unsignedMessage.NetworkID,
+		SourceChainId: unsignedMessage.SourceChainID[:],
+		Payload:       unsignedMessage.Payload,
+		SubnetId:      subnetID[:],
+		QuorumNum:     1,
+		QuorumDen:     1,
+	})
+	require.ErrorIs(err, errInsufficientStake)
+}

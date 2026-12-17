@@ -20,6 +20,8 @@ import (
 var (
 	errNoValidators               = errors.New("cannot aggregate signatures from subnet with no validators")
 	errCannotRetrieveValidatorSet = errors.New("cannot retrieve validator set")
+	errInvalidQuorum              = errors.New("invalid quorum")
+	errInsufficientStake          = errors.New("aggregated stake did not reach the requested quorum")
 )
 
 // AggregatorServer implements the [pb.AggregatorServer] interface. It lets a
@@ -58,8 +60,11 @@ func (s *AggregatorServer) AggregateSignatures(
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse subnet ID: %w", err)
 	}
-	if req.QuorumDen == 0 {
-		return nil, errors.New("quorum denominator must be non-zero")
+	// A quorum of 0/den would be satisfied by an empty signature, and a
+	// numerator above the denominator is unsatisfiable. Reject both rather than
+	// returning a message that does not carry the requested stake.
+	if req.QuorumDen == 0 || req.QuorumNum == 0 || req.QuorumNum > req.QuorumDen {
+		return nil, fmt.Errorf("%w: %d/%d", errInvalidQuorum, req.QuorumNum, req.QuorumDen)
 	}
 
 	unsignedMessage, err := warp.NewUnsignedMessage(
@@ -107,6 +112,22 @@ func (s *AggregatorServer) AggregateSignatures(
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to aggregate signatures: %w", err)
+	}
+
+	// AggregateSignatures returns whatever progress it made when the context is
+	// cancelled, so a nil error does not imply the quorum was reached. Check the
+	// returned stake against the requested threshold before handing the message
+	// to the caller.
+	minStake := new(big.Int).Mul(totalStake, new(big.Int).SetUint64(req.QuorumNum))
+	minStake.Div(minStake, new(big.Int).SetUint64(req.QuorumDen))
+	if aggregatedStake.Cmp(minStake) < 0 {
+		return nil, fmt.Errorf(
+			"%w: got %s of %s stake, need %s",
+			errInsufficientStake,
+			aggregatedStake,
+			totalStake,
+			minStake,
+		)
 	}
 
 	return &pb.AggregateSignaturesResponse{
