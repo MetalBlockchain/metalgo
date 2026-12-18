@@ -32,17 +32,17 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/nativeasset"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap0"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap1"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/crypto"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus/dummy"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/nativeasset"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap0"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap1"
 	"github.com/stretchr/testify/require"
 )
 

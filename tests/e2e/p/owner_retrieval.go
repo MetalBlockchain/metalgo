@@ -4,14 +4,13 @@
 package p
 
 import (
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/e2e"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
 )
 
 var _ = e2e.DescribePChain("[P-Chain Wallet]", func() {
@@ -45,8 +44,7 @@ var _ = e2e.DescribePChain("[P-Chain Wallet]", func() {
 		require.NotEqual(subnetID, constants.PrimaryNetworkID)
 
 		tc.By("verifying owner", func() {
-			subnetOwners, err := platformvm.GetSubnetOwners(
-				pChainClient,
+			subnetOwners, err := pChainClient.GetSubnetOwners(
 				tc.DefaultContext(),
 				subnetID,
 			)
@@ -77,8 +75,7 @@ var _ = e2e.DescribePChain("[P-Chain Wallet]", func() {
 		require.NoError(err)
 
 		tc.By("verifying new owner", func() {
-			subnetOwners, err := platformvm.GetSubnetOwners(
-				pChainClient,
+			subnetOwners, err := pChainClient.GetSubnetOwners(
 				tc.DefaultContext(),
 				subnetID,
 			)

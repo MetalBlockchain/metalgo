@@ -7,7 +7,6 @@ import (
 	"sync"
 
 	"github.com/MetalBlockchain/libevm/log"
-
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic"
 	"github.com/MetalBlockchain/metalgo/ids"

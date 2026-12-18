@@ -9,8 +9,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/upgrade/ap3"
@@ -20,6 +18,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/vms/components/gas"
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp176"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBaseFee(t *testing.T) {

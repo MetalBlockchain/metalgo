@@ -8,11 +8,6 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/api/connectclient"
 	"github.com/MetalBlockchain/metalgo/connectproto/pb/xsvm"
 	"github.com/MetalBlockchain/metalgo/connectproto/pb/xsvm/xsvmconnect"
@@ -26,6 +21,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/export"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/importtx"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/transfer"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
+	"golang.org/x/sync/errgroup"
 )
 
 const pollingInterval = 50 * time.Millisecond
@@ -54,7 +53,8 @@ func XSVMSubnetsOrPanic(nodes ...*tmpnet.Node) []*tmpnet.Subnet {
 	}
 }
 
-var _ = ginkgo.Describe("[XSVM]", ginkgo.Label("xsvm"), func() {
+// TODO(marun) Figure out why this test flakes when running in parallel
+var _ = ginkgo.Describe("[XSVM]", ginkgo.Label("xsvm"), ginkgo.Serial, func() {
 	tc := e2e.NewTestContext()
 	require := require.New(tc)
 

@@ -3,12 +3,13 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "app",
     srcs = ["app.go"],
-    importpath = "github.com/ava-labs/avalanchego/app",
+    importpath = "github.com/MetalBlockchain/metalgo/app",
     visibility = ["//visibility:public"],
     deps = [
         "//config/node",
         "//node",
         "//utils",
+        "//utils/constants",
         "//utils/logging",
         "//utils/perms",
         "//utils/ulimit",

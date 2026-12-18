@@ -7,7 +7,6 @@ import (
 	"errors"
 	"slices"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
@@ -15,6 +14,7 @@ import (
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/trie"
 	"github.com/MetalBlockchain/libevm/triedb/database"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 )
 
 var (

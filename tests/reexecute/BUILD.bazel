@@ -6,7 +6,7 @@ go_library(
         "db.go",
         "vm.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/tests/reexecute",
+    importpath = "github.com/MetalBlockchain/metalgo/tests/reexecute",
     visibility = ["//visibility:public"],
     deps = [
         "//api/metrics",

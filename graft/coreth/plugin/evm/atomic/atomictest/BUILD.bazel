@@ -1,5 +1,10 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 
+package(default_visibility = [
+    "//graft/coreth:__subpackages__",
+    "//graft/coreth:external_consumers",
+])
+
 go_library(
     name = "atomictest",
     srcs = [
@@ -7,8 +12,7 @@ go_library(
         "shared_memories.go",
         "tx.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/plugin/evm/atomic/atomictest",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic/atomictest",
     deps = [
         "//chains/atomic",
         "//codec",

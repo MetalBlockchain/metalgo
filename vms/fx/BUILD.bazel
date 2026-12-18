@@ -3,6 +3,6 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "fx",
     srcs = ["factory.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/fx",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/fx",
     visibility = ["//visibility:public"],
 )

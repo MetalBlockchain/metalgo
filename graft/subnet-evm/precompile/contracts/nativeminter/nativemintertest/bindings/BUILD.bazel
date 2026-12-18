@@ -1,5 +1,10 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 
+package(default_visibility = [
+    "//graft/subnet-evm:__subpackages__",
+    "//graft/subnet-evm:external_consumers",
+])
+
 go_library(
     name = "bindings",
     srcs = [
@@ -7,14 +12,13 @@ go_library(
         "gen_inativeminter_binding.go",
         "gen_nativemintertest_binding.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/precompile/contracts/nativeminter/nativemintertest/bindings",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/nativeminter/nativemintertest/bindings",
     deps = [
         "//graft/subnet-evm/accounts/abi/bind",
-        "@com_github_ava_labs_libevm//:libevm",
-        "@com_github_ava_labs_libevm//accounts/abi",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//event",
+        "@com_github_metalblockchain_libevm//:libevm",
+        "@com_github_metalblockchain_libevm//accounts/abi",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//event",
     ],
 )

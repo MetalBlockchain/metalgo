@@ -8,11 +8,10 @@ import (
 	"encoding/json"
 	"sync"
 
-	"google.golang.org/protobuf/types/known/emptypb"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"google.golang.org/protobuf/types/known/emptypb"
 
 	rpcdbpb "github.com/MetalBlockchain/metalgo/proto/pb/rpcdb"
 )

@@ -15,11 +15,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/stretchr/testify/require"
-	"google.golang.org/protobuf/proto"
-
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/eth/tracers"
@@ -47,6 +42,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/components/chain"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"
+	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/proto"
+
+	_ "embed"
 
 	warpcontract "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/warp"
 	commonEng "github.com/MetalBlockchain/metalgo/snow/engine/common"
@@ -177,7 +176,7 @@ func testSendWarpMessage(t *testing.T, scheme string) {
 		require.Len(acceptedLogs, 1, "unexpected length of accepted logs")
 		require.Equal(acceptedLogs[0], receipts[0].Logs[0])
 	case <-time.After(time.Second):
-		require.Fail("Failed to read accepted logs from subscription")
+		t.Fatal("Failed to read accepted logs from subscription")
 	}
 
 	// Verify the produced message signature is valid

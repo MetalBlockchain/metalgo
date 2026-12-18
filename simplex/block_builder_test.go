@@ -9,13 +9,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ava-labs/simplex"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/ava-labs/simplex"
+	"github.com/stretchr/testify/require"
 )
+
+var emptyBlacklist = simplex.Blacklist{}
 
 func TestBlockBuilder(t *testing.T) {
 	ctx := t.Context()
@@ -82,7 +83,7 @@ func TestBlockBuilder(t *testing.T) {
 			timeoutCtx, cancelCtx := context.WithTimeout(ctx, 100*time.Millisecond)
 			defer cancelCtx()
 
-			block, built := bb.BuildBlock(timeoutCtx, child.BlockHeader().ProtocolMetadata)
+			block, built := bb.BuildBlock(timeoutCtx, child.BlockHeader().ProtocolMetadata, emptyBlacklist)
 			require.Equal(t, tt.shouldBuild, built)
 			require.Equal(t, tt.expectedBlock, block)
 			if tt.expectedBlock == nil {
@@ -113,7 +114,7 @@ func TestBlockBuilderCancelContext(t *testing.T) {
 	timeoutCtx, cancelCtx := context.WithTimeout(ctx, 100*time.Millisecond)
 	defer cancelCtx()
 
-	_, built := bb.BuildBlock(timeoutCtx, child.BlockHeader().ProtocolMetadata)
+	_, built := bb.BuildBlock(timeoutCtx, child.BlockHeader().ProtocolMetadata, emptyBlacklist)
 	require.False(t, built, "Block should not be built when context is cancelled")
 }
 
@@ -174,7 +175,7 @@ func TestBlockBuildingExponentialBackoff(t *testing.T) {
 	}
 
 	start := time.Now()
-	block, built := bb.BuildBlock(ctx, child.BlockHeader().ProtocolMetadata)
+	block, built := bb.BuildBlock(ctx, child.BlockHeader().ProtocolMetadata, emptyBlacklist)
 	endTime := time.Since(start)
 
 	require.True(t, built)

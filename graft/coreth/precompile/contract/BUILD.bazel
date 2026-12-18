@@ -1,6 +1,11 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 load("//.bazel:defs.bzl", "graft_go_test")
 
+package(default_visibility = [
+    "//graft/coreth:__subpackages__",
+    "//graft/coreth:external_consumers",
+])
+
 go_library(
     name = "contract",
     srcs = [
@@ -9,20 +14,19 @@ go_library(
         "mocks.go",
         "utils.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/precompile/contract",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contract",
     deps = [
         "//graft/coreth/precompile/precompileconfig",
         "//snow",
         "//utils/set",
         "//vms/evm/predicate",
-        "@com_github_ava_labs_libevm//accounts/abi",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//core/vm",
-        "@com_github_ava_labs_libevm//crypto",
-        "@com_github_ava_labs_libevm//libevm/stateconf",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//accounts/abi",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//core/vm",
+        "@com_github_metalblockchain_libevm//crypto",
+        "@com_github_metalblockchain_libevm//libevm/stateconf",
         "@org_uber_go_mock//gomock",
     ],
 )

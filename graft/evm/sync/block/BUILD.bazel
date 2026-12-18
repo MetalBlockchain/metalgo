@@ -4,15 +4,15 @@ load("//.bazel:defs.bzl", "graft_go_test")
 go_library(
     name = "block",
     srcs = ["syncer.go"],
-    importpath = "github.com/ava-labs/avalanchego/graft/evm/sync/block",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/evm/sync/block",
     visibility = ["//visibility:public"],
     deps = [
         "//graft/evm/sync/client",
         "//graft/evm/sync/types",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/rawdb",
-        "@com_github_ava_labs_libevm//ethdb",
-        "@com_github_ava_labs_libevm//log",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/rawdb",
+        "@com_github_metalblockchain_libevm//ethdb",
+        "@com_github_metalblockchain_libevm//log",
     ],
 )
 
@@ -28,10 +28,10 @@ graft_go_test(
         "//graft/evm/sync/handlers",
         "//graft/evm/sync/handlers/stats",
         "//graft/evm/sync/synctest",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/rawdb",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//ethdb",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/rawdb",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//ethdb",
         "@com_github_stretchr_testify//require",
     ],
 )

@@ -7,9 +7,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
+	"github.com/stretchr/testify/require"
 )
 
 var (
@@ -36,8 +35,8 @@ func (b *Bootstrapper) Clear(ctx context.Context) error {
 	if b.ClearF != nil {
 		return b.ClearF(ctx)
 	}
-	if b.CantClear && b.T != nil {
-		require.FailNow(b.T, errClear.Error())
+	if b.T != nil {
+		require.False(b.T, b.CantClear, errClear)
 	}
 	return errClear
 }

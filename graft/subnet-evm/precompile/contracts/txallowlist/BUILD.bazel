@@ -1,6 +1,11 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 load("//.bazel:defs.bzl", "graft_go_test")
 
+package(default_visibility = [
+    "//graft/subnet-evm:__subpackages__",
+    "//graft/subnet-evm:external_consumers",
+])
+
 go_library(
     name = "txallowlist",
     srcs = [
@@ -8,14 +13,13 @@ go_library(
         "contract.go",
         "module.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/precompile/contracts/txallowlist",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist",
     deps = [
         "//graft/subnet-evm/precompile/allowlist",
         "//graft/subnet-evm/precompile/contract",
         "//graft/subnet-evm/precompile/modules",
         "//graft/subnet-evm/precompile/precompileconfig",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
     ],
 )
 
@@ -41,9 +45,9 @@ graft_go_test(
         "//graft/subnet-evm/precompile/precompileconfig",
         "//graft/subnet-evm/precompile/precompiletest",
         "//utils",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/vm",
-        "@com_github_ava_labs_libevm//crypto",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/vm",
+        "@com_github_metalblockchain_libevm//crypto",
         "@com_github_stretchr_testify//require",
         "@org_uber_go_mock//gomock",
     ],

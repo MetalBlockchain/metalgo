@@ -10,12 +10,11 @@ import (
 	"testing"
 
 	"github.com/DataDog/zstd"
+	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/MetalBlockchain/metalgo/utils/units"
 	"github.com/stretchr/testify/require"
 
 	_ "embed"
-
-	"github.com/MetalBlockchain/metalgo/utils"
-	"github.com/MetalBlockchain/metalgo/utils/units"
 )
 
 const maxMessageSize = 2 * units.MiB // Max message size. Can't import due to cycle.
@@ -177,7 +176,7 @@ func fuzzHelper(f *testing.F, compressionType Type) {
 		compressor, err = NewZstdCompressor(maxMessageSize)
 		require.NoError(f, err)
 	default:
-		require.FailNow(f, "Unknown compression type")
+		f.Fatal("Unknown compression type")
 	}
 
 	f.Fuzz(func(t *testing.T, data []byte) {

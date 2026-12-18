@@ -4,18 +4,17 @@
 package node
 
 import (
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/networking/router"
 	"github.com/MetalBlockchain/metalgo/snow/validators"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/version"
+	"go.uber.org/zap"
 )
 
 type insecureValidatorManager struct {
-	router.Router
+	router.ExternalHandler
 	log    logging.Logger
 	vdrs   validators.Manager
 	weight uint64
@@ -38,7 +37,7 @@ func (i *insecureValidatorManager) Connected(vdrID ids.NodeID, nodeVersion *vers
 			)
 		}
 	}
-	i.Router.Connected(vdrID, nodeVersion, subnetID)
+	i.ExternalHandler.Connected(vdrID, nodeVersion, subnetID)
 }
 
 func (i *insecureValidatorManager) Disconnected(vdrID ids.NodeID) {
@@ -52,5 +51,5 @@ func (i *insecureValidatorManager) Disconnected(vdrID ids.NodeID) {
 			zap.Error(err),
 		)
 	}
-	i.Router.Disconnected(vdrID)
+	i.ExternalHandler.Disconnected(vdrID)
 }

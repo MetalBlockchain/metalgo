@@ -8,10 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/chains/atomic"
 	"github.com/MetalBlockchain/metalgo/chains/atomic/atomicmock"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -29,6 +25,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/avm/txs/executor"
 	"github.com/MetalBlockchain/metalgo/vms/avm/txs/mempool"
 	"github.com/MetalBlockchain/metalgo/vms/avm/txs/txsmock"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 )
 
 func TestBlockVerify(t *testing.T) {

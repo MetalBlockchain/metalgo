@@ -7,13 +7,11 @@ import (
 	"context"
 	"time"
 
-	"github.com/onsi/ginkgo/v2"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap/zapcore"
-
 	"github.com/MetalBlockchain/metalgo/tests"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
+	"github.com/onsi/ginkgo/v2"
+	"go.uber.org/zap/zapcore"
 )
 
 var _ tests.TestContext = (*GinkgoTestContext)(nil)
@@ -133,7 +131,7 @@ func (*GinkgoTestContext) Eventually(condition func() bool, waitFor time.Duratio
 	for !condition() {
 		select {
 		case <-ctx.Done():
-			require.Fail(ginkgo.GinkgoT(), msg)
+			ginkgo.GinkgoT().Fatal(msg)
 		case <-ticker.C:
 		}
 	}

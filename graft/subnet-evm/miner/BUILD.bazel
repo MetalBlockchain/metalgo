@@ -1,6 +1,11 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 load("//.bazel:defs.bzl", "graft_go_test")
 
+package(default_visibility = [
+    "//graft/subnet-evm:__subpackages__",
+    "//graft/subnet-evm:external_consumers",
+])
+
 go_library(
     name = "miner",
     srcs = [
@@ -8,13 +13,11 @@ go_library(
         "ordering.go",
         "worker.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/miner",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/miner",
     deps = [
         "//graft/subnet-evm/commontype",
         "//graft/subnet-evm/consensus",
         "//graft/subnet-evm/core",
-        "//graft/subnet-evm/core/extstate",
         "//graft/subnet-evm/core/txpool",
         "//graft/subnet-evm/params",
         "//graft/subnet-evm/plugin/evm/customheader",
@@ -23,15 +26,16 @@ go_library(
         "//utils/timer/mockable",
         "//utils/units",
         "//vms/evm/predicate",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//consensus/misc/eip4844",
-        "@com_github_ava_labs_libevm//core/state",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//core/vm",
-        "@com_github_ava_labs_libevm//event",
-        "@com_github_ava_labs_libevm//log",
-        "@com_github_ava_labs_libevm//params",
+        "//vms/evm/prefetch",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//consensus/misc/eip4844",
+        "@com_github_metalblockchain_libevm//core/state",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//core/vm",
+        "@com_github_metalblockchain_libevm//event",
+        "@com_github_metalblockchain_libevm//log",
+        "@com_github_metalblockchain_libevm//params",
     ],
 )
 
@@ -41,9 +45,9 @@ graft_go_test(
     embed = [":miner"],
     deps = [
         "//graft/subnet-evm/core/txpool",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//crypto",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//crypto",
     ],
 )

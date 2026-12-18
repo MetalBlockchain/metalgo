@@ -8,8 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/chains"
 	"github.com/MetalBlockchain/metalgo/chains/atomic"
 	"github.com/MetalBlockchain/metalgo/codec"
@@ -40,13 +38,15 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/utxo"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
 	"github.com/MetalBlockchain/metalgo/wallet/chain/p/wallet"
+	"github.com/stretchr/testify/require"
 )
 
 const (
 	defaultMinValidatorStake = 5 * units.MilliAvax
 
-	defaultMinStakingDuration = 24 * time.Hour
-	defaultMaxStakingDuration = 365 * 24 * time.Hour
+	defaultMinStakingDuration        = 24 * time.Hour
+	defaultHeliconMinStakingDuration = 12 * time.Hour
+	defaultMaxStakingDuration        = 365 * 24 * time.Hour
 
 	defaultTxFee = 100 * units.NanoAvax
 )
@@ -103,14 +103,13 @@ func newEnvironment(t *testing.T, f upgradetest.Fork) *environment {
 
 	fx := defaultFx(clk, ctx.Log, isBootstrapped.Get())
 
-	rewards := reward.NewCalculator(config.RewardConfig)
 	baseState := statetest.New(t, statetest.Config{
-		DB:         baseDB,
-		Genesis:    genesistest.NewBytes(t, genesistest.Config{}),
-		Validators: config.Validators,
-		Upgrades:   config.UpgradeConfig,
-		Context:    ctx,
-		Rewards:    rewards,
+		DB:           baseDB,
+		Genesis:      genesistest.NewBytes(t, genesistest.Config{}),
+		Validators:   config.Validators,
+		Upgrades:     config.UpgradeConfig,
+		Context:      ctx,
+		RewardConfig: config.RewardConfig,
 	})
 	lastAcceptedID = baseState.GetLastAccepted()
 
@@ -125,7 +124,6 @@ func newEnvironment(t *testing.T, f upgradetest.Fork) *environment {
 		Fx:           fx,
 		FlowChecker:  utxosVerifier,
 		Uptimes:      uptimes,
-		Rewards:      rewards,
 	}
 
 	env := &environment{
@@ -241,14 +239,16 @@ func defaultConfig(f upgradetest.Fork) *config.Internal {
 	)
 
 	return &config.Internal{
-		Chains:                 chains.TestManager,
-		UptimeLockedCalculator: uptime.NewLockedCalculator(),
-		Validators:             validators.NewManager(),
-		MinValidatorStake:      5 * units.MilliAvax,
-		MaxValidatorStake:      500 * units.MilliAvax,
-		MinDelegatorStake:      1 * units.MilliAvax,
-		MinStakeDuration:       defaultMinStakingDuration,
-		MaxStakeDuration:       defaultMaxStakingDuration,
+		Chains:                  chains.TestManager,
+		UptimeLockedCalculator:  uptime.NewLockedCalculator(),
+		Validators:              validators.NewManager(),
+		MinValidatorStake:       5 * units.MilliAvax,
+		MaxValidatorStake:       500 * units.MilliAvax,
+		MinDelegatorStake:       1 * units.MilliAvax,
+		MinDelegationFee:        20000,
+		MinStakeDuration:        defaultMinStakingDuration,
+		HeliconMinStakeDuration: defaultHeliconMinStakingDuration,
+		MaxStakeDuration:        defaultMaxStakingDuration,
 		RewardConfig: reward.Config{
 			MaxConsumptionRate: .12 * reward.PercentDenominator,
 			MinConsumptionRate: .10 * reward.PercentDenominator,

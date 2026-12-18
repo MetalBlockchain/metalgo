@@ -10,8 +10,6 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras/extrastest"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/precompileconfig"
@@ -30,6 +28,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"
+	"github.com/stretchr/testify/require"
 
 	safemath "github.com/MetalBlockchain/metalgo/utils/math"
 	avalancheWarp "github.com/MetalBlockchain/metalgo/vms/platformvm/warp"

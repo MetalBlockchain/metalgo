@@ -4,11 +4,10 @@
 package gossip
 
 import (
-	"google.golang.org/protobuf/proto"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/proto/pb/sdk"
 	"github.com/MetalBlockchain/metalgo/utils/bloom"
+	"google.golang.org/protobuf/proto"
 )
 
 func MarshalAppRequest(filter, salt []byte) ([]byte, error) {

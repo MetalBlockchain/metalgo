@@ -8,9 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/snow/engine/enginetest"
@@ -19,6 +16,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
 )
 
 const (
@@ -284,7 +283,7 @@ func TestAppGossipMessageForUnregisteredHandler(t *testing.T) {
 			ctx := t.Context()
 			handler := &TestHandler{
 				AppGossipF: func(context.Context, ids.NodeID, []byte) {
-					require.Fail("should not be called")
+					t.Fatal("should not be called")
 				},
 			}
 			network, err := NewNetwork(
@@ -327,7 +326,7 @@ func TestAppRequestMessageForUnregisteredHandler(t *testing.T) {
 			ctx := t.Context()
 			handler := &TestHandler{
 				AppRequestF: func(context.Context, ids.NodeID, time.Time, []byte) ([]byte, *common.AppError) {
-					require.Fail("should not be called")
+					t.Fatal("should not be called")
 					return nil, nil
 				},
 			}
@@ -431,10 +430,10 @@ func TestResponseForUnrequestedRequest(t *testing.T) {
 			ctx := t.Context()
 			handler := &TestHandler{
 				AppGossipF: func(context.Context, ids.NodeID, []byte) {
-					require.Fail("should not be called")
+					t.Fatal("should not be called")
 				},
 				AppRequestF: func(context.Context, ids.NodeID, time.Time, []byte) ([]byte, *common.AppError) {
-					require.Fail("should not be called")
+					t.Fatal("should not be called")
 					return nil, nil
 				},
 			}
@@ -902,14 +901,13 @@ func TestNetworkValidators_ConnectAndDisconnect(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			require := require.New(t)
 
-			if s := set.Of(
+			s := set.Of(
 				len(tt.validators),
 				len(tt.connectedPeers),
 				len(tt.disconnectedPeers),
 				len(tt.wantConnectedValidators),
-			); s.Len() != 1 {
-				require.Fail("tests vectors must be of same length")
-			}
+			)
+			require.Equal(1, s.Len(), "malformed test vector setup")
 
 			validatorState := &validatorstest.State{}
 			validatorSet := NewValidators(

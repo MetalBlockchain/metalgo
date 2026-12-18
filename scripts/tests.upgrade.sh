@@ -16,8 +16,8 @@ fi
 # local network, this flag must be updated to the last compatible
 # version with the latest code.
 #
-# v1.13.0 is the earliest version that supports Fortuna.
-DEFAULT_VERSION="1.13.5"
+# v1.14.2 is the earliest version that supports Granite.
+DEFAULT_VERSION="1.14.2"
 
 VERSION="${1:-${DEFAULT_VERSION}}"
 if [[ -z "${VERSION}" ]]; then
@@ -29,8 +29,8 @@ fi
 AVALANCHEGO_PATH="$(realpath "${AVALANCHEGO_PATH:-./build/metalgo}")"
 
 #################################
-# download avalanchego
-# https://github.com/ava-labs/avalanchego/releases
+# download metalgo
+# https://github.com/MetalBlockchain/metalgo/releases
 GOARCH=$(go env GOARCH)
 GOOS=$(go env GOOS)
 DOWNLOAD_URL=https://github.com/MetalBlockchain/metalgo/releases/download/v${VERSION}/metalgo-linux-${GOARCH}-v${VERSION}.tar.gz

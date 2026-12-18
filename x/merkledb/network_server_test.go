@@ -8,15 +8,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-	"google.golang.org/protobuf/proto"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/database/merkle/sync"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
+	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/proto"
 
 	pb "github.com/MetalBlockchain/metalgo/proto/pb/sync"
 )
@@ -33,7 +32,7 @@ func Test_Server_GetRangeProof(t *testing.T) {
 
 	tests := []struct {
 		name                     string
-		request                  *pb.GetRangeProofRequest
+		request                  *pb.RangeProofRequest
 		expectedErr              *common.AppError
 		expectedResponseLen      int
 		expectedMaxResponseBytes int
@@ -42,7 +41,7 @@ func Test_Server_GetRangeProof(t *testing.T) {
 	}{
 		{
 			name: "proof too large",
-			request: &pb.GetRangeProofRequest{
+			request: &pb.RangeProofRequest{
 				RootHash:   smallTrieRoot[:],
 				KeyLimit:   sync.DefaultRequestKeyLimit,
 				BytesLimit: 1000,
@@ -52,7 +51,7 @@ func Test_Server_GetRangeProof(t *testing.T) {
 		},
 		{
 			name: "byteslimit is 0",
-			request: &pb.GetRangeProofRequest{
+			request: &pb.RangeProofRequest{
 				RootHash:   smallTrieRoot[:],
 				KeyLimit:   sync.DefaultRequestKeyLimit,
 				BytesLimit: 0,
@@ -62,7 +61,7 @@ func Test_Server_GetRangeProof(t *testing.T) {
 		},
 		{
 			name: "keylimit is 0",
-			request: &pb.GetRangeProofRequest{
+			request: &pb.RangeProofRequest{
 				RootHash:   smallTrieRoot[:],
 				KeyLimit:   0,
 				BytesLimit: sync.DefaultRequestByteSizeLimit,
@@ -72,7 +71,7 @@ func Test_Server_GetRangeProof(t *testing.T) {
 		},
 		{
 			name: "keys out of order",
-			request: &pb.GetRangeProofRequest{
+			request: &pb.RangeProofRequest{
 				RootHash:   smallTrieRoot[:],
 				KeyLimit:   sync.DefaultRequestKeyLimit,
 				BytesLimit: sync.DefaultRequestByteSizeLimit,
@@ -84,7 +83,7 @@ func Test_Server_GetRangeProof(t *testing.T) {
 		},
 		{
 			name: "response bounded by key limit",
-			request: &pb.GetRangeProofRequest{
+			request: &pb.RangeProofRequest{
 				RootHash:   smallTrieRoot[:],
 				KeyLimit:   2 * sync.DefaultRequestKeyLimit,
 				BytesLimit: sync.DefaultRequestByteSizeLimit,
@@ -93,7 +92,7 @@ func Test_Server_GetRangeProof(t *testing.T) {
 		},
 		{
 			name: "response bounded by byte limit",
-			request: &pb.GetRangeProofRequest{
+			request: &pb.RangeProofRequest{
 				RootHash:   smallTrieRoot[:],
 				KeyLimit:   sync.DefaultRequestKeyLimit,
 				BytesLimit: 2 * sync.DefaultRequestByteSizeLimit,
@@ -102,7 +101,7 @@ func Test_Server_GetRangeProof(t *testing.T) {
 		},
 		{
 			name: "empty proof",
-			request: &pb.GetRangeProofRequest{
+			request: &pb.RangeProofRequest{
 				RootHash:   ids.Empty[:],
 				KeyLimit:   sync.DefaultRequestKeyLimit,
 				BytesLimit: sync.DefaultRequestByteSizeLimit,
@@ -116,8 +115,10 @@ func Test_Server_GetRangeProof(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			require := require.New(t)
 
-			handler := sync.NewGetRangeProofHandler(smallTrieDB, rangeProofMarshaler)
-			requestBytes, err := proto.Marshal(test.request)
+			handler := newTestProofHandler(t, smallTrieDB)
+			requestBytes, err := proto.Marshal(&pb.ProofRequest{
+				Request: &pb.ProofRequest_RangeProof{RangeProof: test.request},
+			})
 			require.NoError(err)
 			responseBytes, err := handler.AppRequest(t.Context(), test.nodeID, time.Time{}, requestBytes)
 			require.ErrorIs(err, test.expectedErr)
@@ -129,7 +130,9 @@ func Test_Server_GetRangeProof(t *testing.T) {
 				return
 			}
 
-			proof, err := rangeProofMarshaler.Unmarshal(responseBytes)
+			var proofResp pb.ProofResponse
+			require.NoError(proto.Unmarshal(responseBytes, &proofResp))
+			proof, err := rangeProofMarshaler.Unmarshal(proofResp.GetRangeProof())
 			require.NoError(err)
 
 			if test.expectedResponseLen > 0 {
@@ -205,7 +208,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 
 	tests := []struct {
 		name                     string
-		request                  *pb.GetChangeProofRequest
+		request                  *pb.ChangeProofRequest
 		expectedErr              *common.AppError
 		expectedResponseLen      int
 		expectedMaxResponseBytes int
@@ -214,7 +217,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 	}{
 		{
 			name: "proof restricted by BytesLimit",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				StartRootHash: startRoot[:],
 				EndRootHash:   endRoot[:],
 				KeyLimit:      sync.DefaultRequestKeyLimit,
@@ -223,7 +226,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		},
 		{
 			name: "full response for small (single request) trie",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				StartRootHash: startRoot[:],
 				EndRootHash:   endRoot[:],
 				KeyLimit:      sync.DefaultRequestKeyLimit,
@@ -233,7 +236,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		},
 		{
 			name: "partial response to request for entire trie (full leaf limit)",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				StartRootHash: startRoot[:],
 				EndRootHash:   endRoot[:],
 				KeyLimit:      sync.DefaultRequestKeyLimit,
@@ -243,7 +246,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		},
 		{
 			name: "byteslimit is 0",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				StartRootHash: startRoot[:],
 				EndRootHash:   endRoot[:],
 				KeyLimit:      sync.DefaultRequestKeyLimit,
@@ -253,7 +256,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		},
 		{
 			name: "keylimit is 0",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				StartRootHash: startRoot[:],
 				EndRootHash:   endRoot[:],
 				KeyLimit:      0,
@@ -263,7 +266,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		},
 		{
 			name: "keys out of order",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				StartRootHash: startRoot[:],
 				EndRootHash:   endRoot[:],
 				KeyLimit:      sync.DefaultRequestKeyLimit,
@@ -275,7 +278,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		},
 		{
 			name: "key limit too large",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				StartRootHash: startRoot[:],
 				EndRootHash:   endRoot[:],
 				KeyLimit:      2 * sync.DefaultRequestKeyLimit,
@@ -285,7 +288,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		},
 		{
 			name: "bytes limit too large",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				StartRootHash: startRoot[:],
 				EndRootHash:   endRoot[:],
 				KeyLimit:      sync.DefaultRequestKeyLimit,
@@ -295,7 +298,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		},
 		{
 			name: "insufficient history for change proof; return range proof",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				// This root doesn't exist so server has insufficient history
 				// to serve a change proof
 				StartRootHash: fakeRootID[:],
@@ -308,7 +311,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		},
 		{
 			name: "insufficient history for change proof or range proof",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				// These roots don't exist so server has insufficient history
 				// to serve a change proof or range proof
 				StartRootHash: ids.Empty[:],
@@ -321,7 +324,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		},
 		{
 			name: "empty proof",
-			request: &pb.GetChangeProofRequest{
+			request: &pb.ChangeProofRequest{
 				StartRootHash: fakeRootID[:],
 				EndRootHash:   ids.Empty[:],
 				KeyLimit:      sync.DefaultRequestKeyLimit,
@@ -336,9 +339,11 @@ func Test_Server_GetChangeProof(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			require := require.New(t)
 
-			handler := sync.NewGetChangeProofHandler(serverDB, rangeProofMarshaler, changeProofMarshaler)
+			handler := newTestProofHandler(t, serverDB)
 
-			requestBytes, err := proto.Marshal(test.request)
+			requestBytes, err := proto.Marshal(&pb.ProofRequest{
+				Request: &pb.ProofRequest_ChangeProof{ChangeProof: test.request},
+			})
 			require.NoError(err)
 			proofBytes, err := handler.AppRequest(t.Context(), test.nodeID, time.Time{}, requestBytes)
 			require.ErrorIs(err, test.expectedErr)
@@ -348,7 +353,7 @@ func Test_Server_GetChangeProof(t *testing.T) {
 				return
 			}
 
-			proofResult := &pb.GetChangeProofResponse{}
+			proofResult := &pb.ProofResponse{}
 			require.NoError(proto.Unmarshal(proofBytes, proofResult))
 
 			if test.expectRangeProof {

@@ -7,7 +7,7 @@ go_library(
         "client.go",
         "server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/warp/gwarp",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/warp/gwarp",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

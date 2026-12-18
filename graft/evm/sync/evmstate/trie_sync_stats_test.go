@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/metrics"
+	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/stretchr/testify/require"
 )
 
@@ -17,6 +18,7 @@ func TestETAShouldNotOverflow(t *testing.T) {
 	start := now.Add(-6 * time.Hour)
 
 	stats := &trieSyncStats{
+		log:            logging.NoLog{},
 		triesStartTime: start,
 		triesSynced:    100_000,
 		triesRemaining: 450_000,

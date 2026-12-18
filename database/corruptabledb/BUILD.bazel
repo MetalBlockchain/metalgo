@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "corruptabledb",
     srcs = ["db.go"],
-    importpath = "github.com/ava-labs/avalanchego/database/corruptabledb",
+    importpath = "github.com/MetalBlockchain/metalgo/database/corruptabledb",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

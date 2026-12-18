@@ -11,7 +11,7 @@ go_library(
         "simple_test_context.go",
         "test_context.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/tests",
+    importpath = "github.com/MetalBlockchain/metalgo/tests",
     visibility = ["//visibility:public"],
     deps = [
         "//api/metrics",

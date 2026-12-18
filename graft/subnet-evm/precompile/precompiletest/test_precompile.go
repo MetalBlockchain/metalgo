@@ -11,9 +11,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/state"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils/utilstest"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/extstate"
@@ -22,6 +19,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/modules"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 )
 
 // PrecompileTest is a test case for a precompile

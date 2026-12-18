@@ -6,9 +6,6 @@ package sender
 import (
 	"context"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/message"
 	"github.com/MetalBlockchain/metalgo/proto/pb/p2p"
@@ -19,6 +16,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/subnets"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/prometheus/client_golang/prometheus"
+	"go.uber.org/zap"
 )
 
 const opLabel = "op"
@@ -40,7 +39,7 @@ type sender struct {
 
 	sender   ExternalSender // Actually does the sending over the network
 	router   router.InternalHandler
-	timeouts timeout.Manager
+	timeouts *timeout.Manager
 
 	// Counts how many request have failed because the node was benched
 	failedDueToBench *prometheus.CounterVec // op
@@ -54,7 +53,7 @@ func New(
 	msgCreator message.OutboundMsgBuilder,
 	externalSender ExternalSender,
 	router router.InternalHandler,
-	timeouts timeout.Manager,
+	timeouts *timeout.Manager,
 	engineType p2p.EngineType,
 	subnet subnets.Subnet,
 	reg prometheus.Registerer,

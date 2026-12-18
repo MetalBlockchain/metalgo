@@ -9,13 +9,13 @@ import (
 	"time"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist"
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/upgrade"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
+	"github.com/stretchr/testify/require"
 )
 
 func TestChainConfigDescription(t *testing.T) {
@@ -29,7 +29,7 @@ func TestChainConfigDescription(t *testing.T) {
 		"empty": {
 			config: &ChainConfig{},
 			wantRegex: `Avalanche Upgrades \(timestamp based\)\:
- - SubnetEVM Timestamp: ( )+@nil( )+\(https:\/\/github\.com\/ava-labs\/avalanchego\/releases\/tag\/v1\.10\.0\)
+ - SubnetEVM Timestamp: ( )+@nil( )+\(https:\/\/github\.com\/MetalBlockchain\/metalgo\/releases\/tag\/v1\.10\.0\)
 ( - .+Timestamp: .+\n)+
 Upgrade Config: {}
 Fee Config: {}
@@ -72,7 +72,7 @@ $`,
 				},
 			},
 			wantRegex: `Avalanche Upgrades \(timestamp based\)\:
- - SubnetEVM Timestamp: ( )+@1( )+\(https:\/\/github\.com\/ava-labs\/avalanchego\/releases\/tag\/v1\.10\.0\)
+ - SubnetEVM Timestamp: ( )+@1( )+\(https:\/\/github\.com\/MetalBlockchain\/metalgo\/releases\/tag\/v1\.10\.0\)
 ( - .+Timestamp: .+\n)+
 Upgrade Config: {"networkUpgradeOverrides":{"subnetEVMTimestamp":13},"stateUpgrades":\[{"blockTimestamp":14,"accounts":{"0x0f00000000000000000000000000000000000000":{"code":"0x10"}}}\]}
 Fee Config: {"gasLimit":5,"targetBlockRate":6,"minBaseFee":7,"targetGas":8,"baseFeeChangeDenominator":9,"minBlockGasCost":10,"maxBlockGasCost":11,"blockGasCostStep":12}
@@ -101,6 +101,26 @@ func TestChainConfigVerify(t *testing.T) {
 		MinBlockGasCost:          big.NewInt(1),
 		MaxBlockGasCost:          big.NewInt(1),
 		BlockGasCostStep:         big.NewInt(1),
+	}
+
+	validConfig := func(initialMinDelayMS uint64) ChainConfig {
+		return ChainConfig{
+			FeeConfig: validFeeConfig,
+			NetworkUpgrades: NetworkUpgrades{
+				SubnetEVMTimestamp: utils.PointerTo[uint64](1),
+				DurangoTimestamp:   utils.PointerTo[uint64](2),
+				EtnaTimestamp:      utils.PointerTo[uint64](3),
+				FortunaTimestamp:   utils.PointerTo[uint64](4),
+			},
+			AvalancheContext: AvalancheContext{SnowCtx: &snow.Context{
+				NetworkUpgrades: upgrade.Config{
+					DurangoTime: time.Unix(2, 0),
+					EtnaTime:    time.Unix(3, 0),
+					FortunaTime: time.Unix(4, 0),
+				},
+			}},
+			InitialMinDelayMS: initialMinDelayMS,
+		}
 	}
 
 	tests := map[string]struct {
@@ -151,22 +171,19 @@ func TestChainConfigVerify(t *testing.T) {
 			wantError: errCannotBeNil,
 		},
 		"valid": {
-			config: ChainConfig{
-				FeeConfig: validFeeConfig,
-				NetworkUpgrades: NetworkUpgrades{
-					SubnetEVMTimestamp: utils.PointerTo[uint64](1),
-					DurangoTimestamp:   utils.PointerTo[uint64](2),
-					EtnaTimestamp:      utils.PointerTo[uint64](3),
-					FortunaTimestamp:   utils.PointerTo[uint64](4),
-				},
-				AvalancheContext: AvalancheContext{SnowCtx: &snow.Context{
-					NetworkUpgrades: upgrade.Config{
-						DurangoTime: time.Unix(2, 0),
-						EtnaTime:    time.Unix(3, 0),
-						FortunaTime: time.Unix(4, 0),
-					},
-				}},
-			},
+			config:    validConfig(0),
+			wantError: nil,
+		},
+		"valid_initial_min_delay": {
+			config:    validConfig(5),
+			wantError: nil,
+		},
+		"initial_min_delay_too_high": {
+			config:    validConfig(acp226.InitialDelayExcess.Delay() + 1), // one past the inclusive ceiling
+			wantError: errInitialMinDelayTooLarge,
+		},
+		"initial_min_delay_at_ceiling": {
+			config:    validConfig(acp226.InitialDelayExcess.Delay()), // ceiling is inclusive
 			wantError: nil,
 		},
 	}

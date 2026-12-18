@@ -7,7 +7,7 @@ go_library(
         "ulimit_darwin.go",
         "ulimit_unix.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/ulimit",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/ulimit",
     visibility = ["//visibility:public"],
     deps = select({
         "@io_bazel_rules_go//go/platform:android": [

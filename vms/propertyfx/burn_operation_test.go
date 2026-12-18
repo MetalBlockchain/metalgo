@@ -6,10 +6,9 @@ package propertyfx
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/vms/components/verify"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBurnOperationInvalid(t *testing.T) {

@@ -18,8 +18,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/eth/tracers/logger"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/internal/ethapi"
@@ -28,6 +26,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/customtypes"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
+	"github.com/stretchr/testify/require"
 
 	ethparams "github.com/MetalBlockchain/libevm/params"
 )

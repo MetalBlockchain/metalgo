@@ -7,7 +7,7 @@ go_library(
         "db.go",
         "metrics.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/database/leveldb",
+    importpath = "github.com/MetalBlockchain/metalgo/database/leveldb",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

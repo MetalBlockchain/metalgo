@@ -7,11 +7,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+
+	_ "embed"
 )
 
 var (

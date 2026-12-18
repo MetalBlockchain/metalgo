@@ -1,6 +1,11 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 load("//.bazel:defs.bzl", "graft_go_test")
 
+package(default_visibility = [
+    "//graft/coreth:__subpackages__",
+    "//graft/coreth:external_consumers",
+])
+
 go_library(
     name = "miner",
     srcs = [
@@ -8,14 +13,13 @@ go_library(
         "ordering.go",
         "worker.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/miner",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/miner",
     deps = [
         "//graft/coreth/consensus",
         "//graft/coreth/core",
-        "//graft/coreth/core/extstate",
         "//graft/coreth/core/txpool",
         "//graft/coreth/params",
+        "//graft/coreth/params/extras",
         "//graft/coreth/plugin/evm/customheader",
         "//graft/coreth/plugin/evm/customtypes",
         "//graft/coreth/plugin/evm/upgrade/cortina",
@@ -24,15 +28,16 @@ go_library(
         "//utils/units",
         "//vms/evm/acp176",
         "//vms/evm/predicate",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//consensus/misc/eip4844",
-        "@com_github_ava_labs_libevm//core/state",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//core/vm",
-        "@com_github_ava_labs_libevm//event",
-        "@com_github_ava_labs_libevm//log",
-        "@com_github_ava_labs_libevm//params",
+        "//vms/evm/prefetch",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//consensus/misc/eip4844",
+        "@com_github_metalblockchain_libevm//core/state",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//core/vm",
+        "@com_github_metalblockchain_libevm//event",
+        "@com_github_metalblockchain_libevm//log",
+        "@com_github_metalblockchain_libevm//params",
     ],
 )
 
@@ -42,9 +47,9 @@ graft_go_test(
     embed = [":miner"],
     deps = [
         "//graft/coreth/core/txpool",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//crypto",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//crypto",
     ],
 )

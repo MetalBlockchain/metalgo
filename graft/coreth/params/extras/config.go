@@ -9,7 +9,6 @@ import (
 	"math/big"
 
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/snow"
 	"github.com/MetalBlockchain/metalgo/utils"
 
@@ -79,7 +78,7 @@ var (
 		c.NetworkUpgrades.HeliconTimestamp = utils.PointerTo[uint64](0)
 	})
 
-	TestChainConfig = copyConfig(TestHeliconChainConfig)
+	TestChainConfig = copyConfig(TestGraniteChainConfig)
 )
 
 func copyConfig(c *ChainConfig) *ChainConfig {

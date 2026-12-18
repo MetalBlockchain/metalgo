@@ -24,10 +24,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/wallet/chain/p"
 	"github.com/MetalBlockchain/metalgo/wallet/chain/x"
 
+	ethcommon "github.com/MetalBlockchain/libevm/common"
 	pbuilder "github.com/MetalBlockchain/metalgo/wallet/chain/p/builder"
 	xbuilder "github.com/MetalBlockchain/metalgo/wallet/chain/x/builder"
 	walletcommon "github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common"
-	ethcommon "github.com/MetalBlockchain/libevm/common"
 )
 
 const (
@@ -41,6 +41,7 @@ const (
 var (
 	_ UTXOClient = (*platformvm.Client)(nil)
 	_ UTXOClient = (*avm.Client)(nil)
+	_ UTXOClient = (*client.Client)(nil)
 )
 
 type UTXOClient interface {
@@ -60,7 +61,7 @@ type AVAXState struct {
 	PCTX    *pbuilder.Context
 	XClient *avm.Client
 	XCTX    *xbuilder.Context
-	CClient client.Client
+	CClient *client.Client
 	CCTX    *c.Context
 	UTXOs   walletcommon.UTXOs
 }

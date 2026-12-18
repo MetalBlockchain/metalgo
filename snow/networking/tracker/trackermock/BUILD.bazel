@@ -6,7 +6,7 @@ go_library(
         "targeter.go",
         "tracker.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/networking/tracker/trackermock",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/networking/tracker/trackermock",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

@@ -32,8 +32,6 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
-	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
@@ -42,12 +40,24 @@ import (
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/trie"
 	"github.com/MetalBlockchain/libevm/triedb"
+	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
+	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
 )
 
 const (
 	snapshotCacheNamespace            = "state/snapshot/clean/fastcache" // prefix for detailed stats from the snapshot fastcache
 	snapshotCacheStatsUpdateFrequency = 1000                             // update stats from the snapshot fastcache once per 1000 ops
 )
+
+var GenerationDoneBlob = mustRLPEncode(journalGenerator{Done: true})
+
+func mustRLPEncode(x interface{}) []byte {
+	b, err := rlp.EncodeToBytes(x)
+	if err != nil {
+		panic(fmt.Errorf("failed to RLP encode: %w", err))
+	}
+	return b
+}
 
 // generateSnapshot regenerates a brand new snapshot based on an existing state
 // database and head block asynchronously. The snapshot is returned immediately

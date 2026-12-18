@@ -10,8 +10,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/vm"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/params/extras/extrastest"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contract"
@@ -22,6 +20,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"
+	"github.com/stretchr/testify/require"
 
 	agoUtils "github.com/MetalBlockchain/metalgo/utils"
 	avalancheWarp "github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
@@ -29,7 +28,7 @@ import (
 
 var forks = []upgradetest.Fork{
 	upgradetest.Fortuna,
-	upgradetest.Latest,
+	upgradetest.Granite,
 }
 
 func runTests(

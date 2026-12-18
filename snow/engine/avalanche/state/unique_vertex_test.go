@@ -9,8 +9,6 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/choices"
@@ -19,6 +17,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow/engine/avalanche/vertex/vertextest"
 	"github.com/MetalBlockchain/metalgo/utils/hashing"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/stretchr/testify/require"
 )
 
 var errUnknownTx = errors.New("unknown tx")
@@ -142,7 +141,7 @@ func TestUniqueVertexCacheMiss(t *testing.T) {
 		if bytes.Equal(txBytes, b) {
 			return testTx, nil
 		}
-		require.FailNow("asked to parse unexpected transaction")
+		t.Fatal("asked to parse unexpected transaction")
 		return nil, nil
 	}
 

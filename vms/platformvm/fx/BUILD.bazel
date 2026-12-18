@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "fx",
     srcs = ["fx.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/platformvm/fx",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/platformvm/fx",
     visibility = ["//visibility:public"],
     deps = [
         "//snow",

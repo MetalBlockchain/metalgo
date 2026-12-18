@@ -8,10 +8,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
+	"github.com/stretchr/testify/require"
 )
 
 var (
@@ -35,8 +34,8 @@ func (vm *SetPreferenceVM) SetPreferenceWithContext(ctx context.Context, id ids.
 	if vm.SetPreferenceWithContextF != nil {
 		return vm.SetPreferenceWithContextF(ctx, id, blockCtx)
 	}
-	if vm.CantSetPreferenceWithContext && vm.T != nil {
-		require.FailNow(vm.T, errSetPreferenceWithContext.Error())
+	if vm.T != nil {
+		require.False(vm.T, vm.CantSetPreferenceWithContext, errSetPreferenceWithContext)
 	}
 	return errSetPreferenceWithContext
 }

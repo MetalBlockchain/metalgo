@@ -9,7 +9,6 @@ import (
 	"math/big"
 
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 )
 

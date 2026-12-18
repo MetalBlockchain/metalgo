@@ -6,20 +6,19 @@
 ## Running tests
 
 ```bash
-./scripts/build.sh        # Builds avalanchego for use in deploying a test network
+./scripts/build.sh        # Builds metalgo for use in deploying a test network
 ./scripts/build_xsvm.sh   # Builds xsvm for use in deploying a test network with a subnet
-./bin/ginkgo -v ./tests/e2e -- --avalanchego-path=$PWD/build/avalanchego # Note that the path given for --avalanchego-path must be an absolute and not a relative path.
+./bin/ginkgo -v ./tests/e2e -- --metalgo-path=$PWD/build/metalgo # Note that the path given for --metalgo-path must be an absolute and not a relative path.
 ```
 
 See [`tests.e2e.sh`](../../scripts/tests.e2e.sh) for an example.
 
 ### Simplifying usage with direnv
 
-The repo includes a [.envrc](../../.envrc) that can be applied by
-[direnv](https://direnv.net/) when in a shell. This will enable
-`ginkgo` to be invoked directly (without a `./bin/` prefix ) and
-without having to specify the `--avalanchego-path` or `--plugin-dir`
-flags.
+For repo-level `direnv` setup and behavior, see [CONTRIBUTING.md](../../CONTRIBUTING.md#direnv).
+In this test workflow, the repo's [`.envrc`](../../.envrc) makes
+`ginkgo` available without a `./bin/` prefix and avoids having to
+specify the `--metalgo-path` or `--plugin-dir` flags.
 
 ### Filtering test execution with labels
 
@@ -32,7 +31,7 @@ primarily target the X-Chain:
 
 
 ```bash
-./bin/ginkgo -v --label-filter=x ./tests/e2e -- --avalanchego-path=$PWD/build/avalanchego
+./bin/ginkgo -v --label-filter=x ./tests/e2e -- --metalgo-path=$PWD/build/metalgo
 ```
 
 The ginkgo docs provide further detail on [how to compose label
@@ -70,7 +69,7 @@ To enable network reuse across test runs, pass `--reuse-network` as an
 argument to the test suite:
 
 ```bash
-./bin/gingko -v ./tests/e2e -- --avalanchego-path=/path/to/avalanchego --reuse-network
+./bin/gingko -v ./tests/e2e -- --metalgo-path=/path/to/metalgo --reuse-network
 ```
 
 If a network is not already running the first time the suite runs with

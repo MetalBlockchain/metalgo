@@ -13,8 +13,6 @@ import (
 
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/log"
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/txpool"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/eth"
@@ -22,6 +20,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p/gossip"
 	"github.com/MetalBlockchain/metalgo/utils/bloom"
+	"github.com/prometheus/client_golang/prometheus"
 
 	ethcommon "github.com/MetalBlockchain/libevm/common"
 )

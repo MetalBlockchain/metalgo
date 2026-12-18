@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "p2ptest",
     srcs = ["client.go"],
-    importpath = "github.com/ava-labs/avalanchego/network/p2p/p2ptest",
+    importpath = "github.com/MetalBlockchain/metalgo/network/p2p/p2ptest",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

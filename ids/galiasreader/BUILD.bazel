@@ -7,7 +7,7 @@ go_library(
         "alias_reader_client.go",
         "alias_reader_server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/ids/galiasreader",
+    importpath = "github.com/MetalBlockchain/metalgo/ids/galiasreader",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

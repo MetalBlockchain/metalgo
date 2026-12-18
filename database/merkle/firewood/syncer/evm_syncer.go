@@ -7,19 +7,18 @@ import (
 	"context"
 	"errors"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
-
 	"github.com/MetalBlockchain/metalgo/database/merkle/sync"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/utils/maybe"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
 )
 
 var _ sync.DB[*RangeProof, struct{}] = (*evmDB)(nil)
 
 type CodeQueue interface {
-	AddCode(context.Context, []common.Hash) error
+	AddCode([]common.Hash) error
 }
 
 type evmDB struct {
@@ -32,8 +31,7 @@ func NewEVM(
 	db *ffi.Database,
 	codeQueue CodeQueue,
 	targetRoot ids.ID,
-	rangeProofClient *p2p.Client,
-	changeProofClient *p2p.Client,
+	proofClient *p2p.Client,
 ) (*sync.Syncer[*RangeProof, struct{}], error) {
 	return newWithDB(
 		config,
@@ -42,8 +40,7 @@ func NewEVM(
 			codeQueue: codeQueue,
 		},
 		targetRoot,
-		rangeProofClient,
-		changeProofClient,
+		proofClient,
 	)
 }
 
@@ -58,7 +55,7 @@ func (e *evmDB) CommitRangeProof(ctx context.Context, start, end maybe.Maybe[[]b
 		}
 		codeHashes = append(codeHashes, common.Hash(h))
 	}
-	if err := e.codeQueue.AddCode(ctx, codeHashes); err != nil {
+	if err := e.codeQueue.AddCode(codeHashes); err != nil {
 		return maybe.Nothing[[]byte](), err
 	}
 	nextKey, err := e.db.CommitRangeProof(ctx, start, end, proof)

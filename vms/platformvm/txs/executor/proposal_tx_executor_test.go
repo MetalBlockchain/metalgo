@@ -8,8 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
@@ -21,6 +19,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/status"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/stretchr/testify/require"
 )
 
 func TestProposalTxExecuteAddDelegator(t *testing.T) {
@@ -61,6 +60,8 @@ func TestProposalTxExecuteAddDelegator(t *testing.T) {
 			tx.ID(),
 			addValTx,
 			addValTx.StartTime(),
+			addValTx.EndTime(),
+			addValTx.Weight(),
 			0,
 		)
 		require.NoError(err)
@@ -97,6 +98,8 @@ func TestProposalTxExecuteAddDelegator(t *testing.T) {
 			tx.ID(),
 			addValTx,
 			addValTx.StartTime(),
+			addValTx.EndTime(),
+			addValTx.Weight(),
 			0,
 		)
 		require.NoError(err)
@@ -426,6 +429,8 @@ func TestProposalTxExecuteAddSubnetValidator(t *testing.T) {
 		addDSTx.ID(),
 		addValTx,
 		addValTx.StartTime(),
+		addValTx.EndTime(),
+		addValTx.Weight(),
 		0,
 	)
 	require.NoError(err)
@@ -610,6 +615,8 @@ func TestProposalTxExecuteAddSubnetValidator(t *testing.T) {
 		subnetTx.ID(),
 		addSubnetValTx,
 		addSubnetValTx.StartTime(),
+		addSubnetValTx.EndTime(),
+		addSubnetValTx.Weight(),
 		0,
 	)
 	require.NoError(err)
@@ -654,7 +661,7 @@ func TestProposalTxExecuteAddSubnetValidator(t *testing.T) {
 		require.ErrorIs(err, ErrDuplicateValidator)
 	}
 
-	env.state.DeleteCurrentValidator(staker)
+	require.NoError(env.state.DeleteCurrentValidator(staker))
 	env.state.SetHeight(dummyHeight)
 	require.NoError(env.state.Commit())
 
@@ -764,6 +771,8 @@ func TestProposalTxExecuteAddSubnetValidator(t *testing.T) {
 			subnetTx.ID(),
 			addSubnetValTx,
 			addSubnetValTx.StartTime(),
+			addSubnetValTx.EndTime(),
+			addSubnetValTx.Weight(),
 			0,
 		)
 		require.NoError(err)
@@ -891,6 +900,8 @@ func TestProposalTxExecuteAddValidator(t *testing.T) {
 			tx.ID(),
 			addValTx,
 			addValTx.StartTime(),
+			addValTx.EndTime(),
+			addValTx.Weight(),
 			0,
 		)
 		require.NoError(err)

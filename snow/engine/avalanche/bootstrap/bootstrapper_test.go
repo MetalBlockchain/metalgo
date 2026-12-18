@@ -10,9 +10,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/database/prefixdb"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -33,6 +30,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
 
 	p2ppb "github.com/MetalBlockchain/metalgo/proto/pb/p2p"
 )
@@ -187,7 +186,7 @@ func TestBootstrapperSingleFrontier(t *testing.T) {
 		case vtxID2:
 			return vtx2, nil
 		default:
-			require.FailNow(errUnknownVertex.Error())
+			t.Fatal(errUnknownVertex)
 			return nil, errUnknownVertex
 		}
 	}
@@ -201,7 +200,7 @@ func TestBootstrapperSingleFrontier(t *testing.T) {
 		case bytes.Equal(vtxBytes, vtxBytes2):
 			return vtx2, nil
 		default:
-			require.FailNow(errParsedUnknownVertex.Error())
+			t.Fatal(errParsedUnknownVertex)
 			return nil, errParsedUnknownVertex
 		}
 	}
@@ -292,7 +291,7 @@ func TestBootstrapperByzantineResponses(t *testing.T) {
 		case vtxID0:
 			return nil, errUnknownVertex
 		default:
-			require.FailNow(errUnknownVertex.Error())
+			t.Fatal(errUnknownVertex)
 			return nil, errUnknownVertex
 		}
 	}
@@ -319,7 +318,7 @@ func TestBootstrapperByzantineResponses(t *testing.T) {
 			vtx2.StatusV = choices.Processing
 			return vtx2, nil
 		default:
-			require.FailNow(errParsedUnknownVertex.Error())
+			t.Fatal(errParsedUnknownVertex)
 			return nil, errParsedUnknownVertex
 		}
 	}
@@ -340,7 +339,7 @@ func TestBootstrapperByzantineResponses(t *testing.T) {
 		case vtxID0:
 			return vtx0, nil
 		default:
-			require.FailNow(errUnknownVertex.Error())
+			t.Fatal(errUnknownVertex)
 			return nil, errUnknownVertex
 		}
 	}
@@ -459,7 +458,7 @@ func TestBootstrapperTxDependencies(t *testing.T) {
 		case bytes.Equal(vtxBytes, vtxBytes0):
 			return vtx0, nil
 		default:
-			require.FailNow(errParsedUnknownVertex.Error())
+			t.Fatal(errParsedUnknownVertex)
 			return nil, errParsedUnknownVertex
 		}
 	}
@@ -470,7 +469,7 @@ func TestBootstrapperTxDependencies(t *testing.T) {
 		case vtxID0:
 			return nil, errUnknownVertex
 		default:
-			require.FailNow(errUnknownVertex.Error())
+			t.Fatal(errUnknownVertex)
 			return nil, errUnknownVertex
 		}
 	}
@@ -494,7 +493,7 @@ func TestBootstrapperTxDependencies(t *testing.T) {
 			vtx0.StatusV = choices.Processing
 			return vtx0, nil
 		default:
-			require.FailNow(errParsedUnknownVertex.Error())
+			t.Fatal(errParsedUnknownVertex)
 			return nil, errParsedUnknownVertex
 		}
 	}
@@ -585,7 +584,7 @@ func TestBootstrapperIncompleteAncestors(t *testing.T) {
 		case vtxID2:
 			return vtx2, nil
 		default:
-			require.FailNow(errUnknownVertex.Error())
+			t.Fatal(errUnknownVertex)
 			return nil, errUnknownVertex
 		}
 	}
@@ -600,7 +599,7 @@ func TestBootstrapperIncompleteAncestors(t *testing.T) {
 		case bytes.Equal(vtxBytes, vtxBytes2):
 			return vtx2, nil
 		default:
-			require.FailNow(errParsedUnknownVertex.Error())
+			t.Fatal(errParsedUnknownVertex)
 			return nil, errParsedUnknownVertex
 		}
 	}

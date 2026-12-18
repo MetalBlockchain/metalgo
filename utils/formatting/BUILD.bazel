@@ -8,7 +8,7 @@ go_library(
         "int_format.go",
         "prefixed_stringer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/formatting",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/formatting",
     visibility = ["//visibility:public"],
     deps = ["//utils/hashing"],
 )

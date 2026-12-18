@@ -8,7 +8,6 @@ import (
 	"net/http"
 
 	"github.com/MetalBlockchain/libevm/log"
-
 	"github.com/MetalBlockchain/metalgo/api"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/client"
 	"github.com/MetalBlockchain/metalgo/utils/profiler"

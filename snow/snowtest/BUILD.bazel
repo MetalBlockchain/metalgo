@@ -7,7 +7,7 @@ go_library(
         "decidable.go",
         "status.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/snowtest",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/snowtest",
     visibility = ["//visibility:public"],
     deps = [
         "//api/metrics",

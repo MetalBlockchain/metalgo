@@ -27,7 +27,7 @@ E2E_ARGS=("${@}")
 if ! [[ "${E2E_ARGS[*]}" =~ "--runtime=kube" && ! "${E2E_ARGS[*]}" =~ "--metalgo-path" ]]; then
   # Ensure an absolute path to avoid dependency on the working directory of script execution.
   AVALANCHEGO_PATH="$(realpath "${AVALANCHEGO_PATH:-./build/metalgo}")"
-  E2E_ARGS+=("--avalanchego-path=${AVALANCHEGO_PATH}")
+  E2E_ARGS+=("--metalgo-path=${AVALANCHEGO_PATH}")
 fi
 
 #################################

@@ -4,9 +4,8 @@
 package metrics
 
 import (
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 const txLabel = "tx"
@@ -170,6 +169,27 @@ func (m *txMetrics) IncreaseL1ValidatorBalanceTx(*txs.IncreaseL1ValidatorBalance
 func (m *txMetrics) DisableL1ValidatorTx(*txs.DisableL1ValidatorTx) error {
 	m.numTxs.With(prometheus.Labels{
 		txLabel: "disable_l1_validator",
+	}).Inc()
+	return nil
+}
+
+func (m *txMetrics) AddAutoRenewedValidatorTx(*txs.AddAutoRenewedValidatorTx) error {
+	m.numTxs.With(prometheus.Labels{
+		txLabel: "add_auto_renewed_validator",
+	}).Inc()
+	return nil
+}
+
+func (m *txMetrics) SetAutoRenewedValidatorConfigTx(*txs.SetAutoRenewedValidatorConfigTx) error {
+	m.numTxs.With(prometheus.Labels{
+		txLabel: "set_auto_renewed_validator_config",
+	}).Inc()
+	return nil
+}
+
+func (m *txMetrics) RewardAutoRenewedValidatorTx(*txs.RewardAutoRenewedValidatorTx) error {
+	m.numTxs.With(prometheus.Labels{
+		txLabel: "reward_auto_renewed_validator",
 	}).Inc()
 	return nil
 }

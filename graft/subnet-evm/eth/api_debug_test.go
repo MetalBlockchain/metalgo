@@ -34,13 +34,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/extstate"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/state"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/triedb"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/extstate"
 
 	"github.com/davecgh/go-spew/spew"
 	"github.com/holiman/uint256"

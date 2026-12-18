@@ -8,10 +8,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow/consensus/avalanche"
 	"github.com/MetalBlockchain/metalgo/snow/engine/avalanche/vertex"
+	"github.com/stretchr/testify/require"
 )
 
 var (
@@ -34,8 +33,8 @@ func (p *Parser) ParseVtx(ctx context.Context, b []byte) (avalanche.Vertex, erro
 	if p.ParseVtxF != nil {
 		return p.ParseVtxF(ctx, b)
 	}
-	if p.CantParseVtx && p.T != nil {
-		require.FailNow(p.T, errParse.Error())
+	if p.T != nil {
+		require.False(p.T, p.CantParseVtx, errParse)
 	}
 	return nil, errParse
 }

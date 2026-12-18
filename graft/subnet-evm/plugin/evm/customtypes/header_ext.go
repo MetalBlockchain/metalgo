@@ -10,7 +10,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/common/hexutil"
 	"github.com/MetalBlockchain/libevm/rlp"
-
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
 
 	ethtypes "github.com/MetalBlockchain/libevm/core/types"
@@ -118,6 +117,18 @@ func (h *HeaderExtra) PostCopy(dst *ethtypes.Header) {
 		cp.MinDelayExcess = &e
 	}
 	SetHeaderExtra(dst, cp)
+}
+
+func (h *HeaderExtra) PostRPCMarshal(_ *ethtypes.Header, m map[string]any) {
+	if h.BlockGasCost != nil {
+		m["blockGasCost"] = (*hexutil.Big)(h.BlockGasCost)
+	}
+	if h.TimeMilliseconds != nil {
+		m["timestampMilliseconds"] = hexutil.Uint64(*h.TimeMilliseconds)
+	}
+	if h.MinDelayExcess != nil {
+		m["minDelayExcess"] = hexutil.Uint64(*h.MinDelayExcess)
+	}
 }
 
 func (h *HeaderSerializable) updateFromEth(eth *ethtypes.Header) {

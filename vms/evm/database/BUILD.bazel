@@ -4,11 +4,11 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "database",
     srcs = ["database.go"],
-    importpath = "github.com/ava-labs/avalanchego/vms/evm/database",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/evm/database",
     visibility = ["//visibility:public"],
     deps = [
         "//database",
-        "@com_github_ava_labs_libevm//ethdb",
+        "@com_github_metalblockchain_libevm//ethdb",
     ],
 )
 
@@ -18,8 +18,8 @@ go_test(
     embed = [":database"],
     deps = [
         "//database/memdb",
-        "@com_github_ava_labs_libevm//ethdb",
-        "@com_github_ava_labs_libevm//ethdb/dbtest",
+        "@com_github_metalblockchain_libevm//ethdb",
+        "@com_github_metalblockchain_libevm//ethdb/dbtest",
         "@com_github_stretchr_testify//require",
     ],
 )

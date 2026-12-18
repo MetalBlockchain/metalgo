@@ -14,14 +14,13 @@ import (
 	"strings"
 	"time"
 
-	"go.uber.org/zap"
-	"k8s.io/apimachinery/pkg/types"
-	"k8s.io/client-go/kubernetes"
-
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet/flags"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/version"
+	"go.uber.org/zap"
+	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/client-go/kubernetes"
 
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -95,9 +94,14 @@ func setImageDetails(ctx context.Context, log logging.Logger, clientset *kuberne
 	return nil
 }
 
+// isDigestPinned returns whether the image includes a digest (e.g. `repo@sha256:...`)
+func isDigestPinned(image string) bool {
+	return strings.Contains(image, "@")
+}
+
 // getBaseImageName removes the tag from the image name
 func getBaseImageName(log logging.Logger, imageName string) (string, error) {
-	if strings.Contains(imageName, "@") {
+	if isDigestPinned(imageName) {
 		// Image name contains a digest, remove it
 		return strings.Split(imageName, "@")[0], nil
 	}
@@ -150,7 +154,7 @@ func getMasterImageDetails(
 			Containers: []corev1.Container{
 				{
 					Name:    containerName,
-					Command: []string{"./avalanchego"},
+					Command: []string{"./metalgo"},
 					Args:    []string{"--version-json"},
 					Image:   baseImageName + ":master",
 					// Ensure the latest image is always pulled for a tag other than `latest`

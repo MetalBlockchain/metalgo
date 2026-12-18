@@ -13,10 +13,8 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
-	"strings"
 	"sync"
 
-	"github.com/ava-labs/firewood-go-ethhash/ffi"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
@@ -25,18 +23,6 @@ import (
 	"github.com/MetalBlockchain/libevm/metrics"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/triedb"
-	"github.com/prometheus/client_golang/prometheus"
-
-	// Force-load precompiles to trigger registration
-	_ "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/registry"
-	// Force-load tracer engine to trigger registration
-	//
-	// We must import this package (not referenced elsewhere) so that the native "callTracer"
-	// is added to a map of client-accessible tracers. In geth, this is done
-	// inside of cmd/geth.
-	_ "github.com/MetalBlockchain/libevm/eth/tracers/js"
-	_ "github.com/MetalBlockchain/libevm/eth/tracers/native"
-
 	"github.com/MetalBlockchain/metalgo/cache/lru"
 	"github.com/MetalBlockchain/metalgo/cache/metercacher"
 	"github.com/MetalBlockchain/metalgo/codec"
@@ -83,7 +69,19 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp176"
 	"github.com/MetalBlockchain/metalgo/vms/evm/acp226"
 	"github.com/MetalBlockchain/metalgo/vms/evm/sync/customrawdb"
+	"github.com/ava-labs/firewood-go-ethhash/ffi"
+	"github.com/prometheus/client_golang/prometheus"
 
+	// Force-load tracer engines and precompiles to trigger registration.
+	//
+	// We must import this package (not referenced elsewhere) so that the native "callTracer"
+	// is added to a map of client-accessible tracers. In geth, this is done
+	// inside of cmd/geth.
+	_ "github.com/MetalBlockchain/libevm/eth/tracers/js"
+	_ "github.com/MetalBlockchain/libevm/eth/tracers/native"
+	_ "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/registry"
+
+	ethparams "github.com/MetalBlockchain/libevm/params"
 	corethlog "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/log"
 	warpcontract "github.com/MetalBlockchain/metalgo/graft/coreth/precompile/contracts/warp"
 	handlerstats "github.com/MetalBlockchain/metalgo/graft/evm/sync/handlers/stats"
@@ -92,7 +90,6 @@ import (
 	commonEng "github.com/MetalBlockchain/metalgo/snow/engine/common"
 	avalancheUtils "github.com/MetalBlockchain/metalgo/utils"
 	avalanchegoprometheus "github.com/MetalBlockchain/metalgo/vms/evm/metrics/prometheus"
-	ethparams "github.com/MetalBlockchain/libevm/params"
 )
 
 var (
@@ -115,6 +112,7 @@ const (
 	ethMetricsPrefix        = "eth"
 	sdkMetricsPrefix        = "sdk"
 	chainStateMetricsPrefix = "chain_state"
+	syncServerMetricsPrefix = "sync_server"
 )
 
 // Define the API endpoints for the VM
@@ -615,11 +613,16 @@ func (vm *VM) initializeStateSync(lastAcceptedHeight uint64) error {
 			return fmt.Errorf("expected a %T with %s scheme, got %T", tdb, customrawdb.FirewoodScheme, vm.eth.BlockChain().TrieDB().Backend())
 		}
 		n := vm.Network.P2PNetwork()
-		if err := n.AddHandler(p2p.FirewoodRangeProofHandlerID, syncer.NewGetRangeProofHandler(tdb.Firewood)); err != nil {
-			return fmt.Errorf("adding firewood range proof handler: %w", err)
+		syncServerMetrics := prometheus.NewRegistry()
+		if err := vm.ctx.Metrics.Register(syncServerMetricsPrefix, syncServerMetrics); err != nil {
+			return fmt.Errorf("registering sync server metrics: %w", err)
 		}
-		if err := n.AddHandler(p2p.FirewoodChangeProofHandlerID, syncer.NewGetChangeProofHandler(tdb.Firewood)); err != nil {
-			return fmt.Errorf("adding firewood change proof handler: %w", err)
+		proofHandler, err := syncer.NewGetProofHandler(tdb.Firewood, syncServerMetrics)
+		if err != nil {
+			return fmt.Errorf("creating firewood proof handler: %w", err)
+		}
+		if err := n.AddHandler(p2p.FirewoodProofHandlerID, proofHandler); err != nil {
+			return fmt.Errorf("adding firewood proof handler: %w", err)
 		}
 	default:
 		log.Warn("state sync is not supported for this scheme, no leaf handlers will be registered", "scheme", scheme)
@@ -642,35 +645,24 @@ func (vm *VM) initializeStateSync(lastAcceptedHeight uint64) error {
 
 	vm.Server = engine.NewServer(vm.blockChain, vm.extensionConfig.SyncSummaryProvider, vm.config.StateSyncCommitInterval)
 	stateSyncEnabled := vm.stateSyncEnabled(lastAcceptedHeight)
-	// parse nodeIDs from state sync IDs in vm config
-	var stateSyncIDs []ids.NodeID
-	if stateSyncEnabled && len(vm.config.StateSyncIDs) > 0 {
-		nodeIDs := strings.Split(vm.config.StateSyncIDs, ",")
-		stateSyncIDs = make([]ids.NodeID, len(nodeIDs))
-		for i, nodeIDString := range nodeIDs {
-			nodeID, err := ids.NodeIDFromString(nodeIDString)
-			if err != nil {
-				return fmt.Errorf("failed to parse %s as NodeID: %w", nodeIDString, err)
-			}
-			stateSyncIDs[i] = nodeID
-		}
-	}
 
 	// Initialize the state sync client
+	syncClient := client.New(
+		&client.Config{
+			Network:          vm.Network,
+			Codec:            vm.networkCodec,
+			Stats:            stats.NewClientSyncerStats(leafMetricsNames),
+			StateSyncNodeIDs: vm.config.StateSyncIDs.List(),
+			BlockParser:      vm,
+		},
+	)
+
 	vm.Client = engine.NewClient(&engine.ClientConfig{
-		StateSyncDone: vm.stateSyncDone,
-		Chain:         newChainContextAdapter(vm.eth),
-		State:         vm.State,
-		SnowCtx:       vm.ctx,
-		Client: client.New(
-			&client.Config{
-				Network:          vm.Network,
-				Codec:            vm.networkCodec,
-				Stats:            stats.NewClientSyncerStats(leafMetricsNames),
-				StateSyncNodeIDs: stateSyncIDs,
-				BlockParser:      vm,
-			},
-		),
+		StateSyncDone:       vm.stateSyncDone,
+		Chain:               newChainContextAdapter(vm.eth),
+		State:               vm.State,
+		SnowCtx:             vm.ctx,
+		Client:              syncClient,
 		Enabled:             stateSyncEnabled,
 		SkipResume:          vm.config.StateSyncSkipResume,
 		MinBlocks:           vm.config.StateSyncMinBlocks,
@@ -682,6 +674,7 @@ func (vm *VM) initializeStateSync(lastAcceptedHeight uint64) error {
 		Acceptor:            vm,
 		SyncSummaryProvider: vm.extensionConfig.SyncSummaryProvider,
 		Extender:            vm.extensionConfig.SyncExtender,
+		LeafFetcher:         client.NewLeafFetcher(syncClient, message.CorethLeafsRequestType, message.StateTrieNode),
 	})
 
 	// If StateSync is disabled, clear any ongoing summary so that we will not attempt to resume

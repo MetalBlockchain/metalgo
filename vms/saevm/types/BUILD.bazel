@@ -1,0 +1,19 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "types",
+    srcs = [
+        "dbconv.go",
+        "types.go",
+    ],
+    importpath = "github.com/MetalBlockchain/metalgo/vms/saevm/types",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//database",
+        "//vms/evm/database",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/rawdb",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//ethdb",
+    ],
+)

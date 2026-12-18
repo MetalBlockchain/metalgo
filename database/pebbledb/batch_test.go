@@ -6,10 +6,9 @@ package pebbledb
 import (
 	"testing"
 
+	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/require"
-
-	"github.com/MetalBlockchain/metalgo/utils/logging"
 )
 
 // Note: TestInterface tests other batch functionality.

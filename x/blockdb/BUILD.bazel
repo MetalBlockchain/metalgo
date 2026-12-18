@@ -8,8 +8,9 @@ go_library(
         "config.go",
         "database.go",
         "errors.go",
+        "lock.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/x/blockdb",
+    importpath = "github.com/MetalBlockchain/metalgo/x/blockdb",
     visibility = ["//visibility:public"],
     deps = [
         "//cache/lru",
@@ -30,6 +31,7 @@ go_test(
         "database_test.go",
         "datasplit_test.go",
         "helpers_test.go",
+        "lock_test.go",
         "readblock_test.go",
         "recovery_test.go",
         "writeblock_test.go",

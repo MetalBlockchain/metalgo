@@ -1,6 +1,11 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 load("//.bazel:defs.bzl", "graft_go_test")
 
+package(default_visibility = [
+    "//graft/coreth:__subpackages__",
+    "//graft/coreth:external_consumers",
+])
+
 go_library(
     name = "atomic",
     srcs = [
@@ -13,8 +18,7 @@ go_library(
         "status.go",
         "tx.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/plugin/evm/atomic",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/atomic",
     deps = [
         "//chains/atomic",
         "//codec",
@@ -36,9 +40,9 @@ go_library(
         "//vms/components/avax",
         "//vms/components/verify",
         "//vms/secp256k1fx",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//log",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//log",
     ],
 )
 

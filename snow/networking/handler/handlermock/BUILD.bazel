@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "handlermock",
     srcs = ["handler.go"],
-    importpath = "github.com/ava-labs/avalanchego/snow/networking/handler/handlermock",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/networking/handler/handlermock",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

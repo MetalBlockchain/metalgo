@@ -22,12 +22,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/prometheus/client_golang/prometheus/collectors"
-	"github.com/prometheus/client_golang/prometheus/promhttp"
-	"go.uber.org/zap"
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/api/admin"
 	"github.com/MetalBlockchain/metalgo/api/health"
 	"github.com/MetalBlockchain/metalgo/api/info"
@@ -82,11 +76,18 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/signer"
 	"github.com/MetalBlockchain/metalgo/vms/registry"
 	"github.com/MetalBlockchain/metalgo/vms/rpcchainvm/runtime"
+	"github.com/MetalBlockchain/metalgo/vms/transitionvm"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/collectors"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
+	"go.uber.org/zap"
+	"golang.org/x/exp/maps"
 
 	databasefactory "github.com/MetalBlockchain/metalgo/database/factory"
 	coreth "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/factory"
 	avmconfig "github.com/MetalBlockchain/metalgo/vms/avm/config"
 	platformconfig "github.com/MetalBlockchain/metalgo/vms/platformvm/config"
+	saevm "github.com/MetalBlockchain/metalgo/vms/saevm/cchain"
 )
 
 const (
@@ -327,7 +328,7 @@ type Node struct {
 	msgCreator message.Creator
 
 	// Manages network timeouts
-	timeoutManager timeout.Manager
+	timeoutManager *timeout.Manager
 
 	// Manages creation of blockchains and routing messages to them
 	chainManager chains.Manager
@@ -384,7 +385,7 @@ type Node struct {
 	MeterDBMetricsGatherer metrics.MultiGatherer
 
 	VMAliaser ids.Aliaser
-	VMManager vms.Manager
+	VMManager *vms.Manager
 
 	// VM endpoint registry
 	VMRegistry registry.VMRegistry
@@ -569,7 +570,7 @@ func (n *Node) initNetworking(reg prometheus.Registerer) error {
 
 	n.uptimeCalculator = uptime.NewLockedCalculator()
 
-	consensusRouter := n.chainRouter
+	var consensusRouter router.ExternalHandler = n.chainRouter
 	if !n.Config.SybilProtectionEnabled {
 		// Sybil protection is disabled so we don't have a txID that added us as
 		// a validator. Because each validator needs a txID associated with it,
@@ -589,10 +590,10 @@ func (n *Node) initNetworking(reg prometheus.Registerer) error {
 		}
 
 		consensusRouter = &insecureValidatorManager{
-			log:    n.Log,
-			Router: consensusRouter,
-			vdrs:   n.vdrs,
-			weight: n.Config.SybilProtectionDisabledWeight,
+			log:             n.Log,
+			ExternalHandler: consensusRouter,
+			vdrs:            n.vdrs,
+			weight:          n.Config.SybilProtectionDisabledWeight,
 		}
 	}
 
@@ -602,7 +603,7 @@ func (n *Node) initNetworking(reg prometheus.Registerer) error {
 
 	if requiredConns > 0 {
 		consensusRouter = &beaconManager{
-			Router:                  consensusRouter,
+			ExternalHandler:         consensusRouter,
 			beacons:                 n.bootstrappers,
 			requiredConns:           int64(requiredConns),
 			onSufficientlyConnected: n.onSufficientlyConnected,
@@ -615,6 +616,7 @@ func (n *Node) initNetworking(reg prometheus.Registerer) error {
 	n.Config.NetworkConfig.MyNodeID = n.ID
 	n.Config.NetworkConfig.MyIPPort = atomicIP
 	n.Config.NetworkConfig.NetworkID = n.Config.NetworkID
+	n.Config.NetworkConfig.UpgradeConfig = n.Config.UpgradeConfig
 	n.Config.NetworkConfig.Validators = n.vdrs
 	n.Config.NetworkConfig.Beacons = n.bootstrappers
 	n.Config.NetworkConfig.TLSConfig = tlsConfig
@@ -629,7 +631,7 @@ func (n *Node) initNetworking(reg prometheus.Registerer) error {
 
 	n.Net, err = network.NewNetwork(
 		&n.Config.NetworkConfig,
-		n.Config.UpgradeConfig.GraniteTime,
+		n.Config.UpgradeConfig.HeliconTime, // Must be updated for each network upgrade
 		n.msgCreator,
 		reg,
 		n.Log,
@@ -1212,6 +1214,7 @@ func (n *Node) initVMs() error {
 				MinDelegationFee:          n.Config.MinDelegationFee,
 				MinStakeDuration:          n.Config.MinStakeDuration,
 				MaxStakeDuration:          n.Config.MaxStakeDuration,
+				HeliconMinStakeDuration:   n.Config.HeliconMinStakeDuration,
 				RewardConfig:              n.Config.RewardConfig,
 				UpgradeConfig:             n.Config.UpgradeConfig,
 				UseCurrentHeight:          n.Config.UseCurrentHeight,
@@ -1224,7 +1227,27 @@ func (n *Node) initVMs() error {
 				CreateAssetTxFee: n.Config.CreateAssetTxFee,
 			},
 		}),
-		n.VMManager.RegisterFactory(context.TODO(), constants.EVMID, &coreth.Factory{}),
+		n.VMManager.RegisterFactory(context.TODO(), constants.EVMID, &transitionvm.Factory{
+			PreFactory:  &coreth.Factory{},
+			PostFactory: &saevm.Factory{},
+			// Transitioning starts briefly before the scheduled Helicon time.
+			//
+			// This allows all Coreth blocks to be executed using the
+			// Pre-Helicon rules and all SAE blocks to be executed using the
+			// Post-Helicon rules.
+			//
+			// Coreth enforces a minimum block time, so we must provide a
+			// sufficient window to guarantee that Coreth can build a block
+			// after the transition time but before the Helicon time. Otherwise,
+			// Coreth may accept a pre-transition block whose timestamp would
+			// force its child to execute with the Post-Helicon rules, which
+			// would cause the chain to halt. The C-Chain's minimum block time
+			// is around a second, so 10 seconds provides plenty of time to
+			// ensure this doesn't happen.
+			TransitionTime:  n.Config.UpgradeConfig.HeliconTime.Add(-10 * time.Second),
+			Now:             time.Now,
+			APIDrainTimeout: 15 * time.Second,
+		}),
 	)
 	if err != nil {
 		return err
@@ -1525,7 +1548,7 @@ func (n *Node) initHealthAPI() error {
 	// are expensive calls. This could be rewritten as an event based monitor to
 	// avoid expensive iteration.
 	var (
-		localUpgradeTime     = n.Config.UpgradeConfig.GraniteTime
+		localUpgradeTime     = n.Config.UpgradeConfig.HeliconTime // Must be updated for each network upgrade
 		localUpgradeTimeUnix = uint64(localUpgradeTime.Unix())
 		lastLogTime          time.Time
 	)

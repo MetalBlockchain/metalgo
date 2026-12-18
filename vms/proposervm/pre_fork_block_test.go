@@ -9,9 +9,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow"
@@ -24,6 +21,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/upgrade"
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 
 	statelessblock "github.com/MetalBlockchain/metalgo/vms/proposervm/block"
 )
@@ -312,7 +311,7 @@ func TestBlockVerify_BlocksBuiltOnPreForkGenesis(t *testing.T) {
 		case coreBlk.ID():
 			return coreBlk, nil
 		default:
-			require.FailNow("attempt to get unknown block")
+			t.Fatal("attempt to get unknown block")
 			return nil, nil
 		}
 	}
@@ -337,7 +336,7 @@ func TestBlockVerify_BlocksBuiltOnPreForkGenesis(t *testing.T) {
 		case secondCoreBlk.ID():
 			return secondCoreBlk, nil
 		default:
-			require.FailNow("attempt to get unknown block")
+			t.Fatal("attempt to get unknown block")
 			return nil, nil
 		}
 	}

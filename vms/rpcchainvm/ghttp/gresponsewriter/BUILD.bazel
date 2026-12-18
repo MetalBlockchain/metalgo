@@ -7,7 +7,7 @@ go_library(
         "writer_client.go",
         "writer_server.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/rpcchainvm/ghttp/gresponsewriter",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/rpcchainvm/ghttp/gresponsewriter",
     visibility = ["//visibility:public"],
     deps = [
         "//proto/pb/http/responsewriter",

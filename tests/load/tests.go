@@ -17,11 +17,10 @@ import (
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/params"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/tests"
 	"github.com/MetalBlockchain/metalgo/tests/load/contracts"
 	"github.com/MetalBlockchain/metalgo/utils/sampler"
+	"github.com/stretchr/testify/require"
 )
 
 var maxFeeCap = big.NewInt(300000000000)

@@ -7,7 +7,7 @@ go_library(
         "spend.go",
         "utxos.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/wallet/subnet/primary/common",
+    importpath = "github.com/MetalBlockchain/metalgo/wallet/subnet/primary/common",
     visibility = ["//visibility:public"],
     deps = [
         "//database",
@@ -15,7 +15,7 @@ go_library(
         "//utils/set",
         "//vms/components/avax",
         "//vms/secp256k1fx",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@org_golang_x_exp//maps",
     ],
 )

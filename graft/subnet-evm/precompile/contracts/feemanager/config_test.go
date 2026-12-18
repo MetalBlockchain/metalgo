@@ -8,14 +8,13 @@ import (
 	"testing"
 
 	"github.com/MetalBlockchain/libevm/common"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/commontype"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist/allowlisttest"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/feemanager"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompileconfig"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/precompiletest"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"go.uber.org/mock/gomock"
 )
 
 var validFeeConfig = commontype.FeeConfig{

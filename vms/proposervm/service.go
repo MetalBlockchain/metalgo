@@ -10,13 +10,12 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api"
 	"github.com/MetalBlockchain/metalgo/api/server"
 	"github.com/MetalBlockchain/metalgo/connectproto/pb/proposervm/proposervmconnect"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/acp181"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/block"
+	"go.uber.org/zap"
 
 	pb "github.com/MetalBlockchain/metalgo/connectproto/pb/proposervm"
 	avajson "github.com/MetalBlockchain/metalgo/utils/json"

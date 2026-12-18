@@ -1,5 +1,10 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 
+package(default_visibility = [
+    "//graft/subnet-evm:__subpackages__",
+    "//graft/subnet-evm:external_consumers",
+])
+
 go_library(
     name = "runner",
     srcs = [
@@ -7,8 +12,7 @@ go_library(
         "params.go",
         "runner.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/plugin/runner",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/runner",
     deps = [
         "//graft/subnet-evm/plugin/evm",
         "//utils/logging",

@@ -8,11 +8,10 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/consensus/avalanche"
 	"github.com/MetalBlockchain/metalgo/snow/engine/avalanche/vertex"
+	"github.com/stretchr/testify/require"
 )
 
 var (
@@ -35,8 +34,8 @@ func (b *Builder) BuildStopVtx(ctx context.Context, parentIDs []ids.ID) (avalanc
 	if b.BuildStopVtxF != nil {
 		return b.BuildStopVtxF(ctx, parentIDs)
 	}
-	if b.CantBuildVtx && b.T != nil {
-		require.FailNow(b.T, errBuild.Error())
+	if b.T != nil {
+		require.False(b.T, b.CantBuildVtx, errBuild)
 	}
 	return nil, errBuild
 }

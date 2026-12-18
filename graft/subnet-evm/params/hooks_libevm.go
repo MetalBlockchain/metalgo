@@ -13,7 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/libevm"
 	"github.com/MetalBlockchain/libevm/libevm/legacy"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params/extras"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/plugin/evm/customheader"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contract"
@@ -25,6 +24,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	evmprecompileconfig "github.com/MetalBlockchain/metalgo/graft/evm/precompileconfig"
 )
 
 // invalidateDelegateTime is the Unix timestamp for August 2nd, 2025, midnight Eastern Time
@@ -61,9 +61,32 @@ func (RulesExtra) CanExecuteTransaction(common.Address, *common.Address, libevm.
 	return nil
 }
 
+func (r RulesExtra) ShouldRefundGas() bool {
+	return !r.IsSubnetEVM
+}
+
 // MinimumGasConsumption is a no-op.
 func (RulesExtra) MinimumGasConsumption(x uint64) uint64 {
 	return (ethparams.NOOPHooks{}).MinimumGasConsumption(x)
+}
+
+// ShouldCreditBaseFeeToCoinbase is unused, as subnet-evm never calls libevm's
+// implementation of core for message or transaction execution.
+func (RulesExtra) ShouldCreditBaseFeeToCoinbase() bool {
+	return (ethparams.NOOPHooks{}).ShouldCreditBaseFeeToCoinbase()
+}
+
+// AccessListGas computes the intrinsic gas for an access list.
+// When predicaters exist, it calculates gas per-tuple, delegating to predicate
+// contracts for addresses that have them. Otherwise, it returns override=false
+// to use the default calculation.
+func (r RulesExtra) AccessListGas(accessList libevm.AccessList) (uint64, bool, error) {
+	rules := extras.Rules(r)
+	if !rules.PredicatersExist() {
+		return 0, false, nil
+	}
+	gas, err := evmprecompileconfig.AccessListGasWithPredicates(rules.AvalancheRules, rules.Predicaters, accessList)
+	return gas, true, err
 }
 
 var PrecompiledContractsGranite = map[common.Address]vm.PrecompiledContract{

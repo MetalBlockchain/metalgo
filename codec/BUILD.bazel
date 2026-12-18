@@ -9,7 +9,7 @@ go_library(
         "manager.go",
         "registry.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/codec",
+    importpath = "github.com/MetalBlockchain/metalgo/codec",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/units",

@@ -9,8 +9,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/vm"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/accounts/abi/bind"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
@@ -21,6 +19,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/txallowlist"
 	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/utilstest"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/stretchr/testify/require"
 
 	sim "github.com/MetalBlockchain/metalgo/graft/subnet-evm/ethclient/simulated"
 	allowlistbindings "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/allowlist/allowlisttest/bindings"

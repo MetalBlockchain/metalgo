@@ -77,7 +77,7 @@ if ! docker pull "${AVALANCHEGO_NODE_IMAGE}"; then
   # - Use a image name without a repository (i.e. without 'avaplatform/' prefix ) to build a
   #   local single-arch image that will not be pushed.
   # - Use a image name with a repository to build a multi-arch image that will be pushed.
-  AVALANCHEGO_LOCAL_IMAGE_NAME="${AVALANCHEGO_LOCAL_IMAGE_NAME:-avalanchego}"
+  AVALANCHEGO_LOCAL_IMAGE_NAME="${AVALANCHEGO_LOCAL_IMAGE_NAME:-metalgo}"
 
   if [[ -n "${BUILD_MULTI_ARCH}" && "${AVALANCHEGO_LOCAL_IMAGE_NAME}" != *"/"* ]]; then
     echo "ERROR: Multi-arch images must be pushed to a registry."

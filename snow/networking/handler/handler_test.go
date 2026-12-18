@@ -9,9 +9,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/message"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
@@ -28,6 +25,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/resource"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
 
 	p2ppb "github.com/MetalBlockchain/metalgo/proto/pb/p2p"
 	commontracker "github.com/MetalBlockchain/metalgo/snow/engine/common/tracker"
@@ -95,7 +94,7 @@ func TestHandlerDropsTimedOutMessages(t *testing.T) {
 		return ctx
 	}
 	bootstrapper.GetAcceptedFrontierF = func(context.Context, ids.NodeID, uint32) error {
-		require.FailNow("GetAcceptedFrontier message should have timed out")
+		t.Fatal("GetAcceptedFrontier message should have timed out")
 		return nil
 	}
 	bootstrapper.GetAcceptedF = func(context.Context, ids.NodeID, uint32, set.Set[ids.ID]) error {
@@ -144,7 +143,7 @@ func TestHandlerDropsTimedOutMessages(t *testing.T) {
 	defer ticker.Stop()
 	select {
 	case <-ticker.C:
-		require.FailNow("Calling engine function timed out")
+		t.Fatal("Calling engine function timed out")
 	case <-called:
 	}
 }
@@ -254,7 +253,7 @@ func TestHandlerClosesOnError(t *testing.T) {
 	ticker := time.NewTicker(time.Second)
 	select {
 	case <-ticker.C:
-		require.FailNow("Handler shutdown timed out before calling toClose")
+		t.Fatal("Handler shutdown timed out before calling toClose")
 	case <-closed:
 	}
 }
@@ -347,7 +346,7 @@ func TestHandlerDropsGossipDuringBootstrapping(t *testing.T) {
 	ticker := time.NewTicker(time.Second)
 	select {
 	case <-ticker.C:
-		require.FailNow("Handler shutdown timed out before calling toClose")
+		t.Fatal("Handler shutdown timed out before calling toClose")
 	case <-closed:
 	}
 }
@@ -442,7 +441,7 @@ func TestHandlerDispatchInternal(t *testing.T) {
 	case msg := <-notified:
 		require.Equal(common.PendingTxs, msg)
 	case <-time.After(time.Minute):
-		require.FailNow("Handler did not dispatch expected message")
+		t.Fatal("Handler did not dispatch expected message")
 	}
 }
 

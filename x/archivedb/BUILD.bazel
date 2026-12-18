@@ -10,7 +10,7 @@ go_library(
         "reader.go",
         "value.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/x/archivedb",
+    importpath = "github.com/MetalBlockchain/metalgo/x/archivedb",
     visibility = ["//visibility:public"],
     deps = [
         "//api/health",

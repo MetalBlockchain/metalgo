@@ -8,7 +8,7 @@ go_library(
         "averager.go",
         "namespace.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/metric",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/metric",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/wrappers",

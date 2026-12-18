@@ -10,10 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/maybe"
+	"github.com/stretchr/testify/require"
 )
 
 // Tests Insert and GetWork
@@ -307,4 +306,39 @@ func TestWorkHeapMergeInsertRandom(t *testing.T) {
 			require.Equal(newStartBytes, got.start.Value())
 		}
 	}
+}
+
+func TestWorkHeapStatus(t *testing.T) {
+	h := newWorkHeap()
+	id := ids.GenerateTestID()
+
+	h.MergeInsert(&workItem{
+		start:       maybe.Nothing[[]byte](),
+		end:         maybe.Some([]byte{128}),
+		priority:    lowPriority,
+		localRootID: id,
+	})
+	pct := h.KeyspacePercent(id)
+	require.InDelta(t, 50.0, pct, 0.0001)
+
+	h.MergeInsert(&workItem{
+		start:       maybe.Some([]byte{192}),
+		end:         maybe.Nothing[[]byte](),
+		priority:    lowPriority,
+		localRootID: id,
+	})
+	pct = h.KeyspacePercent(id)
+	require.InDelta(t, 75.0, pct, 0.0001)
+
+	otherID := ids.GenerateTestID()
+	h.MergeInsert(&workItem{
+		start:       maybe.Some([]byte{128}),
+		end:         maybe.Some([]byte{192}),
+		priority:    lowPriority,
+		localRootID: otherID,
+	})
+	pct = h.KeyspacePercent(id)
+	require.InDelta(t, 75.0, pct, 0.0001)
+	pct = h.KeyspacePercent(otherID)
+	require.InDelta(t, 25.0, pct, 0.0001)
 }

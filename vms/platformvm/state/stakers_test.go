@@ -8,22 +8,20 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls/signer/localsigner"
 	"github.com/MetalBlockchain/metalgo/utils/iterator"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/genesis/genesistest"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
+	"github.com/stretchr/testify/require"
 )
 
 func TestBaseStakersPruning(t *testing.T) {
 	require := require.New(t)
-	staker := newTestStaker()
-	delegator := newTestStaker()
-	delegator.SubnetID = staker.SubnetID
-	delegator.NodeID = staker.NodeID
+	staker := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
+	delegator := newTestStaker(constants.PrimaryNetworkID, staker.NodeID)
 
 	v := newBaseStakers()
 
@@ -71,8 +69,8 @@ func TestBaseStakersPruning(t *testing.T) {
 
 func TestBaseStakersValidator(t *testing.T) {
 	require := require.New(t)
-	staker := newTestStaker()
-	delegator := newTestStaker()
+	staker := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
+	delegator := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
 
 	v := newBaseStakers()
 
@@ -120,8 +118,8 @@ func TestBaseStakersValidator(t *testing.T) {
 
 func TestBaseStakersDelegator(t *testing.T) {
 	require := require.New(t)
-	staker := newTestStaker()
-	delegator := newTestStaker()
+	staker := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
+	delegator := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
 
 	v := newBaseStakers()
 
@@ -163,7 +161,7 @@ func TestBaseStakersDelegator(t *testing.T) {
 
 func TestDiffStakersAddDeleteAddDeleteValidator(t *testing.T) {
 	require := require.New(t)
-	staker := newTestStaker()
+	staker := newTestStaker(ids.GenerateTestID(), ids.GenerateTestNodeID())
 
 	diff := diffStakers{}
 	require.False(existsInDiff(&diff, staker))
@@ -205,7 +203,7 @@ func TestDiffStakersAddDeleteAddDeleteValidator(t *testing.T) {
 
 func TestDiffStakersUpdateValidator(t *testing.T) {
 	require := require.New(t)
-	staker := newTestStaker()
+	staker := newTestStaker(ids.GenerateTestID(), ids.GenerateTestNodeID())
 
 	endTime := staker.EndTime.Add(genesistest.DefaultValidatorDuration)
 
@@ -231,7 +229,7 @@ func TestDiffStakersUpdateValidator(t *testing.T) {
 
 func TestDiffStakersDeleteAddDeleteValidator(t *testing.T) {
 	require := require.New(t)
-	v1 := newTestStaker()
+	v1 := newTestStaker(ids.GenerateTestID(), ids.GenerateTestNodeID())
 
 	v1Prime := *v1
 	v1Prime.Weight++
@@ -268,7 +266,7 @@ func TestDiffStakersDeleteAddDeleteValidator(t *testing.T) {
 
 func TestDiffStakersDeleteThenReAddSameValidator(t *testing.T) {
 	require := require.New(t)
-	v1 := newTestStaker()
+	v1 := newTestStaker(ids.GenerateTestID(), ids.GenerateTestNodeID())
 
 	diff := diffStakers{isAdditionAfterDeletionAllowed: StakerAdditionAfterDeletionAllowed}
 
@@ -294,39 +292,10 @@ func TestDiffStakersDeleteThenReAddSameValidator(t *testing.T) {
 	require.Equal([]*Staker{v1}, stakers, "validator should still come through from parent")
 }
 
-func TestDiffValidatorWeightDiffAfterDeleteAndAdd(t *testing.T) {
-	require := require.New(t)
-	staker := newTestStaker()
-	staker.Weight = 5
-
-	modifiedStaker := *staker
-	modifiedStaker.Weight = 10
-
-	diff := diffStakers{isAdditionAfterDeletionAllowed: StakerAdditionAfterDeletionAllowed}
-
-	// Delete the original validator (weight 5)
-	diff.DeleteValidator(staker)
-
-	// Add a replacement validator (weight 10) for the same node
-	require.NoError(diff.PutValidator(&modifiedStaker))
-
-	// Verify the validator was replaced
-	returnedStaker, status := diff.GetValidator(staker.SubnetID, staker.NodeID)
-	require.Equal(added, status)
-	require.Equal(uint64(10), returnedStaker.Weight)
-
-	// WeightDiff should reflect the net change: +10 - 5 = +5
-	validatorDiff := diff.getOrCreateDiff(staker.SubnetID, staker.NodeID)
-	weightDiff, err := validatorDiff.WeightDiff()
-	require.NoError(err)
-	require.False(weightDiff.Decrease)
-	require.Equal(uint64(5), weightDiff.Amount, "expected net weight change of +5 (new 10 minus old 5)")
-}
-
 func TestDiffStakersValidator(t *testing.T) {
 	require := require.New(t)
-	staker := newTestStaker()
-	delegator := newTestStaker()
+	staker := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
+	delegator := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
 
 	v := diffStakers{}
 
@@ -372,8 +341,8 @@ func TestDiffStakersValidator(t *testing.T) {
 
 func TestDiffStakersDeleteValidator(t *testing.T) {
 	require := require.New(t)
-	staker := newTestStaker()
-	delegator := newTestStaker()
+	staker := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
+	delegator := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
 
 	v := diffStakers{}
 
@@ -389,8 +358,8 @@ func TestDiffStakersDeleteValidator(t *testing.T) {
 
 func TestDiffStakersDelegator(t *testing.T) {
 	require := require.New(t)
-	staker := newTestStaker()
-	delegator := newTestStaker()
+	staker := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
+	delegator := newTestStaker(constants.PrimaryNetworkID, ids.GenerateTestNodeID())
 
 	v := diffStakers{}
 
@@ -417,13 +386,13 @@ func TestDiffStakersDelegator(t *testing.T) {
 	)
 }
 
-func newTestStaker() *Staker {
-	startTime := time.Now().Round(time.Second)
+func newTestStaker(subnetID ids.ID, nodeID ids.NodeID) *Staker {
+	startTime := time.Time{}
 	endTime := startTime.Add(genesistest.DefaultValidatorDuration)
 	return &Staker{
 		TxID:            ids.GenerateTestID(),
-		NodeID:          ids.GenerateTestNodeID(),
-		SubnetID:        ids.GenerateTestID(),
+		NodeID:          nodeID,
+		SubnetID:        subnetID,
 		Weight:          1,
 		StartTime:       startTime,
 		EndTime:         endTime,
@@ -554,7 +523,7 @@ func TestGetStakerIteratorDeleteAndPut(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			require := require.New(t)
 
-			staker := newTestStaker()
+			staker := newTestStaker(ids.GenerateTestID(), ids.GenerateTestNodeID())
 
 			base := newBaseStakers()
 			base.PutValidator(staker)

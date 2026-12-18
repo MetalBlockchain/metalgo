@@ -12,10 +12,9 @@ import (
 	"os"
 
 	"github.com/MetalBlockchain/libevm/log"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 )
 
 type Metrics struct {

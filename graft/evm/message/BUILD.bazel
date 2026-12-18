@@ -16,7 +16,7 @@ go_library(
         "subnet_evm_leafs_request.go",
         "syncable.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/evm/message",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/evm/message",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",
@@ -25,9 +25,9 @@ go_library(
         "//snow/engine/snowman/block",
         "//utils/units",
         "//utils/wrappers",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//crypto",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//crypto",
     ],
 )
 
@@ -44,7 +44,7 @@ graft_go_test(
         "//codec",
         "//graft/evm/message/messagetest",
         "//snow/engine/snowman/block",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@com_github_stretchr_testify//require",
     ],
 )

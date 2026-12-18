@@ -9,10 +9,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/message"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
@@ -31,12 +27,16 @@ import (
 	"github.com/MetalBlockchain/metalgo/tests"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/MetalBlockchain/metalgo/utils/logging/loggingtest"
 	"github.com/MetalBlockchain/metalgo/utils/math/meter"
 	"github.com/MetalBlockchain/metalgo/utils/resource"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/utils/timer"
 	"github.com/MetalBlockchain/metalgo/utils/timer/mockable"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 
 	p2ppb "github.com/MetalBlockchain/metalgo/proto/pb/p2p"
 	commontracker "github.com/MetalBlockchain/metalgo/snow/engine/common/tracker"
@@ -188,7 +188,7 @@ func TestShutdown(t *testing.T) {
 
 	select {
 	case <-ctx.Done():
-		require.FailNow("Handler shutdown was not called or timed out after 250ms during chainRouter shutdown")
+		t.Fatal("Handler shutdown was not called or timed out after 250ms during chainRouter shutdown")
 	case <-shutdownCalled:
 	}
 
@@ -207,7 +207,7 @@ func TestConnectedAfterShutdownErrorLogRegression(t *testing.T) {
 	chainRouter := ChainRouter{}
 	require.NoError(chainRouter.Initialize(
 		ids.EmptyNodeID,
-		logging.NoWarn{}, // If an error log is emitted, the test will fail
+		loggingtest.New(t, logging.Warn),
 		nil,
 		time.Second,
 		set.Set[ids.ID]{},
@@ -459,7 +459,7 @@ func TestShutdownTimesOut(t *testing.T) {
 
 	select {
 	case <-bootstrapFinished:
-		require.FailNow("Shutdown should have finished in one millisecond before timing out instead of waiting for engine to finish shutting down.")
+		t.Fatal("Shutdown should have finished in one millisecond before timing out instead of waiting for engine to finish shutting down.")
 	case <-shutdownFinished:
 	}
 }
@@ -1609,7 +1609,7 @@ func TestBenchedPeerEarlyFailureThenTimeoutOrResponse(t *testing.T) {
 
 				select {
 				case <-unwantedCall:
-					require.FailNow("unexpected duplicate failure message")
+					t.Fatal("unexpected duplicate failure message")
 				case <-time.After(50 * time.Millisecond):
 				}
 			}

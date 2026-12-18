@@ -11,14 +11,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/snow/validators"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 var (
@@ -35,7 +34,7 @@ var (
 // ConnectionHandler handles peer connection events
 type ConnectionHandler interface {
 	// Connected is called when we connect to nodeID
-	Connected(nodeID ids.NodeID)
+	Connected(nodeID ids.NodeID, ver *version.Application)
 	// Disconnected is called when we disconnect from nodeID
 	Disconnected(nodeID ids.NodeID)
 }
@@ -107,9 +106,9 @@ func (n *Network) AppGossip(ctx context.Context, nodeID ids.NodeID, msg []byte) 
 	return n.router.AppGossip(ctx, nodeID, msg)
 }
 
-func (n *Network) Connected(_ context.Context, nodeID ids.NodeID, _ *version.Application) error {
+func (n *Network) Connected(_ context.Context, nodeID ids.NodeID, ver *version.Application) error {
 	for _, c := range n.connectionHandlers {
-		c.Connected(nodeID)
+		c.Connected(nodeID, ver)
 	}
 
 	return nil
@@ -146,7 +145,7 @@ type Peers struct {
 	set  set.SampleableSet[ids.NodeID]
 }
 
-func (p *Peers) Connected(nodeID ids.NodeID) {
+func (p *Peers) Connected(nodeID ids.NodeID, _ *version.Application) {
 	p.lock.Lock()
 	defer p.lock.Unlock()
 

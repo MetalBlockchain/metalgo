@@ -6,9 +6,8 @@ package genesis
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils/constants"
+	"github.com/stretchr/testify/require"
 )
 
 func TestSampleBootstrappers(t *testing.T) {

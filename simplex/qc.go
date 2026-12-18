@@ -10,11 +10,10 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/ava-labs/simplex"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/ava-labs/simplex"
 )
 
 var (
@@ -197,6 +196,24 @@ func (a *SignatureAggregator) Aggregate(signatures []simplex.Signature) (simplex
 		signers:  signers,
 		sig:      aggregatedSig,
 	}, nil
+}
+
+// IsQuorum checks if the provided nodes are a quorum of the membership set.
+// For now, this is calculated using one node = one vote, but in the future we can adjust
+// this calculation to cross reference validator weights if we want to support PoS.
+func (a *SignatureAggregator) IsQuorum(nodes []simplex.NodeID) bool {
+	uniqueNodes := set.NewSet[ids.NodeID](len(nodes))
+	for _, node := range nodes {
+		nodeID := ids.NodeID(node)
+		if _, exists := a.verifier.nodeID2PK[nodeID]; !exists {
+			return false
+		}
+		uniqueNodes.Add(nodeID)
+	}
+
+	quorumSize := simplex.Quorum(len(a.verifier.nodeID2PK))
+
+	return len(uniqueNodes) >= quorumSize
 }
 
 func (d *QCDeserializer) signersFromBytes(signerBytes []byte) ([]ids.NodeID, error) {

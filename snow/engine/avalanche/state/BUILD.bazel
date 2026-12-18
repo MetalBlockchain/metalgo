@@ -9,7 +9,7 @@ go_library(
         "state.go",
         "unique_vertex.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/avalanche/state",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/avalanche/state",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

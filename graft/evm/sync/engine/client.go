@@ -13,7 +13,6 @@ import (
 	"github.com/MetalBlockchain/libevm/ethdb"
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/params"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/merkle/firewood/syncer"
@@ -23,6 +22,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/evm/message"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/code"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/evmstate"
+	"github.com/MetalBlockchain/metalgo/graft/evm/sync/leaf"
 	"github.com/MetalBlockchain/metalgo/graft/evm/sync/types"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
@@ -30,9 +30,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow/engine/snowman/block"
 	"github.com/MetalBlockchain/metalgo/vms/components/chain"
 
+	ethtypes "github.com/MetalBlockchain/libevm/core/types"
 	blocksync "github.com/MetalBlockchain/metalgo/graft/evm/sync/block"
 	syncclient "github.com/MetalBlockchain/metalgo/graft/evm/sync/client"
-	ethtypes "github.com/MetalBlockchain/libevm/core/types"
 )
 
 // BlocksToFetch is the number of the block parents the state syncs to.
@@ -121,15 +121,16 @@ type ClientConfig struct {
 	Enabled            bool
 	SkipResume         bool
 
-	// LeafsRequestType specifies the wire format for leafs requests.
-	// Must be set explicitly by the caller.
-	LeafsRequestType message.LeafsRequestType
+	// LeafFetcher is the transport the state syncer reads leaves over. Required,
+	// so the caller names its wire protocol rather than inheriting a default.
+	LeafFetcher leaf.Fetcher
 }
 
 type client struct {
 	config           *ClientConfig
 	resumableSummary message.Syncable
 	cancel           context.CancelFunc
+	codeQueue        *code.Queue
 	wg               sync.WaitGroup
 	err              error
 }
@@ -286,6 +287,9 @@ func (c *client) Shutdown() error {
 	if c.cancel != nil {
 		c.cancel()
 	}
+	if c.codeQueue != nil {
+		c.codeQueue.Shutdown()
+	}
 	c.wg.Wait() // wait for the background goroutine to exit
 	return nil
 }
@@ -390,10 +394,11 @@ func (c *client) newSyncerRegistry(summary message.Syncable) (*SyncerRegistry, e
 		return nil, fmt.Errorf("failed to create block syncer: %w", err)
 	}
 
-	codeQueue, err := code.NewQueue(c.config.ChainDB, c.config.StateSyncDone)
+	codeQueue, err := code.NewQueue(c.config.ChainDB)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create code queue: %w", err)
 	}
+	c.codeQueue = codeQueue
 
 	codeSyncer, err := code.NewSyncer(c.config.Client, c.config.ChainDB, codeQueue.CodeHashes())
 	if err != nil {
@@ -415,18 +420,17 @@ func (c *client) newSyncerRegistry(summary message.Syncable) (*SyncerRegistry, e
 			tdb.Firewood,
 			summary.GetBlockRoot(),
 			codeQueue,
-			c.config.Client.AddClient(p2p.FirewoodRangeProofHandlerID),
-			c.config.Client.AddClient(p2p.FirewoodChangeProofHandlerID),
+			c.config.Client.AddClient(p2p.FirewoodProofHandlerID),
 		)
 		if err != nil {
 			return nil, fmt.Errorf("failed to create firewood syncer: %w", err)
 		}
 	} else {
 		stateSyncer, err = evmstate.NewSyncer(
-			c.config.Client, c.config.ChainDB,
+			c.config.SnowCtx.Log,
+			c.config.LeafFetcher, c.config.ChainDB,
 			summary.GetBlockRoot(),
 			codeQueue, c.config.RequestSize,
-			c.config.LeafsRequestType,
 		)
 		if err != nil {
 			return nil, fmt.Errorf("failed to create EVM state syncer: %w", err)

@@ -10,12 +10,6 @@ import (
 	"slices"
 	"time"
 
-	"github.com/onsi/ginkgo/v2"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-	"google.golang.org/protobuf/proto"
-
 	"github.com/MetalBlockchain/metalgo/api/info"
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/ids"
@@ -40,6 +34,11 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp/payload"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm"
 	"github.com/MetalBlockchain/metalgo/vms/secp256k1fx"
+	"github.com/onsi/ginkgo/v2"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
+	"google.golang.org/protobuf/proto"
 
 	p2pmessage "github.com/MetalBlockchain/metalgo/message"
 	p2psdk "github.com/MetalBlockchain/metalgo/network/p2p"

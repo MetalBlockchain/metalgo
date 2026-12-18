@@ -7,7 +7,7 @@ go_library(
         "client.go",
         "service.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/api/info",
+    importpath = "github.com/MetalBlockchain/metalgo/api/info",
     visibility = ["//visibility:public"],
     deps = [
         "//chains",
@@ -46,8 +46,7 @@ go_test(
         "//ids",
         "//utils/logging",
         "//utils/rpc",
-        "//vms/vmsmock",
+        "//vms",
         "@com_github_stretchr_testify//require",
-        "@org_uber_go_mock//gomock",
     ],
 )

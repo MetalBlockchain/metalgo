@@ -9,7 +9,7 @@ go_library(
         "keys.go",
         "viper.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/config",
+    importpath = "github.com/MetalBlockchain/metalgo/config",
     visibility = ["//visibility:public"],
     deps = [
         "//api/server",
@@ -62,10 +62,12 @@ go_test(
     deps = [
         "//chains",
         "//config/node",
+        "//genesis",
         "//ids",
         "//snow/consensus/simplex",
         "//snow/consensus/snowball",
         "//subnets",
+        "//utils",
         "//utils/constants",
         "@com_github_spf13_pflag//:pflag",
         "@com_github_spf13_viper//:viper",

@@ -12,8 +12,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/metalgo/upgrade"
 
-	avalancheutils "github.com/MetalBlockchain/metalgo/utils"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	avalancheutils "github.com/MetalBlockchain/metalgo/utils"
 )
 
 var (

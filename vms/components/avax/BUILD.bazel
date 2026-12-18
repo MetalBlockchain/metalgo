@@ -18,7 +18,7 @@ go_library(
         "utxo_id.go",
         "utxo_state.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/components/avax",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/components/avax",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

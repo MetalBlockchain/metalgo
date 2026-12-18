@@ -8,10 +8,9 @@ import (
 	"encoding/json"
 	"slices"
 
-	"golang.org/x/exp/maps"
-
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"golang.org/x/exp/maps"
 
 	avajson "github.com/MetalBlockchain/metalgo/utils/json"
 )
@@ -28,6 +27,15 @@ type Set[T comparable] map[T]struct{}
 func Of[T comparable](elts ...T) Set[T] {
 	s := NewSet[T](len(elts))
 	s.Add(elts...)
+	return s
+}
+
+// UnionOf returns a new Set that is the union of the provided sets.
+func UnionOf[T comparable](sets ...Set[T]) Set[T] {
+	var s Set[T]
+	for _, set := range sets {
+		s.Union(set)
+	}
 	return s
 }
 

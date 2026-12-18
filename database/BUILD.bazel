@@ -11,7 +11,7 @@ go_library(
         "helpers.go",
         "iterator.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/database",
+    importpath = "github.com/MetalBlockchain/metalgo/database",
     visibility = ["//visibility:public"],
     deps = [
         "//api/health",

@@ -1,5 +1,10 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 
+package(default_visibility = [
+    "//graft/coreth:__subpackages__",
+    "//graft/coreth:external_consumers",
+])
+
 go_library(
     name = "ethclient",
     srcs = [
@@ -7,17 +12,16 @@ go_library(
         "ethclient_ext.go",
         "signer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/ethclient",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/ethclient",
     deps = [
         "//graft/coreth/accounts/abi/bind",
         "//graft/coreth/interfaces",
         "//graft/coreth/plugin/evm/customtypes",
         "//graft/coreth/precompile/registry",
         "//graft/evm/rpc",
-        "@com_github_ava_labs_libevm//:libevm",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//common/hexutil",
-        "@com_github_ava_labs_libevm//core/types",
+        "@com_github_metalblockchain_libevm//:libevm",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//common/hexutil",
+        "@com_github_metalblockchain_libevm//core/types",
     ],
 )

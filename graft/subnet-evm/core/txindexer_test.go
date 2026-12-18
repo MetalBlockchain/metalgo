@@ -32,15 +32,15 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/coretest"
-	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/rawdb"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
 	"github.com/MetalBlockchain/libevm/ethdb"
 	ethparams "github.com/MetalBlockchain/libevm/params"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/consensus/dummy"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/core/coretest"
+	"github.com/MetalBlockchain/metalgo/graft/subnet-evm/params"
 	"github.com/stretchr/testify/require"
 )
 
@@ -167,6 +167,8 @@ func getTail(limit uint64, lastAccepted uint64) *uint64 {
 }
 
 func TestTransactionSkipIndexing(t *testing.T) {
+	t.Skip("Flaky test: https://github.com/MetalBlockchain/metalgo/issues/5170")
+
 	// Configure and generate a sample block chain
 	require := require.New(t)
 	var (

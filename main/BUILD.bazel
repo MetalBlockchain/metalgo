@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
 go_library(
     name = "main_lib",
     srcs = ["main.go"],
-    importpath = "github.com/ava-labs/avalanchego/main",
+    importpath = "github.com/MetalBlockchain/metalgo/main",
     visibility = ["//visibility:private"],
     deps = [
         "//app",
@@ -18,6 +18,14 @@ go_library(
 go_binary(
     name = "main",
     embed = [":main_lib"],
+    gotags = [
+        # Allow packages to expose `cmp.Options` for comparing their types in
+        # tests only by constraining the files with: //go:build !nocmpopts
+        # If any identifiers leak then the binary won't build.
+        "nocmpopts",
+        "prod",
+    ],
+    pgoprofile = "default.pgo",
     visibility = ["//visibility:public"],
     x_defs = {
         # keep

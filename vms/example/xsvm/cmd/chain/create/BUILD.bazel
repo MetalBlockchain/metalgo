@@ -6,7 +6,7 @@ go_library(
         "cmd.go",
         "flags.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/example/xsvm/cmd/chain/create",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/chain/create",
     visibility = ["//visibility:public"],
     deps = [
         "//genesis",

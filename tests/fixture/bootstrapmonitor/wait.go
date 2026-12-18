@@ -13,12 +13,11 @@ import (
 	"strings"
 	"time"
 
-	"go.uber.org/zap"
-	"k8s.io/apimachinery/pkg/util/wait"
-
 	"github.com/MetalBlockchain/metalgo/config"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"go.uber.org/zap"
+	"k8s.io/apimachinery/pkg/util/wait"
 
 	corev1 "k8s.io/api/core/v1"
 )
@@ -144,7 +143,7 @@ func WaitForCompletion(
 	}
 
 	// Avoid exiting immediately to avoid container restart before the pod is recreated with the new image
-	time.Sleep(5 * time.Minute)
+	time.Sleep(reapTimeout)
 	return nil
 }
 

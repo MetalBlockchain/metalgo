@@ -9,10 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
+	"github.com/stretchr/testify/require"
 )
 
 var _ Resolver = (*mockResolver)(nil)
@@ -84,12 +83,12 @@ func TestNewUpdater(t *testing.T) {
 	select {
 	case <-updater.rootCtx.Done():
 	case <-ctx.Done():
-		require.FailNow("timeout waiting for root context cancellation")
+		t.Fatal("timeout waiting for root context cancellation")
 	}
 	select {
 	case _, open := <-updater.doneChan:
 		require.False(open)
 	case <-ctx.Done():
-		require.FailNow("timeout waiting for doneChan to close")
+		t.Fatal("timeout waiting for doneChan to close")
 	}
 }

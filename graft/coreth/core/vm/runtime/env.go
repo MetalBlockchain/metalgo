@@ -28,8 +28,8 @@
 package runtime
 
 import (
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 	"github.com/MetalBlockchain/libevm/core/vm"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
 )
 
 func NewEnv(cfg *Config) *vm.EVM {

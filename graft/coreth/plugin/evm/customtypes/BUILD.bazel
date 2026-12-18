@@ -1,6 +1,11 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 load("//.bazel:defs.bzl", "graft_go_test")
 
+package(default_visibility = [
+    "//graft/coreth:__subpackages__",
+    "//graft/coreth:external_consumers",
+])
+
 go_library(
     name = "customtypes",
     srcs = [
@@ -12,16 +17,16 @@ go_library(
         "libevm.go",
         "state_account_ext.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/plugin/evm/customtypes",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes",
     deps = [
         "//vms/evm/acp226",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//common/hexutil",
-        "@com_github_ava_labs_libevm//core/state",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//libevm",
-        "@com_github_ava_labs_libevm//rlp",
+        "//vms/saevm/cchain/dynamic",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//common/hexutil",
+        "@com_github_metalblockchain_libevm//core/state",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//libevm",
+        "@com_github_metalblockchain_libevm//rlp",
     ],
 )
 
@@ -40,14 +45,15 @@ graft_go_test(
         "//graft/coreth/params",
         "//utils",
         "//vms/evm/acp226",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//common/math",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//crypto",
-        "@com_github_ava_labs_libevm//rlp",
+        "//vms/saevm/cchain/dynamic",
         "@com_github_google_go_cmp//cmp",
         "@com_github_google_go_cmp//cmp/cmpopts",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//common/math",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//crypto",
+        "@com_github_metalblockchain_libevm//rlp",
         "@com_github_stretchr_testify//require",
     ],
 )

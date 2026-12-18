@@ -11,15 +11,14 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-	"golang.org/x/exp/maps"
-	"golang.org/x/sync/errgroup"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/databasemock"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/units"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
+	"golang.org/x/exp/maps"
+	"golang.org/x/sync/errgroup"
 )
 
 // TestsBasic is a list of all basic database tests that require only

@@ -4,19 +4,20 @@
 package app
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"os/signal"
 	"sync"
 	"syscall"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/node"
 	"github.com/MetalBlockchain/metalgo/utils"
+	"github.com/MetalBlockchain/metalgo/utils/constants"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/perms"
 	"github.com/MetalBlockchain/metalgo/utils/ulimit"
+	"go.uber.org/zap"
 
 	nodeconfig "github.com/MetalBlockchain/metalgo/config/node"
 )
@@ -45,6 +46,10 @@ type App interface {
 }
 
 func New(config nodeconfig.Config) (App, error) {
+	if err := validateNetwork(config.NetworkID); err != nil {
+		return nil, err
+	}
+
 	// Set the data directory permissions to be read write.
 	if err := perms.ChmodR(config.DatabaseConfig.Path, true, perms.ReadWriteExecute); err != nil {
 		return nil, fmt.Errorf("failed to restrict the permissions of the database directory with: %w", err)
@@ -83,6 +88,15 @@ func New(config nodeconfig.Config) (App, error) {
 		log:        log,
 		logFactory: logFactory,
 	}, nil
+}
+
+var errMainnetDisabled = errors.New("this build cannot start on Metal mainnet")
+
+func validateNetwork(networkID uint32) error {
+	if networkID == constants.MainnetID {
+		return errMainnetDisabled
+	}
+	return nil
 }
 
 func Run(app App) int {

@@ -9,15 +9,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/snow/engine/common"
 	"github.com/MetalBlockchain/metalgo/snow/engine/enginetest"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
 )
 
 func NewSelfClient(t *testing.T, ctx context.Context, nodeID ids.NodeID, handler p2p.Handler) *p2p.Client {
@@ -131,7 +130,7 @@ func NewClientWithPeers(
 
 	peerSampler := p2p.PeerSampler{Peers: &p2p.Peers{}}
 	for nodeID := range peers {
-		peerSampler.Peers.Connected(nodeID)
+		peerSampler.Peers.Connected(nodeID, nil)
 	}
 
 	return peerNetworks[clientNodeID].NewClient(0, peerSampler)

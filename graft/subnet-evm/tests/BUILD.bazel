@@ -1,5 +1,10 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 
+package(default_visibility = [
+    "//graft/subnet-evm:__subpackages__",
+    "//graft/subnet-evm:external_consumers",
+])
+
 go_library(
     name = "tests",
     srcs = [
@@ -7,8 +12,7 @@ go_library(
         "state_test_util.go",
     ],
     embedsrcs = ["genesis.json"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/tests",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/tests",
     deps = [
         "//graft/evm/core/state/snapshot",
         "//graft/evm/firewood",
@@ -16,12 +20,12 @@ go_library(
         "//graft/evm/triedb/pathdb",
         "//graft/subnet-evm/core/extstate",
         "//vms/evm/sync/customrawdb",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/rawdb",
-        "@com_github_ava_labs_libevm//core/state",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//ethdb",
-        "@com_github_ava_labs_libevm//triedb",
         "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/rawdb",
+        "@com_github_metalblockchain_libevm//core/state",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//ethdb",
+        "@com_github_metalblockchain_libevm//triedb",
     ],
 )

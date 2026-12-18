@@ -1,6 +1,11 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 load("//.bazel:defs.bzl", "graft_go_test")
 
+package(default_visibility = [
+    "//graft/coreth:__subpackages__",
+    "//graft/coreth:external_consumers",
+])
+
 go_library(
     name = "gasprice",
     srcs = [
@@ -8,8 +13,7 @@ go_library(
         "feehistory.go",
         "gasprice.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/coreth/eth/gasprice",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/coreth/eth/gasprice",
     deps = [
         "//graft/coreth/core",
         "//graft/coreth/params",
@@ -17,12 +21,12 @@ go_library(
         "//graft/evm/rpc",
         "//utils/timer/mockable",
         "//vms/evm/acp176",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//common/lru",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//event",
-        "@com_github_ava_labs_libevm//log",
         "@com_github_hashicorp_golang_lru//:golang-lru",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//common/lru",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//event",
+        "@com_github_metalblockchain_libevm//log",
         "@org_golang_x_exp//slices",
     ],
 )
@@ -42,13 +46,13 @@ graft_go_test(
         "//graft/coreth/plugin/evm/customtypes",
         "//graft/coreth/plugin/evm/upgrade/ap4",
         "//graft/evm/rpc",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/rawdb",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//core/vm",
-        "@com_github_ava_labs_libevm//crypto",
-        "@com_github_ava_labs_libevm//event",
-        "@com_github_ava_labs_libevm//params",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/rawdb",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//core/vm",
+        "@com_github_metalblockchain_libevm//crypto",
+        "@com_github_metalblockchain_libevm//event",
+        "@com_github_metalblockchain_libevm//params",
         "@com_github_stretchr_testify//require",
     ],
 )

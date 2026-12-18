@@ -7,7 +7,7 @@ go_library(
         "manager.go",
         "metrics.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/networking/timeout",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/networking/timeout",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",
@@ -24,7 +24,6 @@ go_test(
     srcs = [
         "main_test.go",
         "manager_test.go",
-        "mocks_generate_test.go",
     ],
     embed = [":timeout"],
     deps = [

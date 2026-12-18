@@ -7,7 +7,7 @@ go_library(
         "hashable.go",
         "ring.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/utils/hashing/consistent",
+    importpath = "github.com/MetalBlockchain/metalgo/utils/hashing/consistent",
     visibility = ["//visibility:public"],
     deps = [
         "//utils/hashing",

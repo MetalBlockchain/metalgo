@@ -16,11 +16,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/google/uuid"
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/api/metrics"
 	"github.com/MetalBlockchain/metalgo/database/leveldb"
 	"github.com/MetalBlockchain/metalgo/database/meterdb"
@@ -35,6 +30,10 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/perms"
 	"github.com/MetalBlockchain/metalgo/utils/profiler"
 	"github.com/MetalBlockchain/metalgo/utils/timer"
+	"github.com/google/uuid"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 )
 
 var (
@@ -65,6 +64,10 @@ var (
 		defaultConfigKey: `{}`,
 		"archive": `{
 			"pruning-enabled": false
+		}`,
+		"pathdb": `{
+			"state-scheme": "path",
+			"state-sync-enabled": false
 		}`,
 		"firewood": `{
 			"state-scheme": "firewood",

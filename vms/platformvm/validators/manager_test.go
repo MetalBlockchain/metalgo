@@ -9,8 +9,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/validators"
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
@@ -24,6 +22,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/metrics"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/state"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/state/statetest"
+	"github.com/stretchr/testify/require"
 
 	. "github.com/MetalBlockchain/metalgo/vms/platformvm/validators"
 )
@@ -98,7 +97,7 @@ func TestGetValidatorSet_AfterEtna(t *testing.T) {
 		s.AddStatelessBlock(blk)
 		s.SetLastAccepted(blk.ID())
 
-		s.DeleteCurrentValidator(subnetStaker)
+		require.NoError(s.DeleteCurrentValidator(subnetStaker))
 
 		require.NoError(s.Commit())
 	}
@@ -199,7 +198,7 @@ func TestGetWarpValidatorSets(t *testing.T) {
 			require.NoError(s.PutCurrentValidator(v))
 		}
 		for _, v := range removedStakers {
-			s.DeleteCurrentValidator(v)
+			require.NoError(s.DeleteCurrentValidator(v))
 		}
 		require.NoError(s.Commit())
 	}

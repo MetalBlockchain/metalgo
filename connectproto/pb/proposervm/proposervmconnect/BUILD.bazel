@@ -3,7 +3,7 @@ load("@io_bazel_rules_go//go:def.bzl", "go_library")
 go_library(
     name = "proposervmconnect",
     srcs = ["service.connect.go"],
-    importpath = "github.com/ava-labs/avalanchego/connectproto/pb/proposervm/proposervmconnect",
+    importpath = "github.com/MetalBlockchain/metalgo/connectproto/pb/proposervm/proposervmconnect",
     visibility = ["//visibility:public"],
     deps = [
         "//connectproto/pb/proposervm",

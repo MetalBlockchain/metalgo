@@ -18,13 +18,12 @@ import (
 	"syscall"
 	"time"
 
-	"go.uber.org/zap"
-	"k8s.io/apimachinery/pkg/util/wait"
-
 	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/perms"
 	"github.com/MetalBlockchain/metalgo/utils/rpc"
+	"go.uber.org/zap"
+	"k8s.io/apimachinery/pkg/util/wait"
 )
 
 const (
@@ -163,7 +162,7 @@ func startPrometheus(ctx context.Context, log logging.Logger) error {
 	cmdName := prometheusCmd
 
 	args := fmt.Sprintf(
-		"--config.file=%s.yaml --web.listen-address=%s --agent --storage.agent.path=./data",
+		"--config.file=%s.yaml --web.listen-address=%s --agent --storage.agent.path=./data --enable-feature=native-histograms",
 		cmdName,
 		prometheusListenAddress,
 	)
@@ -199,6 +198,7 @@ remote_write:
     basic_auth:
       username: "%s"
       password: "%s"
+    send_native_histograms: true
 `, prometheusScrapeInterval, serviceDiscoveryDir, collectorConfig.url, collectorConfig.username, collectorConfig.password)
 
 	err = startCollector(ctx, log, cmdName, args, config)

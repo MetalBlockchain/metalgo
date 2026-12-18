@@ -1,0 +1,19 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "cmputils",
+    srcs = [
+        "cmputils.go",
+        "types.go",
+    ],
+    importpath = "github.com/MetalBlockchain/metalgo/vms/saevm/cmputils",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_google_go_cmp//cmp",
+        "@com_github_google_go_cmp//cmp/cmpopts",
+        "@com_github_metalblockchain_libevm//common/hexutil",
+        "@com_github_metalblockchain_libevm//core/state",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//trie",
+    ],
+)

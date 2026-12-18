@@ -12,7 +12,7 @@ go_library(
         "ops.go",
         "outbound_msg_builder.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/message",
+    importpath = "github.com/MetalBlockchain/metalgo/message",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",

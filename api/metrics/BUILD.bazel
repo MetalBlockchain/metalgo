@@ -9,7 +9,7 @@ go_library(
         "multi_gatherer.go",
         "prefix_gatherer.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/api/metrics",
+    importpath = "github.com/MetalBlockchain/metalgo/api/metrics",
     visibility = ["//visibility:public"],
     deps = [
         "//utils",

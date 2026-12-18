@@ -1,6 +1,11 @@
 load("@io_bazel_rules_go//go:def.bzl", "go_library")
 load("//.bazel:defs.bzl", "graft_go_test")
 
+package(default_visibility = [
+    "//graft/subnet-evm:__subpackages__",
+    "//graft/subnet-evm:external_consumers",
+])
+
 go_library(
     name = "warp",
     srcs = [
@@ -10,8 +15,7 @@ go_library(
         "module.go",
     ],
     embedsrcs = ["IWarpMessenger.abi"],
-    importpath = "github.com/ava-labs/avalanchego/graft/subnet-evm/precompile/contracts/warp",
-    visibility = ["//visibility:public"],
+    importpath = "github.com/MetalBlockchain/metalgo/graft/subnet-evm/precompile/contracts/warp",
     deps = [
         "//graft/subnet-evm/precompile/contract",
         "//graft/subnet-evm/precompile/modules",
@@ -20,12 +24,12 @@ go_library(
         "//vms/evm/predicate",
         "//vms/platformvm/warp",
         "//vms/platformvm/warp/payload",
-        "@com_github_ava_labs_libevm//accounts/abi",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//common/math",
-        "@com_github_ava_labs_libevm//core/types",
-        "@com_github_ava_labs_libevm//core/vm",
-        "@com_github_ava_labs_libevm//log",
+        "@com_github_metalblockchain_libevm//accounts/abi",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//common/math",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//core/vm",
+        "@com_github_metalblockchain_libevm//log",
     ],
 )
 
@@ -61,8 +65,8 @@ graft_go_test(
         "//vms/evm/predicate",
         "//vms/platformvm/warp",
         "//vms/platformvm/warp/payload",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//core/vm",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/vm",
         "@com_github_stretchr_testify//require",
         "@org_uber_go_mock//gomock",
     ],

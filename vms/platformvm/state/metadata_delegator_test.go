@@ -6,12 +6,11 @@ package state
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/codec"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/wrappers"
+	"github.com/stretchr/testify/require"
 )
 
 func TestParseDelegatorMetadata(t *testing.T) {
@@ -53,7 +52,7 @@ func TestParseDelegatorMetadata(t *testing.T) {
 			name: "invalid codec version",
 			bytes: []byte{
 				// codec version
-				0x00, 0x02,
+				0x00, 0x03,
 				// potential reward
 				0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x7b,
 				// staker start time

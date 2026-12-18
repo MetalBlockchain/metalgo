@@ -10,10 +10,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-	"google.golang.org/protobuf/proto"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/p2p"
 	"github.com/MetalBlockchain/metalgo/proto/pb/sdk"
@@ -24,6 +20,9 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/utils/units"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/proto"
 )
 
 type tx ids.ID
@@ -638,7 +637,7 @@ func TestPushGossiper(t *testing.T) {
 					} else {
 						select {
 						case <-sender.SentAppGossip:
-							require.FailNow("unexpectedly sent gossip message")
+							t.Fatal("unexpectedly sent gossip message")
 						default:
 						}
 					}

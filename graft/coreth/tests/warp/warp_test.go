@@ -16,10 +16,6 @@ import (
 	"github.com/MetalBlockchain/libevm/common"
 	"github.com/MetalBlockchain/libevm/core/types"
 	"github.com/MetalBlockchain/libevm/crypto"
-	"github.com/stretchr/testify/require"
-
-	_ "embed"
-
 	"github.com/MetalBlockchain/metalgo/api/info"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/accounts/abi/bind"
 	"github.com/MetalBlockchain/metalgo/graft/coreth/cmd/simulator/key"
@@ -38,10 +34,13 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/evm/predicate"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/api"
+	"github.com/stretchr/testify/require"
 
+	_ "embed"
+
+	ethereum "github.com/MetalBlockchain/libevm"
 	warpBackend "github.com/MetalBlockchain/metalgo/graft/coreth/warp"
 	avalancheWarp "github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
-	ethereum "github.com/MetalBlockchain/libevm"
 	ginkgo "github.com/onsi/ginkgo/v2"
 )
 

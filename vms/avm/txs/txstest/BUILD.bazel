@@ -7,7 +7,7 @@ go_library(
         "context.go",
         "utxos.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/avm/txs/txstest",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/avm/txs/txstest",
     visibility = ["//visibility:public"],
     deps = [
         "//chains/atomic",

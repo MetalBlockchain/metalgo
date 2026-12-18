@@ -4,7 +4,7 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "versiondb",
     srcs = ["db.go"],
-    importpath = "github.com/ava-labs/avalanchego/database/versiondb",
+    importpath = "github.com/MetalBlockchain/metalgo/database/versiondb",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

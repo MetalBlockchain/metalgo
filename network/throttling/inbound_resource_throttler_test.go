@@ -8,16 +8,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/networking/tracker"
 	"github.com/MetalBlockchain/metalgo/snow/networking/tracker/trackermock"
 	"github.com/MetalBlockchain/metalgo/utils/math/meter"
 	"github.com/MetalBlockchain/metalgo/utils/resource"
 	"github.com/MetalBlockchain/metalgo/utils/timer/mockable"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 )
 
 func TestNewSystemThrottler(t *testing.T) {
@@ -99,7 +98,7 @@ func TestSystemThrottler(t *testing.T) {
 	// and avoid flakiness. If the min re-check freq isn't honored,
 	// we'll wait [timeUntilAtDiskTarget].
 	case <-time.After(5 * maxRecheckDelay):
-		require.FailNow("should have returned after about [maxRecheckDelay]")
+		t.Fatal("should have returned after about [maxRecheckDelay]")
 	case <-onAcquire:
 	}
 
@@ -122,7 +121,7 @@ func TestSystemThrottler(t *testing.T) {
 	// and avoid flakiness. If the min re-check freq isn't honored,
 	// we'll wait [timeUntilAtDiskTarget].
 	case <-time.After(5 * maxRecheckDelay):
-		require.FailNow("should have returned after about [maxRecheckDelay]")
+		t.Fatal("should have returned after about [maxRecheckDelay]")
 	case <-onAcquire:
 	}
 }
@@ -161,6 +160,6 @@ func TestSystemThrottlerContextCancel(t *testing.T) {
 	case <-onAcquire:
 	case <-time.After(maxRecheckDelay / 2):
 		// Make sure Acquire returns well before the second check (i.e. "immediately")
-		require.Fail("should have returned immediately")
+		t.Fatal("should have returned immediately")
 	}
 }

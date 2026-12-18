@@ -6,12 +6,11 @@ package extras
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/graft/evm/utils"
 	"github.com/MetalBlockchain/metalgo/upgrade"
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
 	"github.com/MetalBlockchain/metalgo/utils/constants"
+	"github.com/stretchr/testify/require"
 
 	avalancheutils "github.com/MetalBlockchain/metalgo/utils"
 )

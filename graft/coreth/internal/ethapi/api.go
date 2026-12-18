@@ -36,13 +36,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/eth/gasestimator"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
-	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
-	"github.com/MetalBlockchain/metalgo/graft/evm/firewood"
-	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/MetalBlockchain/libevm/accounts"
 	"github.com/MetalBlockchain/libevm/accounts/keystore"
 	"github.com/MetalBlockchain/libevm/accounts/scwallet"
@@ -57,6 +50,13 @@ import (
 	"github.com/MetalBlockchain/libevm/log"
 	"github.com/MetalBlockchain/libevm/rlp"
 	"github.com/MetalBlockchain/libevm/trie"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/consensus"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/core"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/eth/gasestimator"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/params"
+	"github.com/MetalBlockchain/metalgo/graft/coreth/plugin/evm/customtypes"
+	"github.com/MetalBlockchain/metalgo/graft/evm/firewood"
+	"github.com/MetalBlockchain/metalgo/graft/evm/rpc"
 	"github.com/davecgh/go-spew/spew"
 	"github.com/holiman/uint256"
 	"github.com/tyler-smith/go-bip39"
@@ -1281,6 +1281,24 @@ func RPCMarshalHeader(head *types.Header) map[string]interface{} {
 	}
 	if headExtra.MinDelayExcess != nil {
 		result["minDelayExcess"] = hexutil.Uint64(*headExtra.MinDelayExcess)
+	}
+	if headExtra.TargetExponent != nil {
+		result["targetExponent"] = hexutil.Uint64(*headExtra.TargetExponent)
+	}
+	if headExtra.MinPriceExponent != nil {
+		result["minPriceExponent"] = hexutil.Uint64(*headExtra.MinPriceExponent)
+	}
+	if headExtra.SettledHeight != nil {
+		result["settledHeight"] = hexutil.Uint64(*headExtra.SettledHeight)
+	}
+	if headExtra.SettledGasUnix != nil {
+		result["settledGasUnix"] = hexutil.Uint64(*headExtra.SettledGasUnix)
+	}
+	if headExtra.SettledGasNumerator != nil {
+		result["settledGasNumerator"] = hexutil.Uint64(*headExtra.SettledGasNumerator)
+	}
+	if headExtra.SettledExcess != nil {
+		result["settledExcess"] = hexutil.Uint64(*headExtra.SettledExcess)
 	}
 	return result
 }

@@ -9,9 +9,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow"
@@ -21,6 +18,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow/snowtest"
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/block"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
 )
 
 var _ snowman.OracleBlock = (*TestOptionsBlock)(nil)
@@ -486,11 +485,11 @@ func TestOptionTimestampValidity(t *testing.T) {
 	require.NoError(statefulBlock.Accept(t.Context()))
 
 	coreVM.GetBlockF = func(context.Context, ids.ID) (snowman.Block, error) {
-		require.FailNow("called GetBlock when unable to handle the error")
+		t.Fatal("called GetBlock when unable to handle the error")
 		return nil, nil
 	}
 	coreVM.ParseBlockF = func(context.Context, []byte) (snowman.Block, error) {
-		require.FailNow("called ParseBlock when unable to handle the error")
+		t.Fatal("called ParseBlock when unable to handle the error")
 		return nil, nil
 	}
 
@@ -578,11 +577,11 @@ func TestOptionTimestampValidity(t *testing.T) {
 	require.LessOrEqual(statefulOptionBlock.Height(), proVM.lastAcceptedHeight)
 
 	coreVM.GetBlockF = func(context.Context, ids.ID) (snowman.Block, error) {
-		require.FailNow("called GetBlock when unable to handle the error")
+		t.Fatal("called GetBlock when unable to handle the error")
 		return nil, nil
 	}
 	coreVM.ParseBlockF = func(context.Context, []byte) (snowman.Block, error) {
-		require.FailNow("called ParseBlock when unable to handle the error")
+		t.Fatal("called ParseBlock when unable to handle the error")
 		return nil, nil
 	}
 

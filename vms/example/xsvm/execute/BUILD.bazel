@@ -8,7 +8,7 @@ go_library(
         "genesis.go",
         "tx.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/example/xsvm/execute",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/example/xsvm/execute",
     visibility = ["//visibility:public"],
     deps = [
         "//database",

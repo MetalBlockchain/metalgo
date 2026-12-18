@@ -8,9 +8,6 @@ import (
 	"context"
 	"testing"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/database"
 	"github.com/MetalBlockchain/metalgo/database/memdb"
 	"github.com/MetalBlockchain/metalgo/database/prefixdb"
@@ -25,6 +22,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/snow/snowtest"
 	"github.com/MetalBlockchain/metalgo/upgrade/upgradetest"
 	"github.com/MetalBlockchain/metalgo/vms/proposervm/summary"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/stretchr/testify/require"
 
 	statelessblock "github.com/MetalBlockchain/metalgo/vms/proposervm/block"
 )
@@ -662,7 +661,7 @@ func TestStateSummaryAcceptOlderBlockSkipStateSync(t *testing.T) {
 		case bytes.Equal(b, innerBlk2.BytesV):
 			return innerBlk2, nil
 		default:
-			require.FailNow("unexpected parse block")
+			t.Fatal("unexpected parse block")
 			// Unreachable, but required to satisfy the compiler
 			// since we use FailNow instead of panic
 			return nil, nil

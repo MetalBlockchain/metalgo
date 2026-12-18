@@ -1,0 +1,17 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "escrow",
+    testonly = True,
+    srcs = ["escrow.go"],
+    importpath = "github.com/MetalBlockchain/metalgo/vms/saevm/saetest/escrow",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_holiman_uint256//:uint256",
+        "@com_github_metalblockchain_libevm//accounts/abi",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//core/types",
+        "@com_github_metalblockchain_libevm//crypto",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -8,7 +8,7 @@ go_library(
         "context.go",
         "with_options.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/wallet/chain/p/builder",
+    importpath = "github.com/MetalBlockchain/metalgo/wallet/chain/p/builder",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",
@@ -28,6 +28,7 @@ go_library(
         "//vms/platformvm/txs",
         "//vms/platformvm/txs/fee",
         "//vms/secp256k1fx",
+        "//vms/types",
         "//wallet/subnet/primary/common",
     ],
 )

@@ -6,10 +6,9 @@ package tree
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
-
 	"github.com/MetalBlockchain/metalgo/snow/consensus/snowman/snowmantest"
 	"github.com/MetalBlockchain/metalgo/snow/snowtest"
+	"github.com/stretchr/testify/require"
 )
 
 func TestAcceptSingleBlock(t *testing.T) {

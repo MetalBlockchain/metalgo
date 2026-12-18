@@ -24,7 +24,7 @@ go_library(
         "genesis_mainnet.json",
         "validators.json",
     ],
-    importpath = "github.com/ava-labs/avalanchego/genesis",
+    importpath = "github.com/MetalBlockchain/metalgo/genesis",
     visibility = ["//visibility:public"],
     deps = [
         "//ids",
@@ -72,7 +72,7 @@ go_test(
         "//utils/hashing",
         "//utils/perms",
         "//vms/platformvm/genesis",
-        "@com_github_ava_labs_libevm//core",
+        "@com_github_metalblockchain_libevm//core",
         "@com_github_stretchr_testify//require",
     ],
 )

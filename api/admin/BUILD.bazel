@@ -8,7 +8,7 @@ go_library(
         "key_value_reader.go",
         "service.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/api/admin",
+    importpath = "github.com/MetalBlockchain/metalgo/api/admin",
     visibility = ["//visibility:public"],
     deps = [
         "//api",
@@ -48,8 +48,8 @@ go_test(
         "//utils/formatting",
         "//utils/logging",
         "//utils/rpc",
+        "//vms",
         "//vms/registry/registrymock",
-        "//vms/vmsmock",
         "@com_github_stretchr_testify//require",
         "@org_uber_go_mock//gomock",
     ],

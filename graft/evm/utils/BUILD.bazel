@@ -5,18 +5,17 @@ go_library(
     name = "utils",
     srcs = [
         "address_range.go",
-        "bounded_workers.go",
         "bytes.go",
         "denomination.go",
         "metered_cache.go",
         "numbers.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/graft/evm/utils",
+    importpath = "github.com/MetalBlockchain/metalgo/graft/evm/utils",
     visibility = ["//visibility:public"],
     deps = [
         "//utils",
-        "@com_github_ava_labs_libevm//common",
-        "@com_github_ava_labs_libevm//metrics",
+        "@com_github_metalblockchain_libevm//common",
+        "@com_github_metalblockchain_libevm//metrics",
         "@com_github_victoriametrics_fastcache//:fastcache",
     ],
 )
@@ -30,7 +29,7 @@ graft_go_test(
     embed = [":utils"],
     deps = [
         "//utils",
-        "@com_github_ava_labs_libevm//common",
+        "@com_github_metalblockchain_libevm//common",
         "@com_github_stretchr_testify//require",
     ],
 )

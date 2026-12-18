@@ -11,7 +11,7 @@ go_library(
         "option.go",
         "parse.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/vms/proposervm/block",
+    importpath = "github.com/MetalBlockchain/metalgo/vms/proposervm/block",
     visibility = ["//visibility:public"],
     deps = [
         "//codec",

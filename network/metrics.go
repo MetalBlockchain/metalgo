@@ -8,11 +8,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/network/peer"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/prometheus/client_golang/prometheus"
 )
 
 type metrics struct {
@@ -147,7 +146,7 @@ func newMetrics(
 	return m, err
 }
 
-func (m *metrics) markConnected(peer peer.Peer) {
+func (m *metrics) markConnected(peer *peer.Peer) {
 	m.numPeers.Inc()
 	m.connected.Inc()
 
@@ -166,7 +165,7 @@ func (m *metrics) markConnected(peer peer.Peer) {
 	m.peerConnectedStartTimesSum += now
 }
 
-func (m *metrics) markDisconnected(peer peer.Peer) {
+func (m *metrics) markDisconnected(peer *peer.Peer) {
 	m.numPeers.Dec()
 	m.disconnected.Inc()
 

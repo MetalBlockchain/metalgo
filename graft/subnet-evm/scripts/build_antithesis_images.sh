@@ -51,7 +51,7 @@ pushd "${AVALANCHE_PATH}" && ./scripts/build.sh && popd
 echo "Generating compose configuration"
 gen_antithesis_compose_config "${IMAGE_TAG}" "${SUBNET_EVM_PATH}/tests/antithesis/gencomposeconfig" \
                               "${SUBNET_EVM_PATH}/build/antithesis" \
-                              "AVALANCHEGO_PATH=${AVALANCHE_PATH}/build/avalanchego \
+                              "AVALANCHEGO_PATH=${AVALANCHE_PATH}/build/metalgo \
                               AVAGO_PLUGIN_DIR=${DEFAULT_PLUGIN_DIR}"
 
 # Build antithesis images with repo root as context (where graft/ lives)

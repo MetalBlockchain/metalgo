@@ -9,7 +9,7 @@ go_library(
         "parser.go",
         "state.go",
     ],
-    importpath = "github.com/ava-labs/avalanchego/snow/engine/avalanche/bootstrap/queue",
+    importpath = "github.com/MetalBlockchain/metalgo/snow/engine/avalanche/bootstrap/queue",
     visibility = ["//visibility:public"],
     deps = [
         "//cache",

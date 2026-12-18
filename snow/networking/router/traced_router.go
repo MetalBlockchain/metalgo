@@ -7,9 +7,6 @@ import (
 	"context"
 	"time"
 
-	"github.com/prometheus/client_golang/prometheus"
-	"go.opentelemetry.io/otel/attribute"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/message"
 	"github.com/MetalBlockchain/metalgo/proto/pb/p2p"
@@ -19,6 +16,8 @@ import (
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/set"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/prometheus/client_golang/prometheus"
+	"go.opentelemetry.io/otel/attribute"
 
 	oteltrace "go.opentelemetry.io/otel/trace"
 )
@@ -40,7 +39,7 @@ func Trace(router Router, tracer trace.Tracer) Router {
 func (r *tracedRouter) Initialize(
 	nodeID ids.NodeID,
 	log logging.Logger,
-	timeoutManager timeout.Manager,
+	timeoutManager *timeout.Manager,
 	closeTimeout time.Duration,
 	criticalChains set.Set[ids.ID],
 	sybilProtectionEnabled bool,

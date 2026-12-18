@@ -12,21 +12,20 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/spf13/cobra"
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/tests"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/stacktrace"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet/flags"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/version"
+	"github.com/spf13/cobra"
+	"go.uber.org/zap"
 )
 
 const (
 	cliVersion = "0.0.1"
 
-	// Need a longer timeout to account for time required to deploy nginx ingress controller and chaos mesh
+	// Allow time to deploy Traefik and Chaos Mesh.
 	startKindClusterTimeout = 5 * time.Minute
 )
 

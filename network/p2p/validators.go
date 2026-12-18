@@ -11,14 +11,14 @@ import (
 	"sync"
 	"time"
 
-	"go.uber.org/zap"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/snow/validators"
 	"github.com/MetalBlockchain/metalgo/utils"
 	"github.com/MetalBlockchain/metalgo/utils/logging"
 	"github.com/MetalBlockchain/metalgo/utils/sampler"
 	"github.com/MetalBlockchain/metalgo/utils/set"
+	"github.com/MetalBlockchain/metalgo/version"
+	"go.uber.org/zap"
 )
 
 var (
@@ -214,7 +214,7 @@ func (v *Validators) Len(ctx context.Context) int {
 	return v.connectedValidators.Len()
 }
 
-func (v *Validators) Connected(nodeID ids.NodeID) {
+func (v *Validators) Connected(nodeID ids.NodeID, _ *version.Application) {
 	v.lock.Lock()
 	defer v.lock.Unlock()
 

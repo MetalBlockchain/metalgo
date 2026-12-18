@@ -8,14 +8,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/stretchr/testify/require"
-	"go.uber.org/mock/gomock"
-
 	"github.com/MetalBlockchain/metalgo/ids"
 	"github.com/MetalBlockchain/metalgo/utils/crypto/bls/signer/localsigner"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/signer"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/signer/signermock"
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/txs"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/mock/gomock"
 )
 
 var errCustom = errors.New("custom")
@@ -141,7 +140,7 @@ func TestNewCurrentStaker(t *testing.T) {
 	startTime := stakerTx.StartTime().Add(2 * time.Hour)
 	potentialReward := uint64(12345)
 
-	staker, err := NewCurrentStaker(txID, stakerTx, startTime, potentialReward)
+	staker, err := NewCurrentStaker(txID, stakerTx, startTime, stakerTx.EndTime(), stakerTx.Weight(), potentialReward)
 	require.NoError(err)
 	publicKey, isNil, err := stakerTx.PublicKey()
 	require.NoError(err)
@@ -164,7 +163,7 @@ func TestNewCurrentStaker(t *testing.T) {
 	signer.EXPECT().Verify().Return(errCustom)
 	stakerTx.Signer = signer
 
-	_, err = NewCurrentStaker(txID, stakerTx, startTime, potentialReward)
+	_, err = NewCurrentStaker(txID, stakerTx, startTime, stakerTx.EndTime(), stakerTx.Weight(), potentialReward)
 	require.ErrorIs(err, errCustom)
 }
 
