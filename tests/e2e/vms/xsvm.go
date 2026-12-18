@@ -4,6 +4,7 @@
 package vms
 
 import (
+	"context"
 	"fmt"
 	"time"
 
@@ -17,6 +18,7 @@ import (
 	"github.com/MetalBlockchain/metalgo/connectproto/pb/xsvm"
 	"github.com/MetalBlockchain/metalgo/connectproto/pb/xsvm/xsvmconnect"
 	"github.com/MetalBlockchain/metalgo/ids"
+	"github.com/MetalBlockchain/metalgo/snow/validators"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/e2e"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/subnet"
 	"github.com/MetalBlockchain/metalgo/tests/fixture/tmpnet"
@@ -26,9 +28,32 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/export"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/importtx"
 	"github.com/MetalBlockchain/metalgo/vms/example/xsvm/cmd/issue/transfer"
+	"github.com/MetalBlockchain/metalgo/vms/platformvm"
+	platformapi "github.com/MetalBlockchain/metalgo/vms/platformvm/api"
+	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
 )
 
-const pollingInterval = 50 * time.Millisecond
+const (
+	pollingInterval = 50 * time.Millisecond
+
+	// warpQuorumNum and warpQuorumDen define the stake fraction that must sign
+	// an aggregated message. They match the default warp quorum.
+	warpQuorumNum = 67
+	warpQuorumDen = 100
+)
+
+// pChainValidatorState adapts the P-Chain client to [warp.ValidatorState].
+type pChainValidatorState struct {
+	client *platformvm.Client
+}
+
+func (s *pChainValidatorState) GetValidatorSet(
+	ctx context.Context,
+	height uint64,
+	subnetID ids.ID,
+) (map[ids.NodeID]*validators.GetValidatorOutput, error) {
+	return s.client.GetValidatorsAt(ctx, subnetID, platformapi.Height(height))
+}
 
 var (
 	subnetAName = "xsvm-a"
@@ -182,6 +207,74 @@ var _ = ginkgo.Describe("[XSVM]", ginkgo.Label("xsvm"), func() {
 		require.Equal(units.Schmeckle, destinationBalance)
 
 		_ = e2e.CheckBootstrapIsPossible(tc, network)
+	})
+
+	ginkgo.It("should aggregate warp signatures from the subnet's validators", func() {
+		network := e2e.GetEnv(tc).GetNetwork()
+
+		sourceSubnet := network.GetSubnet(subnetAName)
+		require.NotNil(sourceSubnet)
+		sourceChain := sourceSubnet.Chains[0]
+
+		sourceValidators := getNodesForIDs(network.Nodes, sourceSubnet.ValidatorIDs)
+		require.NotEmpty(sourceValidators)
+		sourceAPINode := sourceValidators[0]
+		sourceAPINodeURI := sourceAPINode.GetAccessibleURI()
+
+		destinationSubnet := network.GetSubnet(subnetBName)
+		require.NotNil(destinationSubnet)
+		destinationChain := destinationSubnet.Chains[0]
+
+		destinationKey := e2e.NewPrivateKey(tc)
+
+		tc.By("issuing an export transaction that emits a warp message")
+		exportTxStatus, err := export.Export(
+			tc.DefaultContext(),
+			&export.Config{
+				URI:                sourceAPINodeURI,
+				SourceChainID:      sourceChain.ChainID,
+				DestinationChainID: destinationChain.ChainID,
+				Amount:             units.Schmeckle,
+				To:                 destinationKey.Address(),
+				PrivateKey:         sourceChain.PreFundedKey,
+			},
+		)
+		require.NoError(err)
+
+		sourceClient := api.NewClient(sourceAPINodeURI, sourceChain.ChainID.String())
+		require.NoError(api.AwaitTxAccepted(
+			tc.DefaultContext(),
+			sourceClient,
+			sourceChain.PreFundedKey.Address(),
+			exportTxStatus.Nonce,
+			pollingInterval,
+		))
+
+		tc.By("requesting an aggregate signature from the subnet's validators")
+		signedMessage, err := sourceClient.AggregateMessage(
+			tc.DefaultContext(),
+			exportTxStatus.TxID,
+		)
+		require.NoError(err)
+
+		tc.By("verifying the aggregate signature against the subnet's validator set")
+		pChainClient := platformvm.NewClient(sourceAPINode.GetAccessibleURI())
+		pChainHeight, err := pChainClient.GetHeight(tc.DefaultContext())
+		require.NoError(err)
+		validatorSet, err := warp.GetCanonicalValidatorSetFromSubnetID(
+			tc.DefaultContext(),
+			&pChainValidatorState{client: pChainClient},
+			pChainHeight,
+			sourceSubnet.SubnetID,
+		)
+		require.NoError(err)
+		require.NoError(signedMessage.Signature.Verify(
+			&signedMessage.UnsignedMessage,
+			network.GetNetworkID(),
+			validatorSet,
+			warpQuorumNum,
+			warpQuorumDen,
+		))
 	})
 
 	ginkgo.It("should serve grpc api requests", func() {

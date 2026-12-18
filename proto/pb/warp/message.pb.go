@@ -125,6 +125,180 @@ func (x *SignResponse) GetSignature() []byte {
 	return nil
 }
 
+type AggregateSignaturesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// network_id of the unsigned message.
+	NetworkId uint32 `protobuf:"varint,1,opt,name=network_id,json=networkId,proto3" json:"network_id,omitempty"`
+	// source_chain_id of the unsigned message.
+	SourceChainId []byte `protobuf:"bytes,2,opt,name=source_chain_id,json=sourceChainId,proto3" json:"source_chain_id,omitempty"`
+	// payload of the unsigned message.
+	Payload []byte `protobuf:"bytes,3,opt,name=payload,proto3" json:"payload,omitempty"`
+	// justification forwarded to the validators' signature verifier.
+	Justification []byte `protobuf:"bytes,4,opt,name=justification,proto3" json:"justification,omitempty"`
+	// subnet_id whose validators should sign the message.
+	SubnetId []byte `protobuf:"bytes,5,opt,name=subnet_id,json=subnetId,proto3" json:"subnet_id,omitempty"`
+	// quorum_num is the numerator of the required stake fraction.
+	QuorumNum uint64 `protobuf:"varint,6,opt,name=quorum_num,json=quorumNum,proto3" json:"quorum_num,omitempty"`
+	// quorum_den is the denominator of the required stake fraction.
+	QuorumDen uint64 `protobuf:"varint,7,opt,name=quorum_den,json=quorumDen,proto3" json:"quorum_den,omitempty"`
+	// p_chain_height is the P-chain height at which to fetch the signing
+	// subnet's validator set. If unset, the node's current P-chain height is
+	// used. Callers that need deterministic results should set it.
+	PChainHeight  *uint64 `protobuf:"varint,8,opt,name=p_chain_height,json=pChainHeight,proto3,oneof" json:"p_chain_height,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AggregateSignaturesRequest) Reset() {
+	*x = AggregateSignaturesRequest{}
+	mi := &file_warp_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AggregateSignaturesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AggregateSignaturesRequest) ProtoMessage() {}
+
+func (x *AggregateSignaturesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_warp_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AggregateSignaturesRequest.ProtoReflect.Descriptor instead.
+func (*AggregateSignaturesRequest) Descriptor() ([]byte, []int) {
+	return file_warp_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *AggregateSignaturesRequest) GetNetworkId() uint32 {
+	if x != nil {
+		return x.NetworkId
+	}
+	return 0
+}
+
+func (x *AggregateSignaturesRequest) GetSourceChainId() []byte {
+	if x != nil {
+		return x.SourceChainId
+	}
+	return nil
+}
+
+func (x *AggregateSignaturesRequest) GetPayload() []byte {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
+func (x *AggregateSignaturesRequest) GetJustification() []byte {
+	if x != nil {
+		return x.Justification
+	}
+	return nil
+}
+
+func (x *AggregateSignaturesRequest) GetSubnetId() []byte {
+	if x != nil {
+		return x.SubnetId
+	}
+	return nil
+}
+
+func (x *AggregateSignaturesRequest) GetQuorumNum() uint64 {
+	if x != nil {
+		return x.QuorumNum
+	}
+	return 0
+}
+
+func (x *AggregateSignaturesRequest) GetQuorumDen() uint64 {
+	if x != nil {
+		return x.QuorumDen
+	}
+	return 0
+}
+
+func (x *AggregateSignaturesRequest) GetPChainHeight() uint64 {
+	if x != nil && x.PChainHeight != nil {
+		return *x.PChainHeight
+	}
+	return 0
+}
+
+type AggregateSignaturesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// signed_message is the serialized warp.Message containing the aggregate
+	// signature.
+	SignedMessage []byte `protobuf:"bytes,1,opt,name=signed_message,json=signedMessage,proto3" json:"signed_message,omitempty"`
+	// aggregated_stake is the stake that signed the message.
+	AggregatedStake []byte `protobuf:"bytes,2,opt,name=aggregated_stake,json=aggregatedStake,proto3" json:"aggregated_stake,omitempty"`
+	// total_stake is the total stake of the signing subnet.
+	TotalStake    []byte `protobuf:"bytes,3,opt,name=total_stake,json=totalStake,proto3" json:"total_stake,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AggregateSignaturesResponse) Reset() {
+	*x = AggregateSignaturesResponse{}
+	mi := &file_warp_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AggregateSignaturesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AggregateSignaturesResponse) ProtoMessage() {}
+
+func (x *AggregateSignaturesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_warp_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AggregateSignaturesResponse.ProtoReflect.Descriptor instead.
+func (*AggregateSignaturesResponse) Descriptor() ([]byte, []int) {
+	return file_warp_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AggregateSignaturesResponse) GetSignedMessage() []byte {
+	if x != nil {
+		return x.SignedMessage
+	}
+	return nil
+}
+
+func (x *AggregateSignaturesResponse) GetAggregatedStake() []byte {
+	if x != nil {
+		return x.AggregatedStake
+	}
+	return nil
+}
+
+func (x *AggregateSignaturesResponse) GetTotalStake() []byte {
+	if x != nil {
+		return x.TotalStake
+	}
+	return nil
+}
+
 var File_warp_message_proto protoreflect.FileDescriptor
 
 const file_warp_message_proto_rawDesc = "" +
@@ -136,9 +310,30 @@ const file_warp_message_proto_rawDesc = "" +
 	"\x0fsource_chain_id\x18\x02 \x01(\fR\rsourceChainId\x12\x18\n" +
 	"\apayload\x18\x03 \x01(\fR\apayload\",\n" +
 	"\fSignResponse\x12\x1c\n" +
-	"\tsignature\x18\x01 \x01(\fR\tsignature27\n" +
+	"\tsignature\x18\x01 \x01(\fR\tsignature\"\xbc\x02\n" +
+	"\x1aAggregateSignaturesRequest\x12\x1d\n" +
+	"\n" +
+	"network_id\x18\x01 \x01(\rR\tnetworkId\x12&\n" +
+	"\x0fsource_chain_id\x18\x02 \x01(\fR\rsourceChainId\x12\x18\n" +
+	"\apayload\x18\x03 \x01(\fR\apayload\x12$\n" +
+	"\rjustification\x18\x04 \x01(\fR\rjustification\x12\x1b\n" +
+	"\tsubnet_id\x18\x05 \x01(\fR\bsubnetId\x12\x1d\n" +
+	"\n" +
+	"quorum_num\x18\x06 \x01(\x04R\tquorumNum\x12\x1d\n" +
+	"\n" +
+	"quorum_den\x18\a \x01(\x04R\tquorumDen\x12)\n" +
+	"\x0ep_chain_height\x18\b \x01(\x04H\x00R\fpChainHeight\x88\x01\x01B\x11\n" +
+	"\x0f_p_chain_height\"\x90\x01\n" +
+	"\x1bAggregateSignaturesResponse\x12%\n" +
+	"\x0esigned_message\x18\x01 \x01(\fR\rsignedMessage\x12)\n" +
+	"\x10aggregated_stake\x18\x02 \x01(\fR\x0faggregatedStake\x12\x1f\n" +
+	"\vtotal_stake\x18\x03 \x01(\fR\n" +
+	"totalStake27\n" +
 	"\x06Signer\x12-\n" +
-	"\x04Sign\x12\x11.warp.SignRequest\x1a\x12.warp.SignResponseB2Z0github.com/MetalBlockchain/metalgo/proto/pb/warpb\x06proto3"
+	"\x04Sign\x12\x11.warp.SignRequest\x1a\x12.warp.SignResponse2h\n" +
+	"\n" +
+	"Aggregator\x12Z\n" +
+	"\x13AggregateSignatures\x12 .warp.AggregateSignaturesRequest\x1a!.warp.AggregateSignaturesResponseB2Z0github.com/MetalBlockchain/metalgo/proto/pb/warpb\x06proto3"
 
 var (
 	file_warp_message_proto_rawDescOnce sync.Once
@@ -152,16 +347,20 @@ func file_warp_message_proto_rawDescGZIP() []byte {
 	return file_warp_message_proto_rawDescData
 }
 
-var file_warp_message_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_warp_message_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_warp_message_proto_goTypes = []any{
-	(*SignRequest)(nil),  // 0: warp.SignRequest
-	(*SignResponse)(nil), // 1: warp.SignResponse
+	(*SignRequest)(nil),                 // 0: warp.SignRequest
+	(*SignResponse)(nil),                // 1: warp.SignResponse
+	(*AggregateSignaturesRequest)(nil),  // 2: warp.AggregateSignaturesRequest
+	(*AggregateSignaturesResponse)(nil), // 3: warp.AggregateSignaturesResponse
 }
 var file_warp_message_proto_depIdxs = []int32{
 	0, // 0: warp.Signer.Sign:input_type -> warp.SignRequest
-	1, // 1: warp.Signer.Sign:output_type -> warp.SignResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	2, // 1: warp.Aggregator.AggregateSignatures:input_type -> warp.AggregateSignaturesRequest
+	1, // 2: warp.Signer.Sign:output_type -> warp.SignResponse
+	3, // 3: warp.Aggregator.AggregateSignatures:output_type -> warp.AggregateSignaturesResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -172,15 +371,16 @@ func file_warp_message_proto_init() {
 	if File_warp_message_proto != nil {
 		return
 	}
+	file_warp_message_proto_msgTypes[2].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_warp_message_proto_rawDesc), len(file_warp_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   2,
 		},
 		GoTypes:           file_warp_message_proto_goTypes,
 		DependencyIndexes: file_warp_message_proto_depIdxs,

@@ -17,3 +17,48 @@ message SignRequest {
 message SignResponse {
   bytes signature = 1;
 }
+
+// Aggregator collects ACP-118 signatures from the validators of a subnet and
+// returns a single aggregate signature over an unsigned warp message.
+//
+// This is the boundary a plugin VM (such as an L1 VM) uses to obtain the
+// quorum-signed message required by L1 validator registration and weight
+// updates. The node performs the peer-to-peer signature requests on the VM's
+// behalf, so the VM never needs direct access to the p2p network.
+service Aggregator {
+  // AggregateSignatures requests signatures from the validators of
+  // [subnet_id] until [quorum_num]/[quorum_den] of the stake has signed, and
+  // returns the resulting signed message.
+  rpc AggregateSignatures(AggregateSignaturesRequest) returns (AggregateSignaturesResponse);
+}
+
+message AggregateSignaturesRequest {
+  // network_id of the unsigned message.
+  uint32 network_id = 1;
+  // source_chain_id of the unsigned message.
+  bytes source_chain_id = 2;
+  // payload of the unsigned message.
+  bytes payload = 3;
+  // justification forwarded to the validators' signature verifier.
+  bytes justification = 4;
+  // subnet_id whose validators should sign the message.
+  bytes subnet_id = 5;
+  // quorum_num is the numerator of the required stake fraction.
+  uint64 quorum_num = 6;
+  // quorum_den is the denominator of the required stake fraction.
+  uint64 quorum_den = 7;
+  // p_chain_height is the P-chain height at which to fetch the signing
+  // subnet's validator set. If unset, the node's current P-chain height is
+  // used. Callers that need deterministic results should set it.
+  optional uint64 p_chain_height = 8;
+}
+
+message AggregateSignaturesResponse {
+  // signed_message is the serialized warp.Message containing the aggregate
+  // signature.
+  bytes signed_message = 1;
+  // aggregated_stake is the stake that signed the message.
+  bytes aggregated_stake = 2;
+  // total_stake is the total stake of the signing subnet.
+  bytes total_stake = 3;
+}

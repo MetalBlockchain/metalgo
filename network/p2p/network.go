@@ -48,6 +48,33 @@ func NewNetwork(
 	namespace string,
 	connectionHandlers ...ConnectionHandler,
 ) (*Network, error) {
+	return NewNetworkWithRequestIDOffset(
+		log,
+		sender,
+		registerer,
+		namespace,
+		0,
+		connectionHandlers...,
+	)
+}
+
+// NewNetworkWithRequestIDOffset returns an instance of Network whose outgoing
+// requests use request IDs starting at [requestIDOffset].
+//
+// A node may host multiple p2p networks that share a single [common.AppSender]
+// (for example, the plugin VM's network and the node's warp signature
+// aggregator). Because request IDs are scoped per (nodeID, chainID) by the
+// node's router, two networks sharing an AppSender must use disjoint request ID
+// ranges or their responses will be misrouted. Callers that share an AppSender
+// must therefore pass distinct offsets.
+func NewNetworkWithRequestIDOffset(
+	log logging.Logger,
+	sender common.AppSender,
+	registerer prometheus.Registerer,
+	namespace string,
+	requestIDOffset uint32,
+	connectionHandlers ...ConnectionHandler,
+) (*Network, error) {
 	metrics := metrics{
 		msgTime: prometheus.NewGaugeVec(
 			prometheus.GaugeOpts{
@@ -78,7 +105,7 @@ func NewNetwork(
 	return &Network{
 		sender:             sender,
 		connectionHandlers: connectionHandlers,
-		router:             newRouter(log, sender, metrics),
+		router:             newRouterWithRequestIDOffset(log, sender, metrics, requestIDOffset),
 	}, nil
 }
 

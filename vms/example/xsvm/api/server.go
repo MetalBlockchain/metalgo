@@ -17,6 +17,13 @@ import (
 	"github.com/MetalBlockchain/metalgo/vms/platformvm/warp"
 )
 
+const (
+	// aggregateQuorumNum and aggregateQuorumDen define the stake fraction that
+	// must sign an aggregated message. They match the default warp quorum.
+	aggregateQuorumNum = 67
+	aggregateQuorumDen = 100
+)
+
 // Server defines the xsvm API server.
 type Server interface {
 	Network(r *http.Request, args *struct{}, reply *NetworkReply) error
@@ -28,6 +35,7 @@ type Server interface {
 	LastAccepted(r *http.Request, args *struct{}, reply *LastAcceptedReply) error
 	Block(r *http.Request, args *BlockArgs, reply *BlockReply) error
 	Message(r *http.Request, args *MessageArgs, reply *MessageReply) error
+	AggregateMessage(r *http.Request, args *AggregateMessageArgs, reply *AggregateMessageReply) error
 }
 
 func NewServer(
@@ -192,4 +200,38 @@ func (s *server) Message(_ *http.Request, args *MessageArgs, reply *MessageReply
 	reply.Message = message
 	reply.Signature, err = s.ctx.WarpSigner.Sign(message)
 	return err
+}
+
+type AggregateMessageArgs struct {
+	TxID ids.ID `json:"txID"`
+}
+
+type AggregateMessageReply struct {
+	// Message is the serialized signed warp message.
+	Message []byte `json:"message"`
+}
+
+// AggregateMessage returns the message emitted by [TxID] signed by a quorum of
+// the subnet's validators. The signatures are collected by the node through the
+// warp aggregator service, so the VM does not need to speak ACP-118 itself.
+func (s *server) AggregateMessage(r *http.Request, args *AggregateMessageArgs, reply *AggregateMessageReply) error {
+	message, err := state.GetMessage(s.state, args.TxID)
+	if err != nil {
+		return err
+	}
+
+	signedMessage, _, _, err := s.ctx.WarpAggregator.AggregateSignatures(
+		r.Context(),
+		message,
+		nil,
+		s.ctx.SubnetID,
+		aggregateQuorumNum,
+		aggregateQuorumDen,
+		nil,
+	)
+	if err != nil {
+		return err
+	}
+	reply.Message = signedMessage.Bytes()
+	return nil
 }

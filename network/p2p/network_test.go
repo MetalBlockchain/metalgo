@@ -1001,3 +1001,51 @@ func TestPeers_Has(t *testing.T) {
 
 	require.True(peers.Has(ids.EmptyNodeID))
 }
+
+// Tests that a network created with a request ID offset issues requests using
+// IDs in its own range, so that two networks sharing an AppSender do not
+// misroute each other's responses.
+func TestAppRequestRequestIDOffset(t *testing.T) {
+	require := require.New(t)
+	ctx := t.Context()
+
+	const offset = 1 << 31
+
+	requestIDs := make(chan uint32, 1)
+	sender := &requestIDSender{
+		onRequest: func(requestID uint32) {
+			requestIDs <- requestID
+		},
+	}
+	network, err := NewNetworkWithRequestIDOffset(
+		logging.NoLog{},
+		sender,
+		prometheus.NewRegistry(),
+		"",
+		offset,
+	)
+	require.NoError(err)
+	client := network.NewClient(handlerID, PeerSampler{Peers: &Peers{}})
+
+	require.NoError(client.AppRequest(
+		ctx,
+		set.Of(ids.GenerateTestNodeID()),
+		[]byte("request"),
+		func(context.Context, ids.NodeID, []byte, error) {},
+	))
+
+	got := <-requestIDs
+	require.GreaterOrEqual(got, uint32(offset))
+	require.Equal(uint32(1), got&1, "request IDs must be odd")
+}
+
+// requestIDSender records the request ID of each outgoing AppRequest.
+type requestIDSender struct {
+	enginetest.SenderStub
+	onRequest func(requestID uint32)
+}
+
+func (s *requestIDSender) SendAppRequest(_ context.Context, _ set.Set[ids.NodeID], requestID uint32, _ []byte) error {
+	s.onRequest(requestID)
+	return nil
+}

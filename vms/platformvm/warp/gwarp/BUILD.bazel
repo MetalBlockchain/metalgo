@@ -4,6 +4,8 @@ load("//.bazel:defs.bzl", "go_test")
 go_library(
     name = "gwarp",
     srcs = [
+        "aggregator.go",
+        "aggregator_client.go",
         "client.go",
         "server.go",
     ],
@@ -11,21 +13,33 @@ go_library(
     visibility = ["//visibility:public"],
     deps = [
         "//ids",
+        "//network/p2p/acp118",
         "//proto/pb/warp",
+        "//snow/validators",
         "//vms/platformvm/warp",
     ],
 )
 
 go_test(
     name = "gwarp_test",
-    srcs = ["signer_test.go"],
+    srcs = [
+        "aggregator_test.go",
+        "signer_test.go",
+    ],
     embed = [":gwarp"],
     deps = [
         "//ids",
+        "//network/p2p",
+        "//network/p2p/acp118",
+        "//network/p2p/p2ptest",
         "//proto/pb/warp",
+        "//snow/engine/common",
+        "//snow/validators",
+        "//snow/validators/validatorstest",
         "//utils/constants",
         "//utils/crypto/bls",
         "//utils/crypto/bls/signer/localsigner",
+        "//utils/logging",
         "//vms/platformvm/warp",
         "//vms/platformvm/warp/signertest",
         "//vms/rpcchainvm/grpcutils",
