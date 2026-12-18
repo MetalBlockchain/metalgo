@@ -248,6 +248,11 @@ type aggregatorAppSender struct {
 	peer       *p2p.Network
 	peerSender *peerAppSender
 
+	// pluginPeer, when set, receives requests addressed to a node other than
+	// [peerNodeID]. It stands in for a plugin VM's own peer so a test can drive
+	// both the aggregator and the plugin VM's AppRequest path at once.
+	pluginPeer *pluginPeerSender
+
 	lock    sync.Mutex
 	seenIDs []uint32
 }
@@ -306,14 +311,27 @@ func (s *aggregatorAppSender) SendAppRequest(
 	requestID uint32,
 	request []byte,
 ) error {
-	s.lock.Lock()
-	s.seenIDs = append(s.seenIDs, requestID)
-	s.lock.Unlock()
-
 	for nodeID := range nodeIDs {
 		if nodeID != s.peerNodeID {
+			if s.pluginPeer != nil && nodeID == s.pluginPeer.peerNodeID {
+				// A plugin VM request. Record it and answer through the node so
+				// the response takes the same routing path a real peer's would.
+				select {
+				case s.pluginPeer.requestIDs <- requestID:
+				default:
+				}
+				go func(nodeID ids.NodeID, requestID uint32) {
+					_ = s.pluginPeer.SendAppResponse(ctx, nodeID, requestID, s.pluginPeer.response)
+				}(nodeID, requestID)
+			}
 			continue
 		}
+		// Only the aggregator's own requests are recorded; a plugin VM request
+		// routed through the same AppSender must not be mistaken for one.
+		s.lock.Lock()
+		s.seenIDs = append(s.seenIDs, requestID)
+		s.lock.Unlock()
+
 		// Deliver asynchronously: the peer's response is routed back through
 		// the node, which must not block the request. The peer identifies
 		// itself as [nodeID] so the aggregator can match the response to the
